@@ -8,6 +8,13 @@
   <updated>2026-12-12T12:00:00Z</updated>
   <author><name>OpenBeaver</name></author>
   <entry>
+    <title>Checked: WC-136 Walking right: A on 0 crosses (2 1)ᵏ in 4k steps (AWalkRight) by gamer6969795</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-136"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-136/checked</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>The four-step cycle A0 → B2 → C1 → C2 that carries the head back right after the sweep. Like ShiftWalkRight (proved). Checked in the Lean model for k up to 7 and in the kernel.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-117 Frame lemma on the right: a run that never reaches the last cell ignores what follows (RunFrameRight) by opfromthestart</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-117"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-117/checked</id>

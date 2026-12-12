@@ -1336,7 +1336,7 @@
   {
    "id": "WC-136",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 1,
    "deps": [],
    "title": "Walking right: A on 0 crosses (2 1)ᵏ in 4k steps (AWalkRight)",
@@ -1347,7 +1347,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-12",
+    "target": "AWalkRight",
+    "proof": "lean/WilyCoyote/Proofs/AWalkRight.lean",
+    "theorem": "WilyCoyote.Solved.AWalkRight",
+    "solver": "gamer6969795",
+    "pr": 25
+   },
+   "verdictDate": "2026-12-12"
   },
   {
    "id": "WC-137",
