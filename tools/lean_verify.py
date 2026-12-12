@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify proofs of the fixed Lean targets.
 
-  python3 tools/lean_verify.py [--json out.json] [--no-build]
+  python3 tools/lean_verify.py [--json out.json] [--no-build] [--screen-only]
 
 Steps:
  1. Guard: the machine, the statements, the targets and the checker are unchanged
@@ -61,6 +61,8 @@ if PROOFS.exists():
 
 if problems:
     print("\n".join("FAIL: " + p for p in problems)); sys.exit(1)
+if "--screen-only" in args:
+    print("screen ok"); sys.exit(0)
 
 # ---- 3. build -------------------------------------------------------------
 if "--no-build" not in args:
