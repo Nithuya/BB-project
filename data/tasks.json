@@ -820,7 +820,7 @@
   {
    "id": "WC-110",
    "area": "Bridges",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-105",
@@ -837,7 +837,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-12",
+    "target": "NeverBTwoFromVisits",
+    "proof": "lean/WilyCoyote/Proofs/NeverBTwoFromVisits.lean",
+    "theorem": "WilyCoyote.Solved.NeverBTwoFromVisits",
+    "solver": "dfgih",
+    "pr": 22
+   },
+   "verdictDate": "2026-12-12"
   },
   {
    "id": "WC-111",

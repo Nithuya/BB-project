@@ -50,6 +50,13 @@
     <summary>Prove that MachineFollowsTick and CounterSafe imply OrbitAvoidsDanger. The only B-visit before step 17 is at step 1, on the word 0, which is not dangerous; check it by computation.</summary>
   </entry>
   <entry>
+    <title>Checked: WC-110 Bridge: the visit pieces give NeverBTwoAtRightEnd (NeverBTwoFromVisits) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-110"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-110/checked</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Prove that WC-105 to WC-109 together give WC-095. Take a moment when B reads 2 on the last cell; go back to the last time the head stepped from cell 0 onto cell 1. If that visit started in C, cVisit (Lemmas.lean) shows it ends in 3 steps without B. If it started in B, the frame lemma turns the real run into the isolated one, so BVisitDanger says the starting word was dangerous, contradicting OrbitAvoidsDanger. The first few steps can be checked by computation. Long, but no new insight about the machine.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-107 After the first step, every B-visit starts on a word without 0s (EntryWordsZeroFree) by opfromthestart</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-107"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-107/checked</id>
