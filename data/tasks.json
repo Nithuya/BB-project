@@ -283,7 +283,7 @@
   {
    "id": "WC-076",
    "area": "Left end",
-   "status": "conjecture",
+   "status": "checked",
    "tier": 3,
    "critical": true,
    "deps": [
@@ -296,7 +296,17 @@
    "checker": "Automatic: a theorem WilyCoyote.Solved.LeftRegionAlternates with exactly the type WilyCoyote.Targets.LeftRegionAlternates, standard axioms only. Merged and recorded with no human step.",
    "project": "wily-coyote",
    "proposedBy": "seed",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-12",
+    "target": "LeftRegionAlternates",
+    "proof": "lean/WilyCoyote/Proofs/LeftRegionAlternates.lean",
+    "theorem": "WilyCoyote.Solved.LeftRegionAlternates",
+    "solver": "opfromthestart",
+    "pr": 20
+   },
+   "verdictDate": "2026-12-12"
   },
   {
    "id": "WC-077",
@@ -699,7 +709,7 @@
   {
    "id": "WC-105",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [],
    "title": "Frame lemma: a run that stays right of its start ignores what lies to its left (RunFrame)",
@@ -710,7 +720,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-12",
+    "target": "RunFrame",
+    "proof": "lean/WilyCoyote/Proofs/RunFrame.lean",
+    "theorem": "WilyCoyote.Solved.RunFrame",
+    "solver": "opfromthestart",
+    "pr": 20
+   },
+   "verdictDate": "2026-12-12"
   },
   {
    "id": "WC-106",
@@ -863,7 +883,7 @@
   {
    "id": "WC-114",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [],
    "title": "A B-visit has only one possible result (BVisitDeterministic)",
@@ -873,7 +893,17 @@
    "checker": "Automatic: a theorem WilyCoyote.Solved.BVisitDeterministic with exactly the type WilyCoyote.Targets.BVisitDeterministic, standard axioms only. Merged and recorded with no human step.",
    "project": "wily-coyote",
    "proposedBy": "seed",
-   "added": "2026-12-12"
+   "added": "2026-12-12",
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-12",
+    "target": "BVisitDeterministic",
+    "proof": "lean/WilyCoyote/Proofs/BVisitDeterministic.lean",
+    "theorem": "WilyCoyote.Solved.BVisitDeterministic",
+    "solver": "opfromthestart",
+    "pr": 20
+   },
+   "verdictDate": "2026-12-12"
   },
   {
    "id": "WC-115",
@@ -895,7 +925,7 @@
   {
    "id": "WC-116",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [],
    "title": "The danger automaton reads the same backwards (DangerReverse)",
@@ -906,12 +936,22 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-12",
+    "target": "DangerReverse",
+    "proof": "lean/WilyCoyote/Proofs/DangerReverse.lean",
+    "theorem": "WilyCoyote.Solved.DangerReverse",
+    "solver": "opfromthestart",
+    "pr": 20
+   },
+   "verdictDate": "2026-12-12"
   },
   {
    "id": "WC-117",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [],
    "title": "Frame lemma on the right: a run that never reaches the last cell ignores what follows (RunFrameRight)",
@@ -922,7 +962,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-12",
+    "target": "RunFrameRight",
+    "proof": "lean/WilyCoyote/Proofs/RunFrameRight.lean",
+    "theorem": "WilyCoyote.Solved.RunFrameRight",
+    "solver": "opfromthestart",
+    "pr": 20
+   },
+   "verdictDate": "2026-12-12"
   },
   {
    "id": "WC-118",
