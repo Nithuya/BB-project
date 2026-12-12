@@ -69,6 +69,15 @@ if "--no-build" not in args:
     r = subprocess.run(["lake", "build"], cwd=LEAN, capture_output=True, text=True)
     sys.stdout.write(r.stdout[-4000:]); sys.stderr.write(r.stderr[-4000:])
     if r.returncode != 0:
+        blocks, cur = [], None
+        for line in (r.stdout + "\n" + r.stderr).splitlines():
+            if re.match(r"^(error|warning|info):|^[✔⚠✖✗]|^Some required|^- ", line):
+                cur = [line] if line.startswith("error:") and not line.startswith("error: build failed") else None
+                if cur is not None: blocks.append(cur)
+            elif cur is not None:
+                cur.append(line)
+        if blocks:
+            print("Lean errors:\n" + "\n".join("\n".join(b) for b in blocks[:20]))
         print("FAIL: lake build failed"); sys.exit(1)
     if re.search(r"declaration uses .sorry.", r.stdout + r.stderr):
         print("FAIL: a declaration uses sorry"); sys.exit(1)
