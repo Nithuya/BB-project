@@ -22,11 +22,32 @@
     <summary>Prove that a word is dangerous exactly when its reverse is. This is why the right end of a word settles it: the endings 2 2 and 2 1 1 kill danger (killingTails in Lemmas.lean). Checked for all 265,720 words over 0, 1, 2 up to length 11.</summary>
   </entry>
   <entry>
+    <title>Checked: WC-115 The counter's words never contain a 0 (CounterZeroFree) by opfromthestart</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-115"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-115/checked</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Prove that no word in Counter contains a 0. Held for the first 22,359 counter words. Needed to apply WC-106 to counter words.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-114 A B-visit has only one possible result (BVisitDeterministic) by opfromthestart</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-114"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-114/checked</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Prove that if a word's isolated B-visit can end with word v and with word v', then v = v'. The machine is deterministic and BVisit takes the first time the head reaches cell 0. Handy for reasoning about Counter.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-113 Bridge: following the tick plus a safe counter give OrbitAvoidsDanger (OrbitFromCounter) by opfromthestart</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-113"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-113/checked</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Prove that MachineFollowsTick and CounterSafe imply OrbitAvoidsDanger. The only B-visit before step 17 is at step 1, on the word 0, which is not dangerous; check it by computation.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-107 After the first step, every B-visit starts on a word without 0s (EntryWordsZeroFree) by opfromthestart</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-107"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-107/checked</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Prove that whenever the head steps from cell 0 onto cell 1 in state B, from step 2 on, the cells from 1 to the right end contain no 0. Held for every visit up to 3 × 10⁹ steps (tools/check_counter_entries.c).</summary>
   </entry>
   <entry>
     <title>Checked: WC-105 Frame lemma: a run that stays right of its start ignores what lies to its left (RunFrame) by opfromthestart</title>

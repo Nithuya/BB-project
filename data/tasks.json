@@ -751,7 +751,7 @@
   {
    "id": "WC-107",
    "area": "Counter",
-   "status": "conjecture",
+   "status": "checked",
    "tier": 3,
    "deps": [],
    "title": "After the first step, every B-visit starts on a word without 0s (EntryWordsZeroFree)",
@@ -762,7 +762,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-12",
+    "target": "EntryWordsZeroFree",
+    "proof": "lean/WilyCoyote/Proofs/EntryWordsZeroFree.lean",
+    "theorem": "WilyCoyote.Solved.EntryWordsZeroFree",
+    "solver": "opfromthestart",
+    "pr": 21
+   },
+   "verdictDate": "2026-12-12"
   },
   {
    "id": "WC-108",
@@ -864,7 +874,7 @@
   {
    "id": "WC-113",
    "area": "Bridges",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [
     "WC-111",
@@ -878,7 +888,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-12",
+    "target": "OrbitFromCounter",
+    "proof": "lean/WilyCoyote/Proofs/OrbitFromCounter.lean",
+    "theorem": "WilyCoyote.Solved.OrbitFromCounter",
+    "solver": "opfromthestart",
+    "pr": 21
+   },
+   "verdictDate": "2026-12-12"
   },
   {
    "id": "WC-114",
@@ -908,7 +928,7 @@
   {
    "id": "WC-115",
    "area": "Counter",
-   "status": "conjecture",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-114"
@@ -920,7 +940,17 @@
    "checker": "Automatic: a theorem WilyCoyote.Solved.CounterZeroFree with exactly the type WilyCoyote.Targets.CounterZeroFree, standard axioms only. Merged and recorded with no human step.",
    "project": "wily-coyote",
    "proposedBy": "seed",
-   "added": "2026-12-12"
+   "added": "2026-12-12",
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-12",
+    "target": "CounterZeroFree",
+    "proof": "lean/WilyCoyote/Proofs/CounterZeroFree.lean",
+    "theorem": "WilyCoyote.Solved.CounterZeroFree",
+    "solver": "opfromthestart",
+    "pr": 21
+   },
+   "verdictDate": "2026-12-12"
   },
   {
    "id": "WC-116",
