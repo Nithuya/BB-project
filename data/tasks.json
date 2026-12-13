@@ -2567,7 +2567,7 @@
   {
    "id": "DP-029",
    "area": "Bridges",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [
     "DP-020",
@@ -2589,7 +2589,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-13",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "BB3FromPieces",
+    "proof": "lean-dlba/DLBAProofs/BB3FromPieces.lean",
+    "theorem": "DLBAParity.Solved.BB3FromPieces",
+    "solver": "dfgih",
+    "issue": 66
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-146",

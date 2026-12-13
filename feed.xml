@@ -211,6 +211,13 @@
     <summary>Prove that after n steps the number of visited cells w satisfies 2n ≤ 3w². Held at every step to 3 × 10⁹ (tools/check_targets.c). Together with WC-080 this is the square-root law for the Coyote side: w² / n tends to 2/3.</summary>
   </entry>
   <entry>
+    <title>Checked: DP-029 Bridge: the eight pieces give BB3 (BB3FromPieces) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-029"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-029/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove StateSwap → the eight BB3 pieces → BB3. champion3_halts gives 81 from below; a first move that is undefined or writes the wrong kind of symbol halts at once; a first move to state 2 becomes one to state 1 after swapping states 1 and 2.</summary>
+  </entry>
+  <entry>
     <title>Checked: DP-020 Swapping two states does not change halting times (StateSwap) by dfgih</title>
     <link href="https://gamer6969795.github.io/BB-project/#DP-020"/>
     <id>tag:gamer6969795.github.io,2026:verdict/DP-020/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:task/DP-016</id>
     <updated>2026-12-13T12:00:00Z</updated>
     <summary>Proposed by opfromthestart. Every step moves the head exactly one cell, so after t steps from the start (cell 1) the head is on a cell of the parity of t + 1. Induction on t with run_add.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-136 Walking right: A on 0 crosses (2 1)ᵏ in 4k steps (AWalkRight) by gamer6969795</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-136"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-136/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>The four-step cycle A0 → B2 → C1 → C2 that carries the head back right after the sweep. Like ShiftWalkRight (proved). Checked in the Lean model for k up to 7 and in the kernel.</summary>
   </entry>
 </feed>
