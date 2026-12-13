@@ -62,11 +62,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 tools/record_solved.py verified/result.json "$(date -u +%F)" | tee changes.txt
-          python3 tools/make_feed.py > feed.xml
-          if git diff --quiet; then echo "Nothing to record."; exit 0; fi
-          git config user.name "openbeaver-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/tasks.json feed.xml
-          git commit -m "Record Lean-verified results" -m "$(cat changes.txt)"
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          bash tools/record_push.sh verified/result.json
