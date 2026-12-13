@@ -50,6 +50,13 @@
     <summary>Prove VisitWordCorrect → BVisitDanger. If B stood on a 2 on the last cell, the next step moves onto a blank cell in state C and the step after halts; but on a word that is not dangerous the visit gets back to cell 0, and runs are deterministic.</summary>
   </entry>
   <entry>
+    <title>Checked: WC-129 A visit to a dangerous word never comes back (VisitDangerHalts) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-129"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-129/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>If a B-visit to a word without 0s gets back to cell 0, the word is not dangerous. With ScanReach: on a dangerous word the scan reaches the blank past the end in state C, and C on 0 halts. Checked: all 232 dangerous words up to length 11 halt.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-128 Bridge: the scan pieces give VisitWordCorrect (VisitWordFromScan) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-128"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-128/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:task/DP-002</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Proposed by opfromthestart. For every n ≥ 1 there is a largest halting time among n-state machines. Follows from HaltBound by the bridge DP-003.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-001: Halting runs are shorter than the number of configurations (HaltBound)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-001"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-001</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. A halting run from the busy beaver start never repeats a configuration (the machine is deterministic), so it takes fewer steps than there are configurations: n states × (n + 2) head cells × 2ⁿ tapes. The usual pigeonhole argument; Mathlib's Fintype tools help.</summary>
   </entry>
 </feed>

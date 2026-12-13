@@ -1376,7 +1376,7 @@
   {
    "id": "WC-129",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [
     "WC-122"
@@ -1389,7 +1389,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "VisitDangerHalts",
+    "proof": "lean/WilyCoyote/Proofs/VisitDangerHalts.lean",
+    "theorem": "WilyCoyote.Solved.VisitDangerHalts",
+    "solver": "rorogamin",
+    "issue": 43
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-130",
