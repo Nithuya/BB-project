@@ -29,6 +29,13 @@
     <summary>visitWord of a word without 0s has no 0s. Induction along visitAux; the only 0 that scanLast can produce never reaches the output. Checked on all 4,095 words up to length 11.</summary>
   </entry>
   <entry>
+    <title>Checked: WC-128 Bridge: the scan pieces give VisitWordCorrect (VisitWordFromScan) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-128"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-128/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove ScanReach → ScanExitDead → ScanExitEnd0 → ScanExitEnd1 → VisitWordCorrect: split on whether the automaton dies on w (take the first dead prefix) or ends in state 0 or 1, and join the two runs with run_add-style facts for runP.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-125 Exit at the end of a word ending in automaton state 0 (ScanExitEnd0) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-125"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-125/checked</id>
