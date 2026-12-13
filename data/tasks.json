@@ -1543,7 +1543,7 @@
   {
    "id": "WC-140",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-137",
@@ -1560,7 +1560,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "EntryShapeFromParts",
+    "proof": "lean/WilyCoyote/Proofs/EntryShapeFromParts.lean",
+    "theorem": "WilyCoyote.Solved.EntryShapeFromParts",
+    "solver": "rorogamin",
+    "issue": 34
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "DP-001",

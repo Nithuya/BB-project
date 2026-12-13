@@ -8,6 +8,13 @@
   <updated>2026-12-13T12:00:00Z</updated>
   <author><name>OpenBeaver</name></author>
   <entry>
+    <title>Checked: WC-140 Bridge: the parts give EntryShape (EntryShapeFromParts) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-140"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-140/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Same route as WC-139: every entry from step 6 follows a trip, so it is B, or C right after a B-visit, where cell 1 is 2 and cell 2 is not 0 by VisitWordShape. Steps before 17 by computation.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-139 Bridge: the parts give MachineFollowsTick (MachineFollowsTickFromParts) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-139"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-139/checked</id>
