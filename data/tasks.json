@@ -1312,7 +1312,7 @@
   {
    "id": "WC-131",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 1,
    "deps": [],
    "title": "Visit words have no 0s (VisitWordZeroFree)",
@@ -1323,7 +1323,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "VisitWordZeroFree",
+    "proof": "lean/WilyCoyote/Proofs/VisitWordZeroFree.lean",
+    "theorem": "WilyCoyote.Solved.VisitWordZeroFree",
+    "solver": "rorogamin",
+    "issue": 28
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-132",
