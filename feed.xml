@@ -64,6 +64,13 @@
     <summary>Prove ScanStep0 → ScanStep1 → ScanStep2 → ScanReach: induction on u, adding one cell at a time (use List.dropLast and getLast facts from core).</summary>
   </entry>
   <entry>
+    <title>Checked: WC-122 The scan reaches every cell (ScanReach) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-122"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-122/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>A B-visit to u ++ rest reaches scanCfg u rest while the automaton is alive on u (or has just died). Follows from the three ScanStep targets by induction on u, see the bridge WC-123.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-121 Scan, one cell in automaton state 2 (ScanStep2) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-121"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-121/checked</id>
