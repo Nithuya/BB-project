@@ -2147,7 +2147,7 @@
   {
    "id": "WC-141",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [],
    "title": "The tick, cell by cell (CellsTickCorrect)",
@@ -2158,7 +2158,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-13",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "CellsTickCorrect",
+    "proof": "lean/WilyCoyote/Proofs/CellsTickCorrect.lean",
+    "theorem": "WilyCoyote.Solved.CellsTickCorrect",
+    "solver": "gamer6969795",
+    "pr": 61
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-142",
@@ -2179,7 +2189,7 @@
   {
    "id": "WC-143",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-142"
@@ -2192,7 +2202,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-13",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "SignalPeriodic",
+    "proof": "lean/WilyCoyote/Proofs/SignalPeriodic.lean",
+    "theorem": "WilyCoyote.Solved.SignalPeriodic",
+    "solver": "gamer6969795",
+    "pr": 61
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-144",
@@ -2216,7 +2236,7 @@
   {
    "id": "WC-145",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-141",
@@ -2230,7 +2250,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-13",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "IteratesSafeFromCells",
+    "proof": "lean/WilyCoyote/Proofs/IteratesSafeFromCells.lean",
+    "theorem": "WilyCoyote.Solved.IteratesSafeFromCells",
+    "solver": "gamer6969795",
+    "pr": 61
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "DP-016",

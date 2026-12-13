@@ -8,6 +8,27 @@
   <updated>2026-12-13T12:00:00Z</updated>
   <author><name>OpenBeaver</name></author>
   <entry>
+    <title>Checked: WC-145 Bridge: the cell picture gives IteratesSafe (IteratesSafeFromCells) by gamer6969795</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-145"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-145/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove CellsTickCorrect → CellsSafe → IteratesSafe. Take the first dangerous iterate: before it the cell iterates are the tick iterates; on a dangerous word the scan reaches the first blank cell (index = word length) alive in state 2; cells past the end of the word received only 'none' before, since the word never shrinks and any other signal would have written them.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-143 Every cell's stream is eventually periodic, with a power-of-two period (SignalPeriodic) by gamer6969795</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-143"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-143/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Cell 0 receives arrive 0 every tick; a cell that has been written only switches between 1 and 2, so over one period of its input it either returns to its value or swaps it, and at most doubles the period. Measured: cells 4, 5, …, 24 (C numbering) have periods 4, 8, 8, 16, 32, …, 2048, starting about when the cell is created. Induction on the cell with SignalRecurrence.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-141 The tick, cell by cell (CellsTickCorrect) by gamer6969795</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-141"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-141/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>A tick is a chain of identical one-cell machines (cellStep): each cell receives one Signal from its left neighbour, updates its value and passes one signal on, because information in a tick only flows left to right (ScanStep0-2). Prove cellsTick w = tickWord w for every word without 0s that is not dangerous. Checked on all 15,773 such words up to length 13 and on the first 200,000 iterates; kernel-checked for the first 40 iterates. Induction along the word, following visitAux.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-140 Bridge: the parts give EntryShape (EntryShapeFromParts) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-140"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-140/checked</id>
@@ -405,26 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-105/checked</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Prove that if the machine, started on cell 1 with nothing to its left, never moves left of cell 1, then the same run with any cells to its left behaves identically (the left cells are just carried along). Random-tested in 88,033 step comparisons (tools/check_danger.py). Induction on the number of steps.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-100 Bridge: never halting plus the log lower bound give endless growth (GrowsFromParts) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-100"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-100/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that if Wily Coyote never halts and the right end is at least log₂ n − 1 after n steps, then the right end grows without bound. The non-halting hypothesis guarantees a configuration exists at every step.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-099 If #532 halts, so does #531 (EquivalenceBackward) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-099"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-099/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove the other direction of the equivalence. Together with WC-098 this settles WC-006.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-098 If #531 halts, so does #532 (EquivalenceForward) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-098"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-098/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove one direction of the equivalence. The machines differ only on C reading 1 (coyote_eq_twin_off_C1 in Basic.lean). Together with WC-099 this settles WC-006.</summary>
   </entry>
 </feed>
