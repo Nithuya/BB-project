@@ -1531,7 +1531,7 @@
   {
    "id": "WC-135",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [],
    "title": "Every step onto cell 0 from cell 1 lands in state A (ExitInA)",
@@ -1542,7 +1542,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ExitInA",
+    "proof": "lean/WilyCoyote/Proofs/ExitInA.lean",
+    "theorem": "WilyCoyote.Solved.ExitInA",
+    "solver": "rorogamin",
+    "issue": 47
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-136",
