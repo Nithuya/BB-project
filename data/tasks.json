@@ -1283,7 +1283,7 @@
   {
    "id": "WC-127",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [
     "WC-128",
@@ -1300,7 +1300,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "VisitWordCorrect",
+    "proof": "lean/WilyCoyote/Proofs/VisitWordCorrect.lean",
+    "theorem": "WilyCoyote.Solved.VisitWordCorrect",
+    "solver": "rorogamin",
+    "issue": 42
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-128",

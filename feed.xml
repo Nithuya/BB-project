@@ -57,6 +57,13 @@
     <summary>Prove ScanReach → ScanExitDead → ScanExitEnd0 → ScanExitEnd1 → VisitWordCorrect: split on whether the automaton dies on w (take the first dead prefix) or ends in state 0 or 1, and join the two runs with run_add-style facts for runP.</summary>
   </entry>
   <entry>
+    <title>Checked: WC-127 The B-visit, computed (VisitWordCorrect) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-127"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-127/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>On a word without 0s that is not dangerous, a B-visit leaves exactly visitWord w. Checked against the real visit on all 15,773 words up to length 13. Follows from the scan pieces by the bridge WC-128.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-125 Exit at the end of a word ending in automaton state 0 (ScanExitEnd0) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-125"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-125/checked</id>
