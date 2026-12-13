@@ -2404,7 +2404,7 @@
   {
    "id": "DP-020",
    "area": "Exact values",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [],
    "title": "Swapping two states does not change halting times (StateSwap)",
@@ -2416,7 +2416,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-13",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "StateSwap",
+    "proof": "lean-dlba/DLBAProofs/StateSwap.lean",
+    "theorem": "DLBAParity.Solved.StateSwap",
+    "solver": "dfgih",
+    "issue": 64
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "DP-021",

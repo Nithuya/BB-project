@@ -211,6 +211,13 @@
     <summary>Prove that after n steps the number of visited cells w satisfies 2n ≤ 3w². Held at every step to 3 × 10⁹ (tools/check_targets.c). Together with WC-080 this is the square-root law for the Coyote side: w² / n tends to 2/3.</summary>
   </entry>
   <entry>
+    <title>Checked: DP-020 Swapping two states does not change halting times (StateSwap) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-020"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-020/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>For states i, j other than the start state, swapState i j M halts at exactly the same times as M from the busy beaver start. The configurations correspond one to one (swap the state), by induction on the number of steps.</summary>
+  </entry>
+  <entry>
     <title>Checked: DP-016 Head parity (HeadParity) by dfgih</title>
     <link href="https://gamer6969795.github.io/BB-project/#DP-016"/>
     <id>tag:gamer6969795.github.io,2026:verdict/DP-016/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-113/checked</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Prove that MachineFollowsTick and CounterSafe imply OrbitAvoidsDanger. The only B-visit before step 17 is at step 1, on the word 0, which is not dangerous; check it by computation.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-110 Bridge: the visit pieces give NeverBTwoAtRightEnd (NeverBTwoFromVisits) by dfgih</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-110"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-110/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that WC-105 to WC-109 together give WC-095. Take a moment when B reads 2 on the last cell; go back to the last time the head stepped from cell 0 onto cell 1. If that visit started in C, cVisit (Lemmas.lean) shows it ends in 3 steps without B. If it started in B, the frame lemma turns the real run into the isolated one, so BVisitDanger says the starting word was dangerous, contradicting OrbitAvoidsDanger. The first few steps can be checked by computation. Long, but no new insight about the machine.</summary>
   </entry>
 </feed>
