@@ -776,7 +776,7 @@
   {
    "id": "WC-106",
    "area": "Counter",
-   "status": "conjecture",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-130",
@@ -790,7 +790,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "BVisitDanger",
+    "proof": "lean/WilyCoyote/Proofs/BVisitDanger.lean",
+    "theorem": "WilyCoyote.Solved.BVisitDanger",
+    "solver": "rorogamin",
+    "issue": 35
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-107",
