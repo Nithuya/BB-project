@@ -29,6 +29,13 @@
     <summary>If the head enters cell 1 in B and next returns to cell 0 after m steps, the cells ≥ 1 are then v with BVisit (entry word) v. Use RunFrame (proved): the visit never looks left of cell 1.</summary>
   </entry>
   <entry>
+    <title>Checked: WC-137 The trip rule (TripRule) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-137"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-137/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>After stepping onto cell 0 the head sweeps left over the alternating Coyote side (ShiftSweepLeft), walks back (AWalkRight), and re-enters cell 1 in C if cell 0 held 1, in B if it held 2, never touching cells ≥ 1. Checked on all 44,715 trips up to 3 × 10⁹ steps. Use LeftRegionAlternates (proved) for the shape of the Coyote side.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-135 Every step onto cell 0 from cell 1 lands in state A (ExitInA) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-135"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-135/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:task/DP-005</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Proposed by opfromthestart. `champion2` halts after 19 steps (proved in DLBAParity.Lemmas). Show no 2-state machine halts later. Confirmed by brute force over all 531,441 machines that differ in behaviour; a Lean proof needs pruning or a smarter argument than listing all tables.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-004: BB_DLBA(1, 2) = 3 (BB1)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-004"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-004</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. One state, one work cell. The champion `champion1` in DLBAParity.Lemmas halts after 3 steps (proved). Show no 1-state machine halts later: there are only 9⁴ tables, but a short case analysis is nicer. Confirmed by brute force over all 100 machines that differ in behaviour.</summary>
   </entry>
 </feed>

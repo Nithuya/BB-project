@@ -1583,7 +1583,7 @@
   {
    "id": "WC-137",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-136",
@@ -1598,7 +1598,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "TripRule",
+    "proof": "lean/WilyCoyote/Proofs/TripRule.lean",
+    "theorem": "WilyCoyote.Solved.TripRule",
+    "solver": "rorogamin",
+    "issue": 48
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-138",
