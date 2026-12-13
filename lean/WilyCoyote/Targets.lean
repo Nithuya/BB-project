@@ -180,6 +180,80 @@ def tickIter : Nat → List Sym
 def StaysRight (k : Nat) (c : Config) (p : Int) : Prop :=
   ∀ j ≤ k, ∀ d e, runP j (c, p) = some (d, e) → 1 ≤ e
 
+/-! ### The tick, cell by cell
+
+Information in a tick only flows left to right, so a tick is a chain of identical
+little machines, one per cell. Each cell receives one `Signal` from its left neighbour,
+updates its value, and sends one signal on. Cells from index 3 on start blank, so from
+there on each cell's stream of signals (one per tick) is the same fixed function of the
+previous cell's stream (`cellOut`). -/
+
+/-- What a cell receives in one tick: nothing; the scan arriving in danger-automaton
+state `a`; the scan having died on the previous cell; an order to make `j` new cells;
+or the halt. -/
+inductive Signal
+  | none
+  | arrive (a : Nat)
+  | died
+  | make (j : Nat)
+  | halt
+  deriving DecidableEq, Repr
+
+/-- One cell in one tick: (value, incoming signal) ↦ (new value, outgoing signal).
+A blank cell (`s0`) is the space after the word: the scan arriving there in state 0
+writes a 2; in state 1 it writes 1 and makes the cells 1 2 2 after it; in state 2 the
+machine halts. -/
+def cellStep : Sym → Signal → Sym × Signal
+  | v, .none => (v, .none)
+  | v, .halt => (v, .halt)
+  | .s0, .died => (s2, .make 1)
+  | v, .died => (flipSym v, .none)
+  | _, .make 3 => (s1, .make 2)
+  | _, .make 2 => (s2, .make 1)
+  | _, .make _ => (s2, .none)
+  | .s0, .arrive 0 => (s2, .none)
+  | .s0, .arrive 1 => (s1, .make 3)
+  | .s0, .arrive _ => (s0, .halt)
+  | v, .arrive a =>
+    match dangerStep a v with
+    | 0 => (flipSym (scanMid a v), .arrive 0)
+    | 1 => (flipSym (scanMid a v), .arrive 1)
+    | 2 => (flipSym (scanMid a v), .arrive 2)
+    | _ => (flipSym (scanLast a v), .died)
+
+/-- Run the chain of cells on a list of cell values: the new values, and the signal
+each cell received. -/
+def runCells : Signal → List Sym → List Sym × List Signal
+  | _, [] => ([], [])
+  | s, v :: rest =>
+    let r := cellStep v s
+    let t := runCells r.2 rest
+    (r.1 :: t.1, s :: t.2)
+
+/-- The word with four blank cells after it (room for the cells a tick can add). -/
+def padded (w : List Sym) : List Sym := w ++ [s0, s0, s0, s0]
+
+/-- One tick computed cell by cell: the chain, trailing blanks removed, then `cStep`. -/
+def cellsTick (w : List Sym) : List Sym :=
+  cStep ((runCells (.arrive 0) (padded w)).1.reverse.dropWhile (· == s0)).reverse
+
+/-- The counter's words, computed cell by cell. -/
+def cellIter : Nat → List Sym
+  | 0 => [s1, s2, s2]
+  | n + 1 => cellsTick (cellIter n)
+
+/-- The signal cell `k` (counting from 0) receives in tick `n`. -/
+def signal (k n : Nat) : Signal :=
+  (runCells (.arrive 0) (padded (cellIter n))).2.getD k .none
+
+/-- A cell that starts blank and receives the stream `s`: its value before tick `n`. -/
+def cellVal (s : Nat → Signal) : Nat → Sym
+  | 0 => s0
+  | n + 1 => (cellStep (cellVal s n) (s n)).1
+
+/-- The stream such a cell sends on: the stream map F. -/
+def cellOut (s : Nat → Signal) (n : Nat) : Signal := (cellStep (cellVal s n) (s n)).2
+
 namespace Targets
 
 /-- Task WC-034. Whenever state C reads a 1, the cell to its left is a 2.
@@ -579,6 +653,39 @@ def MachineFollowsTickFromParts : Prop :=
 def EntryShapeFromParts : Prop :=
   TripRule → MachineVisitIsBVisit → VisitDangerHalts → VisitWordCorrect → VisitWordShape →
     EntryShape
+
+/-! ## The counter, cell by cell
+
+The tick as a chain of identical one-cell machines (`cellStep`). Each cell's stream of
+signals is a fixed function of the previous cell's stream, and every stream becomes
+periodic with a power-of-two period. The core becomes a statement about one stream map,
+open to induction over cells: no blank cell's first signal is "arrive in state 2". -/
+
+/-- Task WC-141. The cell-by-cell tick is the tick: on a word without 0s that is not
+dangerous, `cellsTick` equals `tickWord`. -/
+def CellsTickCorrect : Prop :=
+  ∀ w, (∀ z ∈ w, z ≠ s0) → ¬ Dangerous w → cellsTick w = tickWord w
+
+/-- Task WC-142. Streams follow streams: from cell 3 on (cells that start blank), the
+signals a cell sends are the stream map `cellOut` applied to the signals it receives. -/
+def SignalRecurrence : Prop :=
+  ∀ k n, 3 ≤ k → signal (k + 1) n = cellOut (fun m => signal k m) n
+
+/-- Task WC-143. Every cell's stream is eventually periodic with a power-of-two period.
+(A cell only switches between 1 and 2 once it is written, so it at most doubles the
+period it receives.) -/
+def SignalPeriodic : Prop :=
+  ∀ k, ∃ t j, ∀ n, t ≤ n → signal k (n + 2 ^ j) = signal k n
+
+/-- Task WC-144. The core, cell by cell: the first signal that reaches a cell which
+starts blank is never "arrive in state 2". Equivalent to the main problem. -/
+def CellsSafe : Prop :=
+  ∀ k n, 3 ≤ k → (∀ m, m < n → signal k m = .none) → signal k n ≠ .arrive 2
+
+/-- Task WC-145. Bridge: the cell picture gives `IteratesSafe` (a dangerous word is one
+where the scan reaches the first blank cell in state 2, and cells past the end of the
+word have received nothing before). -/
+def IteratesSafeFromCells : Prop := CellsTickCorrect → CellsSafe → IteratesSafe
 
 end Targets
 end WilyCoyote

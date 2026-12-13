@@ -15,6 +15,27 @@ Notes on `tickIter n` (the core target IteratesSafe, WC-133), from computer expe
 - **Blocks and markers.** From n ≈ 2¹³ the low alternating block stops growing at about cell 31; higher digits sit beyond markers (`222`, `111` patterns) in an irregular high part.
 - **Deep ticks drive a slow high-level process.** Only ticks whose scan reaches the high end can change it, and only they can create danger. There are about 4 per doubling of n (7 up to 2⁴, 39 up to 2¹², 79 up to 2²¹). Each rewrites the high part irregularly; see `macro` lists in the experiments.
 
+## The cell picture (WC-141 to WC-145)
+
+Information in a tick only flows left to right, so a tick is a chain of identical one-cell
+machines (`cellStep` in Targets.lean). Each cell receives one signal per tick (nothing; the
+scan arriving in automaton state 0, 1 or 2; the scan died on the previous cell; make j new
+cells), updates its value and passes one signal on. Consequences, all checked numerically:
+
+- From cell 3 on, each cell's stream of signals is one fixed function of the previous
+  cell's stream (`cellOut`). The counter is a single stream map iterated over cells.
+- Every stream becomes periodic with a power-of-two period, from about the time the cell is
+  created: periods 4, 8, 8, 16, 32, 32, 32, 64, 128, … up to 2048 for cell 24.
+- Danger happens only at the right edge: the first signal to reach a blank cell. It is
+  always arrive 0 (creates `2`), arrive 1 (creates `1 1 2 2`) or died (creates `2 2`), never
+  arrive 2. The last created cell is a 2 and flips whenever the scan dies just before it, so
+  the danger condition is a parity of those flips.
+- Each cell is reached less often than the one before (about 20% fewer events per cell).
+  Run-length compression of a cell's events gives only about a factor 3, so "bounded
+  information" is not yet visible in this encoding.
+
+Reproduce with `tools/cell_streams.c`.
+
 ## What this suggests
 
 The low part is a provably safe binary counter. The open problem is the **high-level process**: the sequence of high parts at deep ticks. It advances about 4·log₂ n times and looks Collatz-like rather than structured. A proof of IteratesSafe likely needs a description of that process, or an invariant on high parts that every deep tick preserves (DeepTicksSafe, WC-118).

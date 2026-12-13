@@ -356,6 +356,84 @@
     <pre><code>def StaysRight (k : Nat) (c : Config) (p : Int) : Prop :=
   ∀ j ≤ k, ∀ d e, runP j (c, p) = some (d, e) → 1 ≤ e</code></pre>
   </article>
+  <article class="def" id="Signal">
+    <div class="dh"><code class="nm">WilyCoyote.Signal</code><span class="kd">definition</span></div>
+    <p>What a cell receives in one tick: nothing; the scan arriving in danger-automaton state `a`; the scan having died on the previous cell; an order to make `j` new cells; or the halt.</p>
+    <pre><code>inductive Signal
+  | none
+  | arrive (a : Nat)
+  | died
+  | make (j : Nat)
+  | halt
+  deriving DecidableEq, Repr</code></pre>
+  </article>
+  <article class="def" id="cellStep">
+    <div class="dh"><code class="nm">WilyCoyote.cellStep</code><span class="kd">definition</span></div>
+    <p>One cell in one tick: (value, incoming signal) ↦ (new value, outgoing signal). A blank cell (`s0`) is the space after the word: the scan arriving there in state 0 writes a 2; in state 1 it writes 1 and makes the cells 1 2 2 after it; in state 2 the machine halts.</p>
+    <pre><code>def cellStep : Sym → Signal → Sym × Signal
+  | v, .none =&gt; (v, .none)
+  | v, .halt =&gt; (v, .halt)
+  | .s0, .died =&gt; (s2, .make 1)
+  | v, .died =&gt; (flipSym v, .none)
+  | _, .make 3 =&gt; (s1, .make 2)
+  | _, .make 2 =&gt; (s2, .make 1)
+  | _, .make _ =&gt; (s2, .none)
+  | .s0, .arrive 0 =&gt; (s2, .none)
+  | .s0, .arrive 1 =&gt; (s1, .make 3)
+  | .s0, .arrive _ =&gt; (s0, .halt)
+  | v, .arrive a =&gt;
+    match dangerStep a v with
+    | 0 =&gt; (flipSym (scanMid a v), .arrive 0)
+    | 1 =&gt; (flipSym (scanMid a v), .arrive 1)
+    | 2 =&gt; (flipSym (scanMid a v), .arrive 2)
+    | _ =&gt; (flipSym (scanLast a v), .died)</code></pre>
+  </article>
+  <article class="def" id="runCells">
+    <div class="dh"><code class="nm">WilyCoyote.runCells</code><span class="kd">definition</span></div>
+    <p>Run the chain of cells on a list of cell values: the new values, and the signal each cell received.</p>
+    <pre><code>def runCells : Signal → List Sym → List Sym × List Signal
+  | _, [] =&gt; ([], [])
+  | s, v :: rest =&gt;
+    let r := cellStep v s
+    let t := runCells r.2 rest
+    (r.1 :: t.1, s :: t.2)</code></pre>
+  </article>
+  <article class="def" id="padded">
+    <div class="dh"><code class="nm">WilyCoyote.padded</code><span class="kd">definition</span></div>
+    <p>The word with four blank cells after it (room for the cells a tick can add).</p>
+    <pre><code>def padded (w : List Sym) : List Sym := w ++ [s0, s0, s0, s0]</code></pre>
+  </article>
+  <article class="def" id="cellsTick">
+    <div class="dh"><code class="nm">WilyCoyote.cellsTick</code><span class="kd">definition</span></div>
+    <p>One tick computed cell by cell: the chain, trailing blanks removed, then `cStep`.</p>
+    <pre><code>def cellsTick (w : List Sym) : List Sym :=
+  cStep ((runCells (.arrive 0) (padded w)).1.reverse.dropWhile (· == s0)).reverse</code></pre>
+  </article>
+  <article class="def" id="cellIter">
+    <div class="dh"><code class="nm">WilyCoyote.cellIter</code><span class="kd">definition</span></div>
+    <p>The counter&#x27;s words, computed cell by cell.</p>
+    <pre><code>def cellIter : Nat → List Sym
+  | 0 =&gt; [s1, s2, s2]
+  | n + 1 =&gt; cellsTick (cellIter n)</code></pre>
+  </article>
+  <article class="def" id="signal">
+    <div class="dh"><code class="nm">WilyCoyote.signal</code><span class="kd">definition</span></div>
+    <p>The signal cell `k` (counting from 0) receives in tick `n`.</p>
+    <pre><code>def signal (k n : Nat) : Signal :=
+  (runCells (.arrive 0) (padded (cellIter n))).2.getD k .none</code></pre>
+  </article>
+  <article class="def" id="cellVal">
+    <div class="dh"><code class="nm">WilyCoyote.cellVal</code><span class="kd">definition</span></div>
+    <p>A cell that starts blank and receives the stream `s`: its value before tick `n`.</p>
+    <pre><code>def cellVal (s : Nat → Signal) : Nat → Sym
+  | 0 =&gt; s0
+  | n + 1 =&gt; (cellStep (cellVal s n) (s n)).1</code></pre>
+  </article>
+  <article class="def" id="cellOut">
+    <div class="dh"><code class="nm">WilyCoyote.cellOut</code><span class="kd">definition</span></div>
+    <p>The stream such a cell sends on: the stream map F.</p>
+    <pre><code>def cellOut (s : Nat → Signal) (n : Nat) : Signal := (cellStep (cellVal s n) (s n)).2</code></pre>
+  </article>
 </section>
 <section id="proved-basics">
   <h2>Proved: basics</h2>

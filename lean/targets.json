@@ -489,6 +489,36 @@
       ],
       "tier": 2,
       "ns": "DLBAParity"
+    },
+    "CellsTickCorrect": {
+      "tasks": [
+        "WC-141"
+      ],
+      "tier": 2
+    },
+    "SignalRecurrence": {
+      "tasks": [
+        "WC-142"
+      ],
+      "tier": 2
+    },
+    "SignalPeriodic": {
+      "tasks": [
+        "WC-143"
+      ],
+      "tier": 3
+    },
+    "CellsSafe": {
+      "tasks": [
+        "WC-144"
+      ],
+      "tier": 4
+    },
+    "IteratesSafeFromCells": {
+      "tasks": [
+        "WC-145"
+      ],
+      "tier": 3
     }
   }
 }
