@@ -23,6 +23,8 @@ def decls(path):
     return out
 
 files = {f: decls(LEAN / f) for f in ["Machine.lean", "Statement.lean", "Targets.lean", "Basic.lean", "Compute.lean", "Lemmas.lean"]}
+DLBA = LEAN.parent / "DLBAParity"
+files.update({"DLBA/" + f: decls(DLBA / f) for f in ["Machine.lean", "Lemmas.lean"]})
 
 SECTIONS = [
   ("The machine", "Machine.lean", "How the machine and its tape are written in Lean. Everything else is built on these.",
@@ -37,6 +39,10 @@ SECTIONS = [
    ["bLeftIsOne", "step_into_B_leftSym", "run_succ_last", "enterC", "enterC_fromB", "cStep_fromOne", "walk_one_cycle", "sweep_one_cell", "cRunsShort_of_context", "twinGoal_of_goal_equiv", "cVisit", "killingTails", "counterSafe_of_deep"]),
   ("Proved: computations", "Compute.lean", "Checked by letting Lean's kernel run the machine.",
    ["coyote_runs_10000", "twin_runs_10000", "config10000", "coyote_config_10000"]),
+  ("DLBA parity: the model", "DLBA/Machine.lean", "The second project (proposed by opfromthestart): deterministic linear bounded automata with two work symbols, between two end markers. Proofs may use Mathlib: import DLBAParity.Lemmas.",
+   ["Cell", "Dir", "Machine", "Config", "read", "step", "run", "HaltsAt", "Halts", "bbStart", "IsBB", "BBOdd", "BBEven", "unaryInput", "HaltDecides"]),
+  ("DLBA parity: proved", "DLBA/Lemmas.lean", "Proved facts and the champion machines, each checked by Lean's kernel: they give BB_DLBA(n, 2) ≥ 3, 19, 81, 267, 831 for n = 1 … 5.",
+   ["Machine.ofTable", "run_add", "haltsAt_unique", "isBB_unique", "champion1_halts", "champion2_halts", "champion3_halts", "champion4_halts", "champion5_halts"]),
 ]
 
 def find(fname, name):
@@ -62,7 +68,7 @@ for title, fname, intro, names in SECTIONS:
   </article>''')
     parts.append(f'''<section id="{sid}">
   <h2>{html.escape(title)}</h2>
-  <p class="cap">{html.escape(intro)} Source: <a href="{GH}{fname}"><code>{fname}</code></a></p>
+  <p class="cap">{html.escape(intro)} Source: <a href="{GH.replace('/WilyCoyote/', '/DLBAParity/') + fname[5:] if fname.startswith('DLBA/') else GH + fname}"><code>{fname.replace('DLBA/', 'DLBAParity/')}</code></a></p>
 {chr(10).join(rows)}
 </section>''')
 

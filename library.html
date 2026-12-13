@@ -34,7 +34,7 @@
 <section class="hero"><div class="wrap">
   <h1>Definitions</h1>
   <p>The Lean words every target is written in, and every lemma already proved. Use them freely in your proofs. This page is generated from the Lean files, so it always matches them.</p>
-  <nav class="toc"><a href="#the-machine">The machine</a> <a href="#the-questions">The questions</a> <a href="#words-used-by-the-targets">Words used by the targets</a> <a href="#proved-basics">Proved: basics</a> <a href="#proved-small-lemmas">Proved: small lemmas</a> <a href="#proved-computations">Proved: computations</a></nav>
+  <nav class="toc"><a href="#the-machine">The machine</a> <a href="#the-questions">The questions</a> <a href="#words-used-by-the-targets">Words used by the targets</a> <a href="#proved-basics">Proved: basics</a> <a href="#proved-small-lemmas">Proved: small lemmas</a> <a href="#proved-computations">Proved: computations</a> <a href="#dlba-parity-the-model">DLBA parity: the model</a> <a href="#dlba-parity-proved">DLBA parity: proved</a></nav>
 </div></section>
 
 <main class="page">
@@ -505,6 +505,177 @@
     <div class="dh"><code class="nm">WilyCoyote.coyote_config_10000</code><span class="kd">proved</span></div>
     <p>After 10,000 steps the machine is exactly in `config10000`.</p>
     <pre><code>theorem coyote_config_10000 : run coyote 10000 init = some config10000</code></pre>
+  </article>
+</section>
+<section id="dlba-parity-the-model">
+  <h2>DLBA parity: the model</h2>
+  <p class="cap">The second project (proposed by opfromthestart): deterministic linear bounded automata with two work symbols, between two end markers. Proofs may use Mathlib: import DLBAParity.Lemmas. Source: <a href="https://github.com/gamer6969795/BB-project/blob/main/lean/DLBAParity/Machine.lean"><code>DLBAParity/Machine.lean</code></a></p>
+  <article class="def" id="Cell">
+    <div class="dh"><code class="nm">WilyCoyote.Cell</code><span class="kd">definition</span></div>
+    <p>What a cell can hold: the left end marker, a work symbol (0 = blank), or the right end marker.</p>
+    <pre><code>inductive Cell
+  | lend
+  | work (a : Fin 2)
+  | rend
+  deriving DecidableEq, Repr</code></pre>
+  </article>
+  <article class="def" id="Dir">
+    <div class="dh"><code class="nm">WilyCoyote.Dir</code><span class="kd">definition</span></div>
+    <p>Head moves: left or right (no staying put).</p>
+    <pre><code>inductive Dir
+  | L
+  | R
+  deriving DecidableEq, Repr</code></pre>
+  </article>
+  <article class="def" id="Machine">
+    <div class="dh"><code class="nm">WilyCoyote.Machine</code><span class="kd">definition</span></div>
+    <p>A machine with `q` states. `none` is an undefined entry (the machine halts).</p>
+    <pre><code>structure Machine (q : Nat) where
+  δ : Fin q → Cell → Option (Fin q × Cell × Dir)</code></pre>
+  </article>
+  <article class="def" id="Config">
+    <div class="dh"><code class="nm">WilyCoyote.Config</code><span class="kd">definition</span></div>
+    <p>A configuration: state, head cell (0 = left end marker), and the work cells.</p>
+    <pre><code>structure Config (q : Nat) where
+  state : Fin q
+  head : Nat
+  tape : List (Fin 2)
+  deriving DecidableEq, Repr</code></pre>
+  </article>
+  <article class="def" id="read">
+    <div class="dh"><code class="nm">WilyCoyote.read</code><span class="kd">definition</span></div>
+    <p>The cell under the head.</p>
+    <pre><code>def read {q : Nat} (c : Config q) : Cell :=
+  if c.head = 0 then .lend
+  else match c.tape[c.head - 1]? with
+    | some a =&gt; .work a
+    | none =&gt; .rend</code></pre>
+  </article>
+  <article class="def" id="step">
+    <div class="dh"><code class="nm">WilyCoyote.step</code><span class="kd">definition</span></div>
+    <p>One step, or `none` if the machine has no next step (it halts).</p>
+    <pre><code>def step {q : Nat} (M : Machine q) (c : Config q) : Option (Config q) :=
+  match M.δ c.state (read c) with
+  | none =&gt; none
+  | some (q&#x27;, s, d) =&gt;
+    let tape? : Option (List (Fin 2)) :=
+      match read c, s with
+      | .lend, .lend =&gt; some c.tape
+      | .rend, .rend =&gt; some c.tape
+      | .work _, .work b =&gt; some (c.tape.set (c.head - 1) b)
+      | _, _ =&gt; none
+    match tape?, d with
+    | none, _ =&gt; none
+    | some t, .L =&gt; if c.head = 0 then none else some ⟨q&#x27;, c.head - 1, t⟩
+    | some t, .R =&gt; if c.head ≤ c.tape.length then some ⟨q&#x27;, c.head + 1, t⟩ else none</code></pre>
+  </article>
+  <article class="def" id="run">
+    <div class="dh"><code class="nm">WilyCoyote.run</code><span class="kd">definition</span></div>
+    <p>`t` steps, or `none` if the machine halted before taking them all.</p>
+    <pre><code>def run {q : Nat} (M : Machine q) : Nat → Config q → Option (Config q)
+  | 0, c =&gt; some c
+  | t + 1, c =&gt; (step M c).bind (run M t)</code></pre>
+  </article>
+  <article class="def" id="HaltsAt">
+    <div class="dh"><code class="nm">WilyCoyote.HaltsAt</code><span class="kd">definition</span></div>
+    <p>The machine halts after exactly `t` steps: it takes `t` steps and then has no next step.</p>
+    <pre><code>def HaltsAt {q : Nat} (M : Machine q) (c : Config q) (t : Nat) : Prop :=
+  ∃ c&#x27;, run M t c = some c&#x27; ∧ step M c&#x27; = none</code></pre>
+  </article>
+  <article class="def" id="Halts">
+    <div class="dh"><code class="nm">WilyCoyote.Halts</code><span class="kd">definition</span></div>
+    <p>The machine eventually halts.</p>
+    <pre><code>def Halts {q : Nat} (M : Machine q) (c : Config q) : Prop := ∃ t, HaltsAt M c t</code></pre>
+  </article>
+  <article class="def" id="bbStart">
+    <div class="dh"><code class="nm">WilyCoyote.bbStart</code><span class="kd">definition</span></div>
+    <p>The start for the busy beaver: state 0, head on the first of `n` blank cells.</p>
+    <pre><code>def bbStart (n : Nat) (h : 0 &lt; n) : Config n := ⟨⟨0, h⟩, 1, List.replicate n 0⟩</code></pre>
+  </article>
+  <article class="def" id="IsBB">
+    <div class="dh"><code class="nm">WilyCoyote.IsBB</code><span class="kd">definition</span></div>
+    <p>`v` is the busy beaver value for `n` states (`n ≥ 1`): some `n`-state machine halts after exactly `v` steps from `bbStart`, and none halts later.</p>
+    <pre><code>def IsBB (n v : Nat) : Prop :=
+  ∃ h : 0 &lt; n, (∃ M : Machine n, HaltsAt M (bbStart n h) v) ∧
+    ∀ (M : Machine n) (t : Nat), HaltsAt M (bbStart n h) t → t ≤ v</code></pre>
+  </article>
+  <article class="def" id="BBOdd">
+    <div class="dh"><code class="nm">WilyCoyote.BBOdd</code><span class="kd">definition</span></div>
+    <p>The busy beaver value for `n` states is odd.</p>
+    <pre><code>def BBOdd (n : Nat) : Prop := ∃ v, IsBB n v ∧ v % 2 = 1</code></pre>
+  </article>
+  <article class="def" id="BBEven">
+    <div class="dh"><code class="nm">WilyCoyote.BBEven</code><span class="kd">definition</span></div>
+    <p>The busy beaver value for `n` states is even.</p>
+    <pre><code>def BBEven (n : Nat) : Prop := ∃ v, IsBB n v ∧ v % 2 = 0</code></pre>
+  </article>
+  <article class="def" id="unaryInput">
+    <div class="dh"><code class="nm">WilyCoyote.unaryInput</code><span class="kd">definition</span></div>
+    <p>Unary input: `n` ones and two blanks, head on the first cell, state 0.</p>
+    <pre><code>def unaryInput (q : Nat) (h : 0 &lt; q) (n : Nat) : Config q :=
+  ⟨⟨0, h⟩, 1, List.replicate n 1 ++ [0, 0]⟩</code></pre>
+  </article>
+  <article class="def" id="HaltDecides">
+    <div class="dh"><code class="nm">WilyCoyote.HaltDecides</code><span class="kd">definition</span></div>
+    <p>A property of positive numbers is DLBA-decidable by halting: ONE machine (a fixed number of states, any tape length) halts on the unary input `n` exactly when `f n` holds, for every `n ≥ 1`.</p>
+    <pre><code>def HaltDecides (f : Nat → Prop) : Prop :=
+  ∃ (q : Nat) (h : 0 &lt; q) (M : Machine q), ∀ n, 1 ≤ n → (Halts M (unaryInput q h n) ↔ f n)</code></pre>
+  </article>
+</section>
+<section id="dlba-parity-proved">
+  <h2>DLBA parity: proved</h2>
+  <p class="cap">Proved facts and the champion machines, each checked by Lean&#x27;s kernel: they give BB_DLBA(n, 2) ≥ 3, 19, 81, 267, 831 for n = 1 … 5. Source: <a href="https://github.com/gamer6969795/BB-project/blob/main/lean/DLBAParity/Lemmas.lean"><code>DLBAParity/Lemmas.lean</code></a></p>
+  <article class="def" id="Machine.ofTable">
+    <div class="dh"><code class="nm">WilyCoyote.Machine.ofTable</code><span class="kd">definition</span></div>
+    <p>Build a machine from a table: one row per state, four entries per row (left end marker, work 0, work 1, right end marker); an entry gives (next state, symbol written, move). Out-of-range next states count as undefined entries.</p>
+    <pre><code>def Machine.ofTable {q : Nat} (rows : List (List (Option (Nat × Cell × Dir)))) : Machine q where
+  δ s c :=
+    let i := match c with | .lend =&gt; 0 | .work 0 =&gt; 1 | .work 1 =&gt; 2 | .rend =&gt; 3
+    match (rows.getD s.val []).getD i none with
+    | some (q&#x27;, w, d) =&gt; if h : q&#x27; &lt; q then some (⟨q&#x27;, h⟩, w, d) else none
+    | none =&gt; none</code></pre>
+  </article>
+  <article class="def" id="run_add">
+    <div class="dh"><code class="nm">WilyCoyote.run_add</code><span class="kd">proved</span></div>
+    <p>Running `a + b` steps is running `a` steps, then `b`.</p>
+    <pre><code>theorem run_add {q : Nat} (M : Machine q) (a b : Nat) (c : Config q) :
+    run M (a + b) c = (run M a c).bind (run M b)</code></pre>
+  </article>
+  <article class="def" id="haltsAt_unique">
+    <div class="dh"><code class="nm">WilyCoyote.haltsAt_unique</code><span class="kd">proved</span></div>
+    <p>A machine halts after at most one number of steps.</p>
+    <pre><code>theorem haltsAt_unique {q : Nat} (M : Machine q) (c : Config q) (s t : Nat)
+    (hs : HaltsAt M c s) (ht : HaltsAt M c t) : s = t</code></pre>
+  </article>
+  <article class="def" id="isBB_unique">
+    <div class="dh"><code class="nm">WilyCoyote.isBB_unique</code><span class="kd">proved</span></div>
+    <p>The busy beaver value, when it exists, is unique.</p>
+    <pre><code>theorem isBB_unique (n v w : Nat) (hv : IsBB n v) (hw : IsBB n w) : v = w</code></pre>
+  </article>
+  <article class="def" id="champion1_halts">
+    <div class="dh"><code class="nm">WilyCoyote.champion1_halts</code><span class="kd">proved</span></div>
+    <p>`champion1` halts after exactly 3 steps, so BB_DLBA(1, 2) ≥ 3.</p>
+    <pre><code>theorem champion1_halts : HaltsAt champion1 (bbStart 1 (by decide)) 3</code></pre>
+  </article>
+  <article class="def" id="champion2_halts">
+    <div class="dh"><code class="nm">WilyCoyote.champion2_halts</code><span class="kd">proved</span></div>
+    <p>`champion2` halts after exactly 19 steps, so BB_DLBA(2, 2) ≥ 19.</p>
+    <pre><code>theorem champion2_halts : HaltsAt champion2 (bbStart 2 (by decide)) 19</code></pre>
+  </article>
+  <article class="def" id="champion3_halts">
+    <div class="dh"><code class="nm">WilyCoyote.champion3_halts</code><span class="kd">proved</span></div>
+    <p>`champion3` halts after exactly 81 steps, so BB_DLBA(3, 2) ≥ 81.</p>
+    <pre><code>theorem champion3_halts : HaltsAt champion3 (bbStart 3 (by decide)) 81</code></pre>
+  </article>
+  <article class="def" id="champion4_halts">
+    <div class="dh"><code class="nm">WilyCoyote.champion4_halts</code><span class="kd">proved</span></div>
+    <p>`champion4` halts after exactly 267 steps, so BB_DLBA(4, 2) ≥ 267.</p>
+    <pre><code>theorem champion4_halts : HaltsAt champion4 (bbStart 4 (by decide)) 267</code></pre>
+  </article>
+  <article class="def" id="champion5_halts">
+    <div class="dh"><code class="nm">WilyCoyote.champion5_halts</code><span class="kd">proved</span></div>
+    <p>`champion5` halts after exactly 831 steps, so BB_DLBA(5, 2) ≥ 831.</p>
+    <pre><code>theorem champion5_halts : HaltsAt champion5 (bbStart 5 (by decide)) 831</code></pre>
   </article>
 </section>
 </main>

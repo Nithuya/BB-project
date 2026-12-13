@@ -5,7 +5,7 @@ name: Update definitions page
 on:
   push:
     branches: [main]
-    paths: ["lean/WilyCoyote/**", "lean/targets.json", "tools/make_library.py", "tools/make_statements.py"]
+    paths: ["lean/WilyCoyote/**", "lean/DLBAParity/**", "lean/targets.json", "tools/make_library.py", "tools/make_statements.py"]
   workflow_dispatch:
 
 permissions:

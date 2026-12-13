@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Paste a complete Lean file that contains `theorem WilyCoyote.Solved.<Target> : WilyCoyote.Targets.<Target>`.
+        Paste a complete Lean file that contains `theorem WilyCoyote.Solved.<Target> : WilyCoyote.Targets.<Target>` (for the DLBA project: `DLBAParity.Solved.<Target> : DLBAParity.Targets.<Target>`; DLBA proofs may import Mathlib).
         It is checked by the same automatic checks as a pull request, usually within 5 minutes, and the result is posted here.
         If Lean rejects it, the error is posted here: edit this issue with a fixed proof to try again.
   - type: input
@@ -21,7 +21,7 @@ body:
     id: proof
     attributes:
       label: Proof
-      description: The whole Lean file. Only WilyCoyote imports; no sorry, native_decide, axiom, #eval or macros.
+      description: The whole Lean file. Only the project's imports (WilyCoyote; or DLBAParity and Mathlib); no sorry, native_decide, axiom, #eval or macros.
       render: lean
       placeholder: |
         import WilyCoyote.Lemmas

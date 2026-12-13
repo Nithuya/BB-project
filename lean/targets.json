@@ -1,5 +1,5 @@
 {
-  "note": "Maps each Lean target in WilyCoyote/Targets.lean to the board task it settles. A theorem WilyCoyote.Solved.<target> of exactly type WilyCoyote.Targets.<target> settles it automatically.",
+  "note": "Maps each Lean target to the board task it settles. A theorem <ns>.Solved.<target> of exactly type <ns>.Targets.<target> settles it automatically (ns: WilyCoyote by default, DLBAParity for the DLBA project).",
   "targets": {
     "CRunsShort": {
       "tasks": [
@@ -384,6 +384,111 @@
         "WC-140"
       ],
       "tier": 3
+    },
+    "HaltBound": {
+      "tasks": [
+        "DP-001"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
+    },
+    "BBExists": {
+      "tasks": [
+        "DP-002"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
+    },
+    "BBExistsFromBound": {
+      "tasks": [
+        "DP-003"
+      ],
+      "tier": 1,
+      "ns": "DLBAParity"
+    },
+    "BB1": {
+      "tasks": [
+        "DP-004"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
+    },
+    "BB2": {
+      "tasks": [
+        "DP-005"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3": {
+      "tasks": [
+        "DP-006"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "BB4Odd": {
+      "tasks": [
+        "DP-007"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "EventuallyDecides": {
+      "tasks": [
+        "DP-008"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "NegationClosed": {
+      "tasks": [
+        "DP-009"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "AlwaysOdd": {
+      "tasks": [
+        "DP-010"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "EventuallyConstantParity": {
+      "tasks": [
+        "DP-011"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "ParityDecider": {
+      "tasks": [
+        "DP-012"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "EvenParityDecider": {
+      "tasks": [
+        "DP-013"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "ParityFromEventual": {
+      "tasks": [
+        "DP-014"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
+    },
+    "EvenFromOdd": {
+      "tasks": [
+        "DP-015"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
     }
   }
 }

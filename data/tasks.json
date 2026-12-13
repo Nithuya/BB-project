@@ -13,7 +13,44 @@
     "wiki": "https://wiki.bbchallenge.org/wiki/Wily_Coyote",
     "bbch": "https://bbchallenge.org/1RB2LA1LA_2LA0RA2RC_---0LC2RA&status=undecided"
    },
-   "active": true
+   "active": true,
+   "ns": "WilyCoyote",
+   "proofs": "lean/WilyCoyote/Proofs",
+   "statements": "lean/WilyCoyote/Targets.lean",
+   "machineFile": "lean/WilyCoyote/Machine.lean",
+   "lemmas": "WilyCoyote.Lemmas",
+   "explain": "explain.html",
+   "explainLabel": "What is Wily Coyote?",
+   "imports": "WilyCoyote modules",
+   "model": "lists left and right hold the visited cells, nearest first",
+   "leanSetup": "Lean 4 v4.36.0, core only (no Mathlib)"
+  },
+  {
+   "id": "dlba-parity",
+   "name": "DLBA parity",
+   "short": "Is the DLBA busy beaver always odd?",
+   "prefix": "DP",
+   "statement": "BB_DLBA(n, 2): one machine, halting exactly when it is odd?",
+   "blurb": "A deterministic linear bounded automaton is a Turing machine confined to the cells of its input, between two end markers. BB_DLBA(n, 2) is the longest an n-state, 2-symbol one runs on n blank cells before halting. Every value found so far is odd. Can one fixed machine, given n, tell the parity by halting? Proposed by opfromthestart.",
+   "champion": "#3RH2RA2LC3LB_0RF1RD1LB2RB_0RH1LC1RA2LG_3LD2LB2RD3LC_0RD1LE1RF0LH_0RD2RF2LE3LE_3RB2LF2LG3RD_0LF2LC2RH3LG",
+   "links": {
+    "wiki": "https://en.wikipedia.org/wiki/Linear_bounded_automaton",
+    "pr": "https://github.com/gamer6969795/BB-project/pull/24"
+   },
+   "proposedBy": "opfromthestart",
+   "active": false,
+   "ns": "DLBAParity",
+   "proofs": "lean-dlba/DLBAProofs",
+   "statements": "lean/DLBAParity/Targets.lean",
+   "machineFile": "lean/DLBAParity/Machine.lean",
+   "lemmas": "DLBAParity.Lemmas",
+   "explain": "https://github.com/gamer6969795/BB-project/blob/main/lean/DLBAParity/Machine.lean",
+   "explainLabel": "Read the model",
+   "imports": "DLBAParity modules and Mathlib",
+   "model": "cell 0 is the left end marker, cells 1..k the work cells, cell k+1 the right end marker; an undefined entry, a wrong write or a move off the tape halts",
+   "leanSetup": "Lean 4 v4.36.0 with Mathlib (v4.36.0); the statements are in core Lean",
+   "championNote": "opfromthestart's 8-state champion on 8 blank cells: it halts after 13,841 steps.",
+   "heroCode": "BB_DLBA(n, 2) for n = 1, 2, 3 … : 3, 19, 81, ≥ 267, ≥ 831, ≥ 2045, ≥ 5115, ≥ 13841"
   }
  ],
  "areas": [
@@ -25,7 +62,11 @@
   "Right end",
   "Counter",
   "Halting",
-  "Twin machine"
+  "Twin machine",
+  "Basics",
+  "Exact values",
+  "Deciding",
+  "Parity"
  ],
  "tasks": [
   {
@@ -1450,6 +1491,290 @@
    "proposedBy": "seed",
    "added": "2026-12-12",
    "critical": true
+  },
+  {
+   "id": "DP-001",
+   "area": "Basics",
+   "status": "open",
+   "tier": 2,
+   "deps": [],
+   "title": "Halting runs are shorter than the number of configurations (HaltBound)",
+   "body": "A halting run from the busy beaver start never repeats a configuration (the machine is deterministic), so it takes fewer steps than there are configurations: n states × (n + 2) head cells × 2ⁿ tapes. The usual pigeonhole argument; Mathlib's Fintype tools help.",
+   "target": "HaltBound",
+   "deliver": "lean-dlba/DLBAProofs/HaltBound.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.HaltBound with exactly the type DLBAParity.Targets.HaltBound, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-12",
+   "critical": true
+  },
+  {
+   "id": "DP-002",
+   "area": "Basics",
+   "status": "open",
+   "tier": 2,
+   "deps": [
+    "DP-003",
+    "DP-001"
+   ],
+   "title": "The busy beaver value exists (BBExists)",
+   "body": "For every n ≥ 1 there is a largest halting time among n-state machines. Follows from HaltBound by the bridge DP-003.",
+   "target": "BBExists",
+   "deliver": "lean-dlba/DLBAProofs/BBExists.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.BBExists with exactly the type DLBAParity.Targets.BBExists, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-12",
+   "critical": true
+  },
+  {
+   "id": "DP-003",
+   "area": "Bridges",
+   "status": "open",
+   "tier": 1,
+   "deps": [
+    "DP-001"
+   ],
+   "title": "Bridge: the step bound gives BBExists (BBExistsFromBound)",
+   "body": "Some machine halts at once (all entries undefined), and HaltBound bounds every halting time, so a largest one exists (Nat.find on the bounded set).",
+   "target": "BBExistsFromBound",
+   "deliver": "lean-dlba/DLBAProofs/BBExistsFromBound.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.BBExistsFromBound with exactly the type DLBAParity.Targets.BBExistsFromBound, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-12",
+   "critical": true
+  },
+  {
+   "id": "DP-004",
+   "area": "Exact values",
+   "status": "open",
+   "tier": 2,
+   "deps": [],
+   "title": "BB_DLBA(1, 2) = 3 (BB1)",
+   "body": "One state, one work cell. The champion `champion1` in DLBAParity.Lemmas halts after 3 steps (proved). Show no 1-state machine halts later: there are only 9⁴ tables, but a short case analysis is nicer. Confirmed by brute force over all 100 machines that differ in behaviour.",
+   "target": "BB1",
+   "deliver": "lean-dlba/DLBAProofs/BB1.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.BB1 with exactly the type DLBAParity.Targets.BB1, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-12",
+   "critical": false
+  },
+  {
+   "id": "DP-005",
+   "area": "Exact values",
+   "status": "open",
+   "tier": 3,
+   "deps": [
+    "DP-001"
+   ],
+   "title": "BB_DLBA(2, 2) = 19 (BB2)",
+   "body": "`champion2` halts after 19 steps (proved in DLBAParity.Lemmas). Show no 2-state machine halts later. Confirmed by brute force over all 531,441 machines that differ in behaviour; a Lean proof needs pruning or a smarter argument than listing all tables.",
+   "target": "BB2",
+   "deliver": "lean-dlba/DLBAProofs/BB2.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.BB2 with exactly the type DLBAParity.Targets.BB2, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-12",
+   "critical": false
+  },
+  {
+   "id": "DP-006",
+   "area": "Exact values",
+   "status": "open",
+   "tier": 4,
+   "deps": [
+    "DP-001"
+   ],
+   "title": "BB_DLBA(3, 2) = 81 (BB3)",
+   "body": "`champion3` halts after 81 steps (proved). The upper bound is reported by opfromthestart's search; a Lean proof needs a verified enumeration of about 2 × 10¹⁰ machines or a real argument.",
+   "target": "BB3",
+   "deliver": "lean-dlba/DLBAProofs/BB3.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.BB3 with exactly the type DLBAParity.Targets.BB3, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-12",
+   "critical": false
+  },
+  {
+   "id": "DP-007",
+   "area": "Exact values",
+   "status": "open",
+   "tier": 4,
+   "deps": [
+    "DP-001"
+   ],
+   "title": "BB_DLBA(4, 2) is odd (BB4Odd)",
+   "body": "The best 4-state machine known (`champion4`, proved) halts after 267 steps; opfromthestart reports BB_DLBA(4, 2) ≤ 383. Pinning the parity needs the exact value or a parity argument.",
+   "target": "BB4Odd",
+   "deliver": "lean-dlba/DLBAProofs/BB4Odd.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.BB4Odd with exactly the type DLBAParity.Targets.BB4Odd, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-12",
+   "critical": false
+  },
+  {
+   "id": "DP-008",
+   "area": "Deciding",
+   "status": "open",
+   "tier": 3,
+   "deps": [],
+   "title": "Eventually constant properties can be decided by halting (EventuallyDecides)",
+   "body": "Build one machine that, on unary n, handles the finitely many n below the threshold N by counting and otherwise halts (or loops forever) according to the constant value. A construction with N-dependent states, then a proof that it works for every tape length.",
+   "target": "EventuallyDecides",
+   "deliver": "lean-dlba/DLBAProofs/EventuallyDecides.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.EventuallyDecides with exactly the type DLBAParity.Targets.EventuallyDecides, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-12",
+   "critical": true
+  },
+  {
+   "id": "DP-009",
+   "area": "Deciding",
+   "status": "open",
+   "tier": 4,
+   "deps": [],
+   "title": "Deciding by halting is closed under negation (NegationClosed)",
+   "body": "From a machine that halts exactly when f n, build one that halts exactly when not. The new machine must detect, in the same linear space, that the old one runs forever. Sipser's 1980 method for space-bounded machines (search backwards from the halting configurations) is the classic route.",
+   "target": "NegationClosed",
+   "deliver": "lean-dlba/DLBAProofs/NegationClosed.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.NegationClosed with exactly the type DLBAParity.Targets.NegationClosed, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-12",
+   "critical": false
+  },
+  {
+   "id": "DP-010",
+   "area": "Parity",
+   "status": "open",
+   "tier": 4,
+   "deps": [],
+   "title": "BB_DLBA(n, 2) is odd for every n ≥ 1 (AlwaysOdd)",
+   "body": "The pattern in the data: every champion found so far has an odd value (3, 19, 81, 267, 831, 2045, 5115, 13841 for n = 1 … 8). This implies EventuallyConstantParity directly.",
+   "target": "AlwaysOdd",
+   "deliver": "lean-dlba/DLBAProofs/AlwaysOdd.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.AlwaysOdd with exactly the type DLBAParity.Targets.AlwaysOdd, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-12",
+   "critical": true
+  },
+  {
+   "id": "DP-011",
+   "area": "Parity",
+   "status": "open",
+   "tier": 4,
+   "deps": [
+    "DP-010"
+   ],
+   "title": "The parity of BB_DLBA(n, 2) is eventually constant (EventuallyConstantParity)",
+   "body": "Weaker than AlwaysOdd: from some n on, BB_DLBA(n, 2) is always odd or always even. With DP-008 it gives the main target (bridge DP-014).",
+   "target": "EventuallyConstantParity",
+   "deliver": "lean-dlba/DLBAProofs/EventuallyConstantParity.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.EventuallyConstantParity with exactly the type DLBAParity.Targets.EventuallyConstantParity, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-12",
+   "critical": true
+  },
+  {
+   "id": "DP-012",
+   "area": "Parity",
+   "status": "open",
+   "tier": 4,
+   "deps": [
+    "DP-014",
+    "DP-008",
+    "DP-011"
+   ],
+   "title": "MAIN: one machine halts exactly when BB_DLBA(n, 2) is odd (ParityDecider)",
+   "body": "One DLBA with a fixed number of states, given n in unary on any tape length, halts exactly when BB_DLBA(n, 2) is odd, for every n ≥ 1. No family of machines: a single machine. Route: eventual constancy (DP-011) plus DP-008, by the bridge DP-014.",
+   "target": "ParityDecider",
+   "deliver": "lean-dlba/DLBAProofs/ParityDecider.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.ParityDecider with exactly the type DLBAParity.Targets.ParityDecider, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-12",
+   "critical": true
+  },
+  {
+   "id": "DP-013",
+   "area": "Parity",
+   "status": "open",
+   "tier": 4,
+   "deps": [
+    "DP-015",
+    "DP-009",
+    "DP-002",
+    "DP-012"
+   ],
+   "title": "The even version: one machine halts exactly when BB_DLBA(n, 2) is even (EvenParityDecider)",
+   "body": "As the main target, with even in place of odd. Follows from the main target with closure under negation (bridge DP-015).",
+   "target": "EvenParityDecider",
+   "deliver": "lean-dlba/DLBAProofs/EvenParityDecider.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.EvenParityDecider with exactly the type DLBAParity.Targets.EvenParityDecider, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-12",
+   "critical": false
+  },
+  {
+   "id": "DP-014",
+   "area": "Bridges",
+   "status": "open",
+   "tier": 2,
+   "deps": [
+    "DP-008",
+    "DP-011"
+   ],
+   "title": "Bridge: eventual constancy gives the main target (ParityFromEventual)",
+   "body": "Prove EventuallyDecides → EventuallyConstantParity → ParityDecider: apply EventuallyDecides to BBOdd with the threshold and constant from EventuallyConstantParity.",
+   "target": "ParityFromEventual",
+   "deliver": "lean-dlba/DLBAProofs/ParityFromEventual.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.ParityFromEventual with exactly the type DLBAParity.Targets.ParityFromEventual, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-12",
+   "critical": true
+  },
+  {
+   "id": "DP-015",
+   "area": "Bridges",
+   "status": "open",
+   "tier": 2,
+   "deps": [
+    "DP-009",
+    "DP-002",
+    "DP-012"
+   ],
+   "title": "Bridge: closure under negation gives the even decider (EvenFromOdd)",
+   "body": "Prove NegationClosed → BBExists → ParityDecider → EvenParityDecider: for n ≥ 1 the busy beaver value exists and is unique (isBB_unique in DLBAParity.Lemmas), so BBEven n ↔ ¬ BBOdd n.",
+   "target": "EvenFromOdd",
+   "deliver": "lean-dlba/DLBAProofs/EvenFromOdd.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.EvenFromOdd with exactly the type DLBAParity.Targets.EvenFromOdd, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-12",
+   "critical": false
   }
  ]
 }

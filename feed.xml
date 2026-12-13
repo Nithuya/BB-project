@@ -204,6 +204,111 @@
     <summary>Holdout #532 (1RB2LA1LA_2LA0RA2RC_---1RB2RA) is reported equivalent to Wily Coyote (found by @dyuan01, bbchallenge wiki). Prove it in Lean, so one proof settles both machines.</summary>
   </entry>
   <entry>
+    <title>New task DP-015: Bridge: closure under negation gives the even decider (EvenFromOdd)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-015"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-015</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Prove NegationClosed → BBExists → ParityDecider → EvenParityDecider: for n ≥ 1 the busy beaver value exists and is unique (isBB_unique in DLBAParity.Lemmas), so BBEven n ↔ ¬ BBOdd n.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-014: Bridge: eventual constancy gives the main target (ParityFromEventual)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-014"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-014</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Prove EventuallyDecides → EventuallyConstantParity → ParityDecider: apply EventuallyDecides to BBOdd with the threshold and constant from EventuallyConstantParity.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-013: The even version: one machine halts exactly when BB_DLBA(n, 2) is even (EvenParityDecider)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-013"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-013</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. As the main target, with even in place of odd. Follows from the main target with closure under negation (bridge DP-015).</summary>
+  </entry>
+  <entry>
+    <title>New task DP-012: MAIN: one machine halts exactly when BB_DLBA(n, 2) is odd (ParityDecider)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-012"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-012</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. One DLBA with a fixed number of states, given n in unary on any tape length, halts exactly when BB_DLBA(n, 2) is odd, for every n ≥ 1. No family of machines: a single machine. Route: eventual constancy (DP-011) plus DP-008, by the bridge DP-014.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-011: The parity of BB_DLBA(n, 2) is eventually constant (EventuallyConstantParity)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-011"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-011</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Weaker than AlwaysOdd: from some n on, BB_DLBA(n, 2) is always odd or always even. With DP-008 it gives the main target (bridge DP-014).</summary>
+  </entry>
+  <entry>
+    <title>New task DP-010: BB_DLBA(n, 2) is odd for every n ≥ 1 (AlwaysOdd)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-010"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-010</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. The pattern in the data: every champion found so far has an odd value (3, 19, 81, 267, 831, 2045, 5115, 13841 for n = 1 … 8). This implies EventuallyConstantParity directly.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-009: Deciding by halting is closed under negation (NegationClosed)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-009"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-009</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. From a machine that halts exactly when f n, build one that halts exactly when not. The new machine must detect, in the same linear space, that the old one runs forever. Sipser's 1980 method for space-bounded machines (search backwards from the halting configurations) is the classic route.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-008: Eventually constant properties can be decided by halting (EventuallyDecides)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-008"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-008</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Build one machine that, on unary n, handles the finitely many n below the threshold N by counting and otherwise halts (or loops forever) according to the constant value. A construction with N-dependent states, then a proof that it works for every tape length.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-007: BB_DLBA(4, 2) is odd (BB4Odd)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-007"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-007</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. The best 4-state machine known (`champion4`, proved) halts after 267 steps; opfromthestart reports BB_DLBA(4, 2) ≤ 383. Pinning the parity needs the exact value or a parity argument.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-006: BB_DLBA(3, 2) = 81 (BB3)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-006"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-006</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. `champion3` halts after 81 steps (proved). The upper bound is reported by opfromthestart's search; a Lean proof needs a verified enumeration of about 2 × 10¹⁰ machines or a real argument.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-005: BB_DLBA(2, 2) = 19 (BB2)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-005"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-005</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. `champion2` halts after 19 steps (proved in DLBAParity.Lemmas). Show no 2-state machine halts later. Confirmed by brute force over all 531,441 machines that differ in behaviour; a Lean proof needs pruning or a smarter argument than listing all tables.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-004: BB_DLBA(1, 2) = 3 (BB1)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-004"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-004</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. One state, one work cell. The champion `champion1` in DLBAParity.Lemmas halts after 3 steps (proved). Show no 1-state machine halts later: there are only 9⁴ tables, but a short case analysis is nicer. Confirmed by brute force over all 100 machines that differ in behaviour.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-003: Bridge: the step bound gives BBExists (BBExistsFromBound)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-003"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-003</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Some machine halts at once (all entries undefined), and HaltBound bounds every halting time, so a largest one exists (Nat.find on the bounded set).</summary>
+  </entry>
+  <entry>
+    <title>New task DP-002: The busy beaver value exists (BBExists)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-002"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-002</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. For every n ≥ 1 there is a largest halting time among n-state machines. Follows from HaltBound by the bridge DP-003.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-001: Halting runs are shorter than the number of configurations (HaltBound)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-001"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-001</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. A halting run from the busy beaver start never repeats a configuration (the machine is deterministic), so it takes fewer steps than there are configurations: n states × (n + 2) head cells × 2ⁿ tapes. The usual pigeonhole argument; Mathlib's Fintype tools help.</summary>
+  </entry>
+  <entry>
     <title>The board opens with 7 Lean targets on Wily Coyote</title>
     <link href="https://gamer6969795.github.io/BB-project/"/>
     <id>tag:gamer6969795.github.io,2026:board/opened</id>

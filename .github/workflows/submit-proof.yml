@@ -1,7 +1,7 @@
 name: Proof submitted by issue
 
 # "Submit a Lean proof" issues: no fork, git or pull request needed.
-# check:  read-only job. Writes the pasted proof into Proofs/, runs exactly the checks a pull
+# check:  read-only job. Writes the pasted proof into its project's proof folder, runs exactly the checks a pull
 #         request gets (tools/lean_verify.py), and reports whether the target is proved.
 # finish: write job that runs no Lean code. It rebuilds the proof file from the issue itself,
 #         screens it again, commits it with the issue's author as the solver, records the
@@ -21,7 +21,6 @@ jobs:
       - name: Read the issue
         run: python3 tools/submission.py "$GITHUB_EVENT_PATH" meta.json
       - name: Install Lean (elan)
-        if: hashFiles('lean/WilyCoyote/Proofs/*.lean') != ''
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           bash /tmp/elan-init.sh -y --default-toolchain none
@@ -30,6 +29,16 @@ jobs:
         with:
           path: ~/.elan/toolchains
           key: elan-${{ hashFiles('lean/lean-toolchain') }}
+
+      - name: Restore Mathlib (DLBA proofs only)
+        if: hashFiles('lean-dlba/DLBAProofs/*.lean') != ''
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/mathlib
+            lean-dlba/.lake/packages
+            !lean-dlba/.lake/packages/*/.lake
+          key: mathlib-${{ hashFiles('lean-dlba/lake-manifest.json') }}
       - name: Check the proof
         run: |
           python3 - <<'EOF'
@@ -86,7 +95,7 @@ jobs:
               msg, status = meta["message"], "rejected"
           elif verdict.get("solved"):
               msg, status = (f"Lean accepted this proof of `{t}`. It has been added as "
-                             f"`lean/WilyCoyote/Proofs/{t}.lean`, the task is marked proved, and {who} is credited on the leaderboard. Thank you!"), "accepted"
+                             f"`{meta['path']}`, the task is marked proved, and {who} is credited on the leaderboard. Thank you!"), "accepted"
           else:
               msg, status = (f"Lean did not accept this proof of `{t}` yet. The end of the check's output:\n\n```\n"
                              + verdict.get("log", "").strip()[-3000:] + "\n```\n\nEdit this issue with a fixed proof and it is checked again. "
@@ -102,7 +111,8 @@ jobs:
             num=$(python3 -c "import json;print(json.load(open('meta.json'))['issue'])")
             git config user.name "openbeaver-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add "lean/WilyCoyote/Proofs/$target.lean"
+            path=$(python3 -c "import json;print(json.load(open('meta.json'))['path'])")
+            git add "$path"
             git commit -q -m "Prove $target (issue #$num)" -m "Submitted-by: $login" -m "Submission-issue: $num"
             echo "{\"ok\": true, \"solved\": [\"$target\"]}" > result.json
             python3 tools/record_solved.py result.json "$(date -u +%F)" | tee changes.txt

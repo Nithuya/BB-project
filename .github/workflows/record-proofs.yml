@@ -5,7 +5,7 @@ name: Record proofs
 on:
   push:
     branches: [main]
-    paths: ["lean/WilyCoyote/Proofs/**"]
+    paths: ["lean/WilyCoyote/Proofs/**", "lean-dlba/DLBAProofs/**"]
   workflow_dispatch:
 
 concurrency:
@@ -28,6 +28,16 @@ jobs:
         with:
           path: ~/.elan/toolchains
           key: elan-${{ hashFiles('lean/lean-toolchain') }}
+
+      - name: Restore Mathlib (DLBA proofs only)
+        if: hashFiles('lean-dlba/DLBAProofs/*.lean') != ''
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/mathlib
+            lean-dlba/.lake/packages
+            !lean-dlba/.lake/packages/*/.lake
+          key: mathlib-${{ hashFiles('lean-dlba/lake-manifest.json') }}
       - run: python3 tools/lean_verify.py --json result.json
       - uses: actions/upload-artifact@v4
         with:

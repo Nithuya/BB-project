@@ -10,6 +10,8 @@ the GitHub account behind the pull request that added the proof file (or the aut
 git history and the GitHub API when available, falling back to the commit author).
 Only target names that exist in lean/targets.json are accepted. Prints what changed."""
 import json, os, pathlib, re, subprocess, sys, datetime
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from projects import proof_path, theorem_of
 root = pathlib.Path(__file__).resolve().parent.parent
 res = json.loads(pathlib.Path(sys.argv[1]).read_text())
 date = sys.argv[2] if len(sys.argv) > 2 else datetime.date.today().isoformat()
@@ -41,9 +43,9 @@ tasks = json.loads(tp.read_text())
 changed = []
 for name in res.get("solved", []):
     if name not in targets: continue
-    proof = f"lean/WilyCoyote/Proofs/{name}.lean"
+    proof = proof_path(name)
     verdict = {"by": "Lean (automatic)", "date": date, "target": name, "proof": proof,
-               "theorem": f"WilyCoyote.Solved.{name}"}
+               "theorem": theorem_of(name)}
     solver, pr = solver_of(proof)
     if solver: verdict["solver"] = solver
     if isinstance(pr, tuple): verdict["issue"] = pr[1]
