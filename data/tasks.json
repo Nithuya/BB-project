@@ -1593,7 +1593,7 @@
   {
    "id": "WC-138",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [
     "WC-105"
@@ -1606,7 +1606,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "MachineVisitIsBVisit",
+    "proof": "lean/WilyCoyote/Proofs/MachineVisitIsBVisit.lean",
+    "theorem": "WilyCoyote.Solved.MachineVisitIsBVisit",
+    "solver": "rorogamin",
+    "issue": 45
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-139",
