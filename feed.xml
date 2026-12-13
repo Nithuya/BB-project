@@ -246,6 +246,104 @@
     <summary>A halting run from the busy beaver start never repeats a configuration (the machine is deterministic), so it takes fewer steps than there are configurations: n states × (n + 2) head cells × 2ⁿ tapes. The usual pigeonhole argument; Mathlib's Fintype tools help.</summary>
   </entry>
   <entry>
+    <title>New task DP-029: Bridge: the eight pieces give BB3 (BB3FromPieces)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-029"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-029</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Prove StateSwap → the eight BB3 pieces → BB3. champion3_halts gives 81 from below; a first move that is undefined or writes the wrong kind of symbol halts at once; a first move to state 2 becomes one to state 1 after swapping states 1 and 2.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-028: BB_DLBA(3, 2) piece B1R: first move go to state 1, write 1, move right (BB3B1R)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-028"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-028</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Every 3-state machine whose first move (state 0 on the blank first cell) is to go to state 1, write 1 and move right halts within 81 steps, if it halts. A tree-normal-form search of this piece has 2.02 million nodes (search branching on each transition when first reached; cycles are detected by repeated configurations). The BB2 proof (lean-dlba/DLBAProofs/BB2.lean, 9,496 nodes) shows one way to do it in Lean.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-027: BB_DLBA(3, 2) piece B1L: first move go to state 1, write 1, move left (BB3B1L)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-027"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-027</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Every 3-state machine whose first move (state 0 on the blank first cell) is to go to state 1, write 1 and move left halts within 81 steps, if it halts. A tree-normal-form search of this piece has 2.69 million nodes (search branching on each transition when first reached; cycles are detected by repeated configurations). The BB2 proof (lean-dlba/DLBAProofs/BB2.lean, 9,496 nodes) shows one way to do it in Lean.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-026: BB_DLBA(3, 2) piece B0R: first move go to state 1, write 0, move right (BB3B0R)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-026"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-026</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Every 3-state machine whose first move (state 0 on the blank first cell) is to go to state 1, write 0 and move right halts within 81 steps, if it halts. A tree-normal-form search of this piece has 1.28 million nodes (search branching on each transition when first reached; cycles are detected by repeated configurations). The BB2 proof (lean-dlba/DLBAProofs/BB2.lean, 9,496 nodes) shows one way to do it in Lean.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-025: BB_DLBA(3, 2) piece B0L: first move go to state 1, write 0, move left (BB3B0L)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-025"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-025</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Every 3-state machine whose first move (state 0 on the blank first cell) is to go to state 1, write 0 and move left halts within 81 steps, if it halts. A tree-normal-form search of this piece has 1.14 million nodes (search branching on each transition when first reached; cycles are detected by repeated configurations). The BB2 proof (lean-dlba/DLBAProofs/BB2.lean, 9,496 nodes) shows one way to do it in Lean.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-024: BB_DLBA(3, 2) piece A1R: first move stay in state 0, write 1, move right (BB3A1R)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-024"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-024</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Every 3-state machine whose first move (state 0 on the blank first cell) is to stay in state 0, write 1 and move right halts within 81 steps, if it halts. A tree-normal-form search of this piece has 1.64 million nodes (search branching on each transition when first reached; cycles are detected by repeated configurations). The BB2 proof (lean-dlba/DLBAProofs/BB2.lean, 9,496 nodes) shows one way to do it in Lean.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-023: BB_DLBA(3, 2) piece A1L: first move stay in state 0, write 1, move left (BB3A1L)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-023"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-023</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Every 3-state machine whose first move (state 0 on the blank first cell) is to stay in state 0, write 1 and move left halts within 81 steps, if it halts. A tree-normal-form search of this piece has 2.37 million nodes (search branching on each transition when first reached; cycles are detected by repeated configurations). The BB2 proof (lean-dlba/DLBAProofs/BB2.lean, 9,496 nodes) shows one way to do it in Lean.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-022: BB_DLBA(3, 2) piece A0R: first move stay in state 0, write 0, move right (BB3A0R)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-022"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-022</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Every 3-state machine whose first move (state 0 on the blank first cell) is to stay in state 0, write 0 and move right halts within 81 steps, if it halts. A tree-normal-form search of this piece has 1.04 million nodes (search branching on each transition when first reached; cycles are detected by repeated configurations). The BB2 proof (lean-dlba/DLBAProofs/BB2.lean, 9,496 nodes) shows one way to do it in Lean. The known champion (champion3, 81 steps) starts with this move, so this piece reaches 81 exactly.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-021: BB_DLBA(3, 2) piece A0L: first move stay in state 0, write 0, move left (BB3A0L)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-021"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-021</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Every 3-state machine whose first move (state 0 on the blank first cell) is to stay in state 0, write 0 and move left halts within 81 steps, if it halts. A tree-normal-form search of this piece has 1.04 million nodes (search branching on each transition when first reached; cycles are detected by repeated configurations). The BB2 proof (lean-dlba/DLBAProofs/BB2.lean, 9,496 nodes) shows one way to do it in Lean.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-020: Swapping two states does not change halting times (StateSwap)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-020"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-020</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. For states i, j other than the start state, swapState i j M halts at exactly the same times as M from the busy beaver start. The configurations correspond one to one (swap the state), by induction on the number of steps.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-019: Bridge: champions at even cells give AlwaysOdd (OddFromEndMarkers)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-019"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-019</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Prove HeadParity → InteriorHaltsShorter → RightEndEvenShorter → BBExists → AlwaysOdd. A champion (BBExists) cannot halt in the interior, nor on the right end when n is even, so it halts on cell 0 or on cell n + 1 with n odd: an even cell, hence an odd time by HeadParity.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-018: For even n, champions never halt on the right end marker (RightEndEvenShorter)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-018"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-018</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. With an even number of states, a machine that halts on the right end marker halts at an even time, and is beaten by some machine that halts later. Data for n = 2: the longest right-end halt is 18, against 19 at the left end. Every known champion for n = 2, 4, 6, 8 halts on the left end marker.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-017: Champions never halt in the interior (InteriorHaltsShorter)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-017"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-017</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. A machine that halts with the head on a work cell is beaten by some machine that halts later. Data: the longest halts on interior cells are 2 (n = 1), 13 (n = 2) and 56 (n = 3), against busy beaver values 3, 19, 81. One idea: modify the halting entry so the machine walks on to an end marker before halting, without disturbing the earlier run.</summary>
+  </entry>
+  <entry>
+    <title>New task DP-016: Head parity (HeadParity)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-016"/>
+    <id>tag:gamer6969795.github.io,2026:task/DP-016</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by opfromthestart. Every step moves the head exactly one cell, so after t steps from the start (cell 1) the head is on a cell of the parity of t + 1. Induction on t with run_add.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-136 Walking right: A on 0 crosses (2 1)ᵏ in 4k steps (AWalkRight) by gamer6969795</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-136"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-136/checked</id>
@@ -328,103 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-098/checked</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Prove one direction of the equivalence. The machines differ only on C reading 1 (coyote_eq_twin_off_C1 in Basic.lean). Together with WC-099 this settles WC-006.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-096 Bridge: the halting characterization plus the heart of the problem give the goal (GoalFromParts) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-096"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-096/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that HaltOnlyAtRightEnd and NeverBTwoAtRightEnd together imply that Wily Coyote never halts. Take the configuration just before a halt; step_coyote_none_iff in Basic.lean says it is C reading 0. A bridge: it only combines other targets, so no new insight about the machine is needed. Proof files may import other proofs in WilyCoyote.Proofs.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-094 Bridge: CRunsShort and BTwoRightNotZero give HaltOnlyAtRightEnd (HaltFromParts) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-094"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-094/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove the halting characterization from its two parts. Start from pre_halt in Basic.lean, which says the step before a halt is B reading 2 with a 0 to its right, or C reading 1 with a 0 to its left. A bridge: it only combines other targets, so no new insight about the machine is needed. Proof files may import other proofs in WilyCoyote.Proofs.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-093 When B reads 2 inside the tape, the next cell is not 0 (BTwoRightNotZero) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-093"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-093/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that whenever B reads a 2 and is not on the rightmost cell, the cell to its right is not a 0. Held at every step to 3 × 10⁹ (tools/check_targets.c). With WC-094 this settles the halting characterization.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-092 Bridge: only A at the left end keeps the leftmost cell off 2 (LeftEndFromOnlyA) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-092"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-092/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that if only A ever stands on the leftmost cell, the leftmost cell is never 2. Induction on the run: the leftmost cell changes only when the head is on it, and A on 1 writes 2 but then steps left onto a fresh cell.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-091 Bridge: C kept off the left end gives OnlyAAtLeftEnd (OnlyAFromCNeverLeft) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-091"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-091/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that if C never stands on the leftmost cell, only A does. B is excluded by bLeftIsOne, already proved in Lemmas.lean. A bridge: it only combines other targets, so no new insight about the machine is needed. Proof files may import other proofs in WilyCoyote.Proofs.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-090 State C never stands on the leftmost cell (CNeverAtLeftEnd) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-090"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-090/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that in state C the head always has a visited cell to its left. Held at every step to 3 × 10⁹ (tools/check_targets.c). With WC-091 this settles WC-073.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-078 Sweeping left across (2 1)ᵏ or (1 2)ᵏ takes 2k steps (ShiftSweepLeft) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-078"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-078/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove the shift rule: state A reading 1 with (2 1)ᵏ to its left reaches the far side in exactly 2k steps, swapping every 1 and 2 it passes, and the same from A reading 2 with (1 2)ᵏ to its left. True for any surrounding tape. Induction on k. The k = 1 case is already proved (sweep_one_cell in Lemmas.lean).</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-077 Walking right across (2 1)ᵏ takes exactly 4k steps (ShiftWalkRight) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-077"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-077/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove the shift rule: from state C reading 1 with 2, 1 to its left and (2 1)ᵏ to its right, after exactly 4k steps the machine is again in C reading 1, 2k cells further right, with the tape unchanged. True for any surrounding tape (checked on concrete tapes for small k). Induction on k. A building block for a fast verified simulator. The k = 1 case is already proved (walk_one_cycle in Lemmas.lean).</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-076 The Coyote side is exactly 1212… (LeftRegionAlternates) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-076"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-076/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that every visited cell left of the head and at or left of the start cell reads 1, 2, 1, 2, … counting from the leftmost cell. Held at every step to 3 × 10⁶ and every 997th step to 3 × 10⁹. Right of the head the pattern can be swapped during a leftward sweep, which is why only cells left of the head are claimed. The shift rules WC-077 and WC-078 describe how the head crosses this region.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-075 When C reads 1, the two cells to its left are 2 then 1 (CReadsOneContext) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-075"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-075/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that whenever state C reads a 1, the cell just left of the head is a 2 and the one beyond it is a 1. Held at every step to 3 × 10⁹. This is a stronger form of WC-034 (CRunsShort), which follows from it in a few lines; stronger invariants are often easier to prove by induction. Submit both proofs in one pull request to settle both tasks. The easy route: the only ways into C are from B reading 2 or from C reading 1 (enterC in Lemmas.lean). From B, enterC_fromB plus bLeftIsOne give 2, 1 to the left; from C reading 1, cStep_fromOne shows C next reads a 2, not a 1.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-074 The leftmost cell is never a 2 (LeftEndNeverTwo) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-074"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-074/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that the leftmost visited cell never holds a 2. It is a 1, except for the moment right after the tape grows left, when it is a fresh 0. Held at every step to 3 × 10⁹. Only A visits the left end (WC-073): A on 1 writes 2 but then moves left onto a fresh cell, which A turns into a 1.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-073 Only state A ever stands on the leftmost cell (OnlyAAtLeftEnd) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-073"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-073/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that whenever the head is on the leftmost visited cell, the state is A. So B and C never reach the left end, and the left end can never cause a halt. Held at every step to 3 × 10⁹. B is excluded by bLeftIsOne in Lemmas.lean (its left neighbour is a 1, not blank); for C, show it always has a 1 or 2 to its left.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-063 Halting can only happen via B reading 2 at the right end (HaltOnlyAtRightEnd) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-063"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-063/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>The only halting transition is C reading 0. Prove the machine can only ever reach it from state B reading a 2 on the rightmost visited cell. Lean already proves the step before a halt takes one of two forms (pre_halt in Basic.lean); this rules out the other, C reading 1 with a 0 to its left, which follows from WC-034. Held at every step to 3 × 10⁹.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-040 At most one stray 0, never more than 2 cells from the head (NoInteriorZero) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-040"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-040/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>B on 1 and C on 1 both write 0s inside the tape. Prove that, apart from the cell under the head, at most one visited cell holds a 0, and it is at most 2 cells from the head. Held at every step to 3 × 10⁹; the 0 is next to the head except in the 8 near misses at the right end.</summary>
   </entry>
 </feed>

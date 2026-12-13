@@ -24,7 +24,7 @@ def decls(path):
 
 files = {f: decls(LEAN / f) for f in ["Machine.lean", "Statement.lean", "Targets.lean", "Basic.lean", "Compute.lean", "Lemmas.lean"]}
 DLBA = LEAN.parent / "DLBAParity"
-files.update({"DLBA/" + f: decls(DLBA / f) for f in ["Machine.lean", "Lemmas.lean"]})
+files.update({"DLBA/" + f: decls(DLBA / f) for f in ["Machine.lean", "Lemmas.lean", "Targets.lean"]})
 
 SECTIONS = [
   ("The machine", "Machine.lean", "How the machine and its tape are written in Lean. Everything else is built on these.",
@@ -41,6 +41,7 @@ SECTIONS = [
    ["coyote_runs_10000", "twin_runs_10000", "config10000", "coyote_config_10000"]),
   ("DLBA parity: the model", "DLBA/Machine.lean", "The second project (proposed by opfromthestart): deterministic linear bounded automata with two work symbols, between two end markers. Proofs may use Mathlib: import DLBAParity.Lemmas.",
    ["Cell", "Dir", "Machine", "Config", "read", "step", "run", "HaltsAt", "Halts", "bbStart", "IsBB", "BBOdd", "BBEven", "unaryInput", "HaltDecides"]),
+  ("DLBA parity: helpers for targets", "DLBA/Targets.lean", "Definitions used by the DLBA targets.", ["swapState", "HaltsAtCell", "BB3From"]),
   ("DLBA parity: proved", "DLBA/Lemmas.lean", "Proved facts and the champion machines, each checked by Lean's kernel: they give BB_DLBA(n, 2) ≥ 3, 19, 81, 267, 831 for n = 1 … 5.",
    ["Machine.ofTable", "run_add", "haltsAt_unique", "isBB_unique", "champion1_halts", "champion2_halts", "champion3_halts", "champion4_halts", "champion5_halts"]),
 ]

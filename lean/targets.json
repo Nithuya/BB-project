@@ -519,6 +519,104 @@
         "WC-145"
       ],
       "tier": 3
+    },
+    "HeadParity": {
+      "tasks": [
+        "DP-016"
+      ],
+      "tier": 1,
+      "ns": "DLBAParity"
+    },
+    "InteriorHaltsShorter": {
+      "tasks": [
+        "DP-017"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "RightEndEvenShorter": {
+      "tasks": [
+        "DP-018"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "OddFromEndMarkers": {
+      "tasks": [
+        "DP-019"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
+    },
+    "StateSwap": {
+      "tasks": [
+        "DP-020"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
+    },
+    "BB3A0L": {
+      "tasks": [
+        "DP-021"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3A0R": {
+      "tasks": [
+        "DP-022"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3A1L": {
+      "tasks": [
+        "DP-023"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3A1R": {
+      "tasks": [
+        "DP-024"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3B0L": {
+      "tasks": [
+        "DP-025"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3B0R": {
+      "tasks": [
+        "DP-026"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3B1L": {
+      "tasks": [
+        "DP-027"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3B1R": {
+      "tasks": [
+        "DP-028"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3FromPieces": {
+      "tasks": [
+        "DP-029"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
     }
   }
 }

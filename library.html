@@ -34,7 +34,7 @@
 <section class="hero"><div class="wrap">
   <h1>Definitions</h1>
   <p>The Lean words every target is written in, and every lemma already proved. Use them freely in your proofs. This page is generated from the Lean files, so it always matches them.</p>
-  <nav class="toc"><a href="#the-machine">The machine</a> <a href="#the-questions">The questions</a> <a href="#words-used-by-the-targets">Words used by the targets</a> <a href="#proved-basics">Proved: basics</a> <a href="#proved-small-lemmas">Proved: small lemmas</a> <a href="#proved-computations">Proved: computations</a> <a href="#dlba-parity-the-model">DLBA parity: the model</a> <a href="#dlba-parity-proved">DLBA parity: proved</a></nav>
+  <nav class="toc"><a href="#the-machine">The machine</a> <a href="#the-questions">The questions</a> <a href="#words-used-by-the-targets">Words used by the targets</a> <a href="#proved-basics">Proved: basics</a> <a href="#proved-small-lemmas">Proved: small lemmas</a> <a href="#proved-computations">Proved: computations</a> <a href="#dlba-parity-the-model">DLBA parity: the model</a> <a href="#dlba-parity-helpers-for-targets">DLBA parity: helpers for targets</a> <a href="#dlba-parity-proved">DLBA parity: proved</a></nav>
 </div></section>
 
 <main class="page">
@@ -698,6 +698,31 @@
     <p>A property of positive numbers is DLBA-decidable by halting: ONE machine (a fixed number of states, any tape length) halts on the unary input `n` exactly when `f n` holds, for every `n ≥ 1`.</p>
     <pre><code>def HaltDecides (f : Nat → Prop) : Prop :=
   ∃ (q : Nat) (h : 0 &lt; q) (M : Machine q), ∀ n, 1 ≤ n → (Halts M (unaryInput q h n) ↔ f n)</code></pre>
+  </article>
+</section>
+<section id="dlba-parity-helpers-for-targets">
+  <h2>DLBA parity: helpers for targets</h2>
+  <p class="cap">Definitions used by the DLBA targets. Source: <a href="https://github.com/gamer6969795/BB-project/blob/main/lean/DLBAParity/Targets.lean"><code>DLBAParity/Targets.lean</code></a></p>
+  <article class="def" id="swapState">
+    <div class="dh"><code class="nm">WilyCoyote.swapState</code><span class="kd">definition</span></div>
+    <p>Swap two states of a machine (everywhere they occur).</p>
+    <pre><code>def swapState {n : Nat} (i j : Fin n) (M : Machine n) : Machine n where
+  δ q c :=
+    let sw := fun x : Fin n =&gt; if x = i then j else if x = j then i else x
+    (M.δ (sw q) c).map (fun e =&gt; (sw e.1, e.2.1, e.2.2))</code></pre>
+  </article>
+  <article class="def" id="HaltsAtCell">
+    <div class="dh"><code class="nm">WilyCoyote.HaltsAtCell</code><span class="kd">definition</span></div>
+    <p>The machine halts after exactly `t` steps with the head on cell `p`.</p>
+    <pre><code>def HaltsAtCell {q : Nat} (M : Machine q) (c : Config q) (t p : Nat) : Prop :=
+  ∃ c&#x27;, run M t c = some c&#x27; ∧ step M c&#x27; = none ∧ c&#x27;.head = p</code></pre>
+  </article>
+  <article class="def" id="BB3From">
+    <div class="dh"><code class="nm">WilyCoyote.BB3From</code><span class="kd">definition</span></div>
+    <p>The 3-state machines whose first move (state 0 on the blank first cell) goes to state `q`, writes `b` and moves `d` all halt within 81 steps, if they halt.</p>
+    <pre><code>def BB3From (q : Fin 3) (b : Fin 2) (d : Dir) : Prop :=
+  ∀ M : Machine 3, M.δ 0 (.work 0) = some (q, .work b, d) →
+    ∀ t, HaltsAt M (bbStart 3 (by decide)) t → t ≤ 81</code></pre>
   </article>
 </section>
 <section id="dlba-parity-proved">

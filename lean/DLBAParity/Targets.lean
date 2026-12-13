@@ -14,6 +14,16 @@ A proof of target `T` is `theorem DLBAParity.Solved.T : DLBAParity.Targets.T` in
 `lean/DLBAParity/Proofs/T.lean`. It is accepted automatically if Lean checks it.
 -/
 namespace DLBAParity
+/-- Swap two states of a machine (everywhere they occur). -/
+def swapState {n : Nat} (i j : Fin n) (M : Machine n) : Machine n where
+  δ q c :=
+    let sw := fun x : Fin n => if x = i then j else if x = j then i else x
+    (M.δ (sw q) c).map (fun e => (sw e.1, e.2.1, e.2.2))
+
+/-- The machine halts after exactly `t` steps with the head on cell `p`. -/
+def HaltsAtCell {q : Nat} (M : Machine q) (c : Config q) (t p : Nat) : Prop :=
+  ∃ c', run M t c = some c' ∧ step M c' = none ∧ c'.head = p
+
 namespace Targets
 
 /-! ## The busy beaver exists -/
@@ -82,6 +92,83 @@ def ParityFromEventual : Prop :=
 (each `n ≥ 1` has exactly one busy beaver value, so even means not odd). -/
 def EvenFromOdd : Prop :=
   NegationClosed → BBExists → ParityDecider → EvenParityDecider
+
+/-! ## Why the values are odd
+
+Every step moves the head one cell, so after `t` steps the head is on a cell of the
+parity of `t + 1`. A machine that halts on the left end marker (cell 0) therefore halts
+at an odd time, and one that halts on the right end marker (cell `n + 1`) at a time of
+the parity of `n`. Every champion found so far halts on an end marker, and for 1–3
+states the longest runs that halt anywhere else are much shorter (3 states: at most 56
+steps in the interior, against 81). -/
+
+/-- Task DP-016. Head parity: after `t` steps from the busy beaver start, the head is on
+a cell of the parity of `t + 1`. -/
+def HeadParity : Prop :=
+  ∀ (n : Nat) (h : 0 < n) (M : Machine n) (t : Nat) (c : Config n),
+    run M t (bbStart n h) = some c → c.head % 2 = (t + 1) % 2
+
+/-- Task DP-017. Champions never halt in the interior: a machine that halts with the
+head on a work cell is beaten by some machine that halts later. -/
+def InteriorHaltsShorter : Prop :=
+  ∀ (n : Nat) (h : 0 < n) (M : Machine n) (t p : Nat),
+    HaltsAtCell M (bbStart n h) t p → 1 ≤ p → p ≤ n →
+    ∃ (M' : Machine n) (t' : Nat), HaltsAt M' (bbStart n h) t' ∧ t < t'
+
+/-- Task DP-018. For an even number of states, champions never halt on the right end
+marker: such a machine is beaten by some machine that halts later. -/
+def RightEndEvenShorter : Prop :=
+  ∀ (n : Nat) (h : 0 < n) (M : Machine n) (t : Nat),
+    n % 2 = 0 → HaltsAtCell M (bbStart n h) t (n + 1) →
+    ∃ (M' : Machine n) (t' : Nat), HaltsAt M' (bbStart n h) t' ∧ t < t'
+
+/-- Task DP-019. Bridge: head parity and the two "champions halt at an even cell" facts
+give `AlwaysOdd`. -/
+def OddFromEndMarkers : Prop :=
+  HeadParity → InteriorHaltsShorter → RightEndEvenShorter → BBExists → AlwaysOdd
+
+/-! ## BB_DLBA(3, 2) = 81 in eight pieces
+
+A tree-normal-form search over 3-state machines has 20.4 million nodes. Split it by the
+machine's first transition (state 0 reading the blank first cell). States 1 and 2 play
+the same role, so after `StateSwap` only next states 0 and 1 are needed: eight pieces of
+1.0 to 2.7 million nodes each. -/
+
+/-- Task DP-020. Swapping two states other than the start state does not change when a
+machine halts from the busy beaver start. -/
+def StateSwap : Prop :=
+  ∀ (n : Nat) (h : 0 < n) (M : Machine n) (i j : Fin n) (t : Nat),
+    i ≠ ⟨0, h⟩ → j ≠ ⟨0, h⟩ →
+    (HaltsAt (swapState i j M) (bbStart n h) t ↔ HaltsAt M (bbStart n h) t)
+
+/-- The 3-state machines whose first move (state 0 on the blank first cell) goes to
+state `q`, writes `b` and moves `d` all halt within 81 steps, if they halt. -/
+def BB3From (q : Fin 3) (b : Fin 2) (d : Dir) : Prop :=
+  ∀ M : Machine 3, M.δ 0 (.work 0) = some (q, .work b, d) →
+    ∀ t, HaltsAt M (bbStart 3 (by decide)) t → t ≤ 81
+
+/-- Task DP-021. First move: stay in state 0, write 0, move left (1.0 million nodes). -/
+def BB3A0L : Prop := BB3From 0 0 .L
+/-- Task DP-022. First move: stay in state 0, write 0, move right (1.0 million nodes). -/
+def BB3A0R : Prop := BB3From 0 0 .R
+/-- Task DP-023. First move: stay in state 0, write 1, move left (2.4 million nodes). -/
+def BB3A1L : Prop := BB3From 0 1 .L
+/-- Task DP-024. First move: stay in state 0, write 1, move right (1.6 million nodes). -/
+def BB3A1R : Prop := BB3From 0 1 .R
+/-- Task DP-025. First move: go to state 1, write 0, move left (1.1 million nodes). -/
+def BB3B0L : Prop := BB3From 1 0 .L
+/-- Task DP-026. First move: go to state 1, write 0, move right (1.3 million nodes). -/
+def BB3B0R : Prop := BB3From 1 0 .R
+/-- Task DP-027. First move: go to state 1, write 1, move left (2.7 million nodes). -/
+def BB3B1L : Prop := BB3From 1 1 .L
+/-- Task DP-028. First move: go to state 1, write 1, move right (2.0 million nodes). -/
+def BB3B1R : Prop := BB3From 1 1 .R
+
+/-- Task DP-029. Bridge: the eight pieces and `StateSwap` give `BB3` (the champion gives
+81 from below, `champion3_halts`; a first move that is undefined or writes the wrong kind
+of symbol halts at once). -/
+def BB3FromPieces : Prop :=
+  StateSwap → BB3A0L → BB3A0R → BB3A1L → BB3A1R → BB3B0L → BB3B0R → BB3B1L → BB3B1R → BB3
 
 end Targets
 end DLBAParity
