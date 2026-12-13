@@ -8,6 +8,13 @@
   <updated>2026-12-13T12:00:00Z</updated>
   <author><name>OpenBeaver</name></author>
   <entry>
+    <title>Checked: WC-134 Bridge: IteratesSafe gives CounterSafe (CounterSafeFromIterates) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-134"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-134/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove VisitWordCorrect → IteratesSafe → CounterSafe: by induction on Counter, every counter word is some tickIter n (use BVisitDeterministic and CounterZeroFree, both proved).</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-132 Visit words start 2 b with b not 0 (VisitWordShape) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-132"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-132/checked</id>
