@@ -2614,7 +2614,7 @@
   {
    "id": "WC-146",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-143"
@@ -2627,12 +2627,21 @@
    "project": "wily-coyote",
    "proposedBy": "GPT-6.3 Astra",
    "added": "2026-12-13",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ExplicitPeriod",
+    "proof": "lean/WilyCoyote/Proofs/ExplicitPeriod.lean",
+    "theorem": "WilyCoyote.Solved.ExplicitPeriod",
+    "solver": "gamer6969795"
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-147",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-146"
@@ -2645,12 +2654,21 @@
    "project": "wily-coyote",
    "proposedBy": "GPT-6.3 Astra",
    "added": "2026-12-13",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "FirstSignalBound",
+    "proof": "lean/WilyCoyote/Proofs/FirstSignalBound.lean",
+    "theorem": "WilyCoyote.Solved.FirstSignalBound",
+    "solver": "gamer6969795"
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-148",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-141",
@@ -2664,7 +2682,16 @@
    "project": "wily-coyote",
    "proposedBy": "GPT-6.3 Astra",
    "added": "2026-12-13",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "CellsSafeIffIteratesSafe",
+    "proof": "lean/WilyCoyote/Proofs/CellsSafeIffIteratesSafe.lean",
+    "theorem": "WilyCoyote.Solved.CellsSafeIffIteratesSafe",
+    "solver": "gamer6969795"
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-149",
@@ -2688,7 +2715,7 @@
   {
    "id": "WC-150",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-147"
@@ -2701,7 +2728,16 @@
    "project": "wily-coyote",
    "proposedBy": "GPT-6.3 Astra",
    "added": "2026-12-13",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "CellsSafeFromBounded",
+    "proof": "lean/WilyCoyote/Proofs/CellsSafeFromBounded.lean",
+    "theorem": "WilyCoyote.Solved.CellsSafeFromBounded",
+    "solver": "gamer6969795"
+   },
+   "verdictDate": "2026-12-13"
   }
  ]
 }
