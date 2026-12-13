@@ -429,7 +429,7 @@
   {
    "id": "WC-080",
    "area": "Growth",
-   "status": "conjecture",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-076"
@@ -441,7 +441,17 @@
    "checker": "Automatic: a theorem WilyCoyote.Solved.WidthUpperBound with exactly the type WilyCoyote.Targets.WidthUpperBound, standard axioms only. Merged and recorded with no human step.",
    "project": "wily-coyote",
    "proposedBy": "seed",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "WidthUpperBound",
+    "proof": "lean/WilyCoyote/Proofs/WidthUpperBound.lean",
+    "theorem": "WilyCoyote.Solved.WidthUpperBound",
+    "solver": "rorogamin",
+    "issue": 52
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-081",
