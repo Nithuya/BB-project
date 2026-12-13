@@ -23,7 +23,50 @@
    "explainLabel": "What is Wily Coyote?",
    "imports": "WilyCoyote modules",
    "model": "lists left and right hold the visited cells, nearest first",
-   "leanSetup": "Lean 4 v4.36.0, core only (no Mathlib)"
+   "leanSetup": "Lean 4 v4.36.0, core only (no Mathlib)",
+   "directions": {
+    "title": "Where a proof could come from",
+    "lede": "The reduction is done: the open problem is one statement, CellsSafe (WC-144). A tick is a chain of identical one-cell machines, each cell's stream of signals is a fixed function of the previous cell's, and the machine halts only if a blank cell's first signal is “arrive in state 2”. Two ideas look most promising.",
+    "items": [
+     {
+      "title": "A better way to compress the streams",
+      "text": "Each cell's stream, for all time, fits in a few thousand blocks: cell 100 repeats every 2⁴³ ticks but takes about 27,000 blocks to write down. The count still grows, roughly doubling every 15 to 20 cells. Find an encoding in which the cell rule acts with finitely many cases, and a computer can check every case once: that would be a proof.",
+      "links": [
+       [
+        "Research notes",
+        "https://github.com/gamer6969795/BB-project/blob/main/research/counter-structure.md"
+       ],
+       [
+        "Exact stream simulator",
+        "https://github.com/gamer6969795/BB-project/blob/main/tools/compressed_streams.py"
+       ],
+       [
+        "Task WC-144",
+        "#WC-144"
+       ]
+      ]
+     },
+     {
+      "title": "A property the cell rule preserves",
+      "text": "Find a property of signal streams that cell 3's stream has, that the cell rule keeps from each cell to the next, and that rules out “arrive in state 2” as a blank cell's first signal. Clues: danger needs the word to end in 1 1 1, and at the right edge the scan has always arrived the safe way round (state 0 meets a 1, state 1 meets a 2).",
+      "links": [
+       [
+        "Research notes",
+        "https://github.com/gamer6969795/BB-project/blob/main/research/counter-structure.md"
+       ],
+       [
+        "Streams follow streams (WC-142)",
+        "#WC-142"
+       ],
+       [
+        "Task WC-144",
+        "#WC-144"
+       ]
+      ]
+     }
+    ],
+    "ruledOut": "Already ruled out: a finite-state encoding of the tick count, a local invariant on the word's ending, and a bounded number of blocks in the simple encoding. Wily Coyote has been simulated to about 10¹⁶⁶ steps without halting, so more simulation will not settle it."
+   }
   },
   {
    "id": "dlba-parity",

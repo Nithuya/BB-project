@@ -116,6 +116,23 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .empty{color:var(--mute);padding:14px 0;border-top:1px solid var(--line);margin:14px 0 0}
 
 </style>
+<section class="band dirs" id="directions" hidden><div class="wrap">
+  <h2 id="dirTitle"></h2>
+  <p class="lede" id="dirLede"></p>
+  <div class="dirgrid" id="dirItems"></div>
+  <p class="small dirnote" id="dirNote"></p>
+</div></section>
+<style>
+.dirs{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dirgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:22px}
+.dir{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.dir .num{font:800 14px Archivo,sans-serif;color:var(--mesa);letter-spacing:.04em}
+.dir h3{font-size:21px;font-weight:800;margin:0}
+.dir p{margin:0;font-size:15.5px;line-height:1.55}
+.dir .links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;padding-top:6px;font-size:14.5px}
+.dirnote{color:var(--mute);margin-top:16px;max-width:80ch}
+</style>
+
 <section class="band" id="desk"><div class="wrap two">
   <div class="panel"><h3>Proofs being checked</h3><p class="lede">Open pull requests. A proof of a target that passes Lean is merged automatically.</p><div id="queue"></div></div>
   <div class="panel"><h3>The desk</h3><p class="lede">Targets being worked on now, newest first. A claim holds a target for 7 days.</p><div id="leases"></div></div>
@@ -437,6 +454,7 @@ function leaderboard() {
   const left = ALL.filter(t => t.status !== "checked").reduce((s, t) => s + (PTS[t.tier] || 1), 0);
   $("lbnote").textContent = `Both projects count. ${left} points still unclaimed across ${ALL.filter(t => t.status !== "checked").length} open targets.` + (live.ok ? "" : " Current claims load from GitHub on the published site.");
 }
+$("dirItems").addEventListener("click", e => { const a = e.target.closest("[data-open]"); if (a && byId.has(a.dataset.open)) { e.preventDefault(); openTask(a.dataset.open); } });
 $("lb").addEventListener("click", e => { const a = e.target.closest("[data-open]"); if (a && byId.has(a.dataset.open)) { e.preventDefault(); openTask(a.dataset.open); } });
 
 // ---------- map ----------
@@ -543,7 +561,16 @@ $("view").addEventListener("change", () => { row = 0; cx.fillStyle = "#060b17"; 
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) { running = false; $("play").textContent = "Play"; }
 
 // ---------- load data, then go ----------
-function render() { stats(); desk(); leaderboard(); board(); drawMap(); }
+function directions() {
+  const d = P.directions, sec = $("directions");
+  if (!d) { sec.hidden = true; return; }
+  sec.hidden = false;
+  $("dirTitle").textContent = d.title; $("dirLede").textContent = d.lede;
+  $("dirItems").innerHTML = d.items.map((it, i) => `<div class="dir"><span class="num">DIRECTION ${i + 1}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p>
+    <div class="links">${it.links.map(([l, u]) => u.startsWith("#") ? `<a href="${esc(u)}" data-open="${esc(u.slice(1))}">${esc(l)}</a>` : `<a href="${esc(u)}">${esc(l)}</a>`).join("")}</div></div>`).join("");
+  $("dirNote").textContent = d.ruledOut || "";
+}
+function render() { stats(); desk(); directions(); leaderboard(); board(); drawMap(); }
 fetch("data/tasks.json").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
   const qp = new URLSearchParams(location.search).get("p"), hashTask = d.tasks.find(t => t.id === location.hash.slice(1));
   P = d.projects.find(p => p.id === qp) || (hashTask && d.projects.find(p => p.id === hashTask.project)) || d.projects.find(p => p.active) || d.projects[0];
