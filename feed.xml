@@ -8,6 +8,13 @@
   <updated>2026-12-13T12:00:00Z</updated>
   <author><name>OpenBeaver</name></author>
   <entry>
+    <title>Checked: WC-132 Visit words start 2 b with b not 0 (VisitWordShape) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-132"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-132/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>For a word starting with 1, without 0s and not dangerous, visitWord starts with 2 followed by a nonzero cell, so the C-visit that follows is the three-step cVisit. Checked on 1,904 words.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-131 Visit words have no 0s (VisitWordZeroFree) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-131"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-131/checked</id>

@@ -1338,7 +1338,7 @@
   {
    "id": "WC-132",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [
     "WC-131"
@@ -1351,7 +1351,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "VisitWordShape",
+    "proof": "lean/WilyCoyote/Proofs/VisitWordShape.lean",
+    "theorem": "WilyCoyote.Solved.VisitWordShape",
+    "solver": "rorogamin",
+    "issue": 29
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-133",
