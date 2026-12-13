@@ -1235,7 +1235,7 @@
   {
    "id": "WC-124",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [],
    "title": "Exit once the automaton dies (ScanExitDead)",
@@ -1246,7 +1246,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ScanExitDead",
+    "proof": "lean/WilyCoyote/Proofs/ScanExitDead.lean",
+    "theorem": "WilyCoyote.Solved.ScanExitDead",
+    "solver": "rorogamin",
+    "issue": 40
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-125",

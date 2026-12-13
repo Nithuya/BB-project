@@ -71,6 +71,13 @@
     <summary>B reads the blank past the end, writes 2 and the head sweeps back: w.length + 1 steps, leaving visitWord w. Checked in the exact Lean tape model on 144 words.</summary>
   </entry>
   <entry>
+    <title>Checked: WC-124 Exit once the automaton dies (ScanExitDead) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-124"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-124/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>When the automaton dies (only possible on a 2 after state 2), the head is in state A and sweeps straight back to cell 0, swapping every cell, in at most u.length + 3 steps, leaving visitWord (u ++ rest). Checked in the exact Lean tape model on 3,487 cases (all words up to length 11).</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-123 Bridge: the one-cell steps give ScanReach (ScanReachFromSteps) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-123"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-123/checked</id>
