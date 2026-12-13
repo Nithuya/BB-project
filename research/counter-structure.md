@@ -70,15 +70,14 @@ So the streams carry far less information than their length (cell 100: a cycle o
 about 27,000 blocks), but not a bounded amount: the block count roughly doubles every 15–20 cells.
 A bounded description would need a better encoding than blocks-with-counts, if one exists.
 
-## Verified much further
+## A check, not a record
 
 The compressed streams are exact for all time; they agree with direct simulation at every check
-up to tick 1.7 million. They show that **no cell up to index 112 ever first hears "arrive in
-state 2"**: the counter has no dangerous word while the word is at most 113 cells long, i.e. for
-at least the first **1.12 × 10¹¹ ticks** (cell 112 is first reached at tick 112,354,169,343).
-Each tick costs more machine steps as time goes on, so this is very roughly 10²² machine steps or
-more (an estimate, not a checked figure). Run `python3 tools/compressed_streams.py 112`
-(about 10 minutes).
+up to tick 1.7 million, and they show that no cell up to index 112 ever first hears "arrive in
+state 2" (no danger for at least the first 1.12 × 10¹¹ ticks, very roughly 10²² machine steps).
+This is **far short of what is already known**: Wily Coyote has been reported simulated to
+about 10¹⁶⁶ steps without halting. The value of `tools/compressed_streams.py` is the exact
+cell-by-cell description of the streams, not the length of the check.
 
 ## What this suggests
 

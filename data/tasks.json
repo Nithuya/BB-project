@@ -2233,7 +2233,7 @@
    "added": "2026-12-13",
    "critical": true,
    "notes": [
-    "Research notes (2026-12-13): danger needs the word to end in 111 (only four endings occur: 122, 111, 211, 222); no local invariant on endings exists (they stay restricted only because of what arrives from the left). Streams compress well but not boundedly (cell 100: a 2^43-tick cycle in about 27,000 blocks). Exact compressed streams show no cell up to index 112 first hears arrive 2: no danger for at least the first 1.12 × 10^11 ticks. Details: research/counter-structure.md; tools/compressed_streams.py."
+    "Research notes (2026-12-13): danger needs the word to end in 111 (only four endings occur: 122, 111, 211, 222); no local invariant on endings exists (they stay restricted only because of what arrives from the left). Streams compress well but not boundedly (cell 100: a 2^43-tick cycle in about 27,000 blocks). Exact compressed streams (tools/compressed_streams.py) describe every cell's stream for all time; they confirm no cell up to index 112 first hears arrive 2 (far short of the reported 10^166-step simulation, but exact cell by cell). Details: research/counter-structure.md; tools/compressed_streams.py."
    ]
   },
   {
