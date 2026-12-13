@@ -1511,7 +1511,7 @@
   {
    "id": "WC-139",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-137",
@@ -1528,7 +1528,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "MachineFollowsTickFromParts",
+    "proof": "lean/WilyCoyote/Proofs/MachineFollowsTickFromParts.lean",
+    "theorem": "WilyCoyote.Solved.MachineFollowsTickFromParts",
+    "solver": "rorogamin",
+    "issue": 33
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-140",

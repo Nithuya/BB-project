@@ -8,6 +8,13 @@
   <updated>2026-12-13T12:00:00Z</updated>
   <author><name>OpenBeaver</name></author>
   <entry>
+    <title>Checked: WC-139 Bridge: the parts give MachineFollowsTick (MachineFollowsTickFromParts) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-139"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-139/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Induction over the B-entries from step 17: B-visit (MachineVisitIsBVisit, VisitDangerHalts, VisitWordCorrect), trip (TripRule, cell 0 holds 1 so the next entry is C), C-visit (cVisit with VisitWordShape), trip (cell 0 holds 2, so the next entry is B).</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-134 Bridge: IteratesSafe gives CounterSafe (CounterSafeFromIterates) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-134"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-134/checked</id>
