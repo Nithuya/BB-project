@@ -2590,6 +2590,98 @@
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-13",
    "critical": false
+  },
+  {
+   "id": "WC-146",
+   "area": "Counter",
+   "status": "open",
+   "tier": 3,
+   "deps": [
+    "WC-143"
+   ],
+   "title": "An explicit period (ExplicitPeriod)",
+   "body": "From cell 3 on, cell k's stream repeats with period 2^(k-1) from tick 2^(k-1)-4 on. Low cells cycle with period 4; each cell's value map over one input period is constant or a permutation of {1,2}, so it satisfies f^3 = f and the period at most doubles, from a uniform starting time. Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.",
+   "target": "ExplicitPeriod",
+   "deliver": "lean/WilyCoyote/Proofs/ExplicitPeriod.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.ExplicitPeriod with exactly the type WilyCoyote.Targets.ExplicitPeriod, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "GPT-6.3 Astra",
+   "added": "2026-12-13",
+   "critical": false
+  },
+  {
+   "id": "WC-147",
+   "area": "Counter",
+   "status": "open",
+   "tier": 3,
+   "deps": [
+    "WC-146"
+   ],
+   "title": "A deadline for the first signal (FirstSignalBound)",
+   "body": "The first signal other than none reaching cell k >= 3 arrives before tick 2^k - 4: otherwise one period earlier it would already have arrived. Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.",
+   "target": "FirstSignalBound",
+   "deliver": "lean/WilyCoyote/Proofs/FirstSignalBound.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.FirstSignalBound with exactly the type WilyCoyote.Targets.FirstSignalBound, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "GPT-6.3 Astra",
+   "added": "2026-12-13",
+   "critical": false
+  },
+  {
+   "id": "WC-148",
+   "area": "Counter",
+   "status": "open",
+   "tier": 3,
+   "deps": [
+    "WC-141",
+    "WC-145"
+   ],
+   "title": "Cells core = word core (CellsSafeIffIteratesSafe)",
+   "body": "CellsSafe <-> IteratesSafe: both are equivalent to the unguarded stream recurrence (the first WC-142). Makes the prose claim 'equivalent to the main problem' for WC-144 formal. Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.",
+   "target": "CellsSafeIffIteratesSafe",
+   "deliver": "lean/WilyCoyote/Proofs/CellsSafeIffIteratesSafe.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.CellsSafeIffIteratesSafe with exactly the type WilyCoyote.Targets.CellsSafeIffIteratesSafe, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "GPT-6.3 Astra",
+   "added": "2026-12-13",
+   "critical": false
+  },
+  {
+   "id": "WC-149",
+   "area": "Counter",
+   "status": "open",
+   "tier": 4,
+   "deps": [
+    "WC-146",
+    "WC-147"
+   ],
+   "title": "The core in a finite window per cell (BoundedCellsSafe)",
+   "body": "Equivalent to the main problem (WC-147, WC-148, WC-150), but each cell k only has to be checked for its first signal before tick 2^k - 4. The column index is still unbounded, so no finite computation settles it. Idea for an attack: an induction over cells using the explicit period (WC-146). Reformulation due to GPT-6.3 Astra (busy-beaver-results-2026-12-13).",
+   "target": "BoundedCellsSafe",
+   "deliver": "lean/WilyCoyote/Proofs/BoundedCellsSafe.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.BoundedCellsSafe with exactly the type WilyCoyote.Targets.BoundedCellsSafe, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "GPT-6.3 Astra",
+   "added": "2026-12-13",
+   "critical": true
+  },
+  {
+   "id": "WC-150",
+   "area": "Counter",
+   "status": "open",
+   "tier": 3,
+   "deps": [
+    "WC-147"
+   ],
+   "title": "Bridge: the bounded core gives CellsSafe (CellsSafeFromBounded)",
+   "body": "BoundedCellsSafe -> CellsSafe, since every first signal arrives inside the window (WC-147). Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.",
+   "target": "CellsSafeFromBounded",
+   "deliver": "lean/WilyCoyote/Proofs/CellsSafeFromBounded.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.CellsSafeFromBounded with exactly the type WilyCoyote.Targets.CellsSafeFromBounded, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "GPT-6.3 Astra",
+   "added": "2026-12-13",
+   "critical": true
   }
  ]
 }

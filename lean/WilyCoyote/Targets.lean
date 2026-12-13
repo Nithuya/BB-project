@@ -691,5 +691,27 @@ where the scan reaches the first blank cell in state 2, and cells past the end o
 word have received nothing before). -/
 def IteratesSafeFromCells : Prop := CellsTickCorrect → CellsSafe → IteratesSafe
 
+/-- Task WC-146. An explicit period: from cell 3 on, cell `k`'s stream repeats with period
+`2^(k-1)` from tick `2^(k-1) - 4` on. (Result of GPT-6.3 Astra, 2026-12-13.) -/
+def ExplicitPeriod : Prop :=
+  ∀ k n, 3 ≤ k → 2 ^ (k - 1) ≤ n + 4 → signal k (n + 2 ^ (k - 1)) = signal k n
+
+/-- Task WC-147. A deadline for the first signal: the first signal other than `none` that
+reaches cell `k ≥ 3` arrives before tick `2^k - 4`. -/
+def FirstSignalBound : Prop :=
+  ∀ k n, 3 ≤ k → (∀ m, m < n → signal k m = .none) → signal k n ≠ .none → n + 4 < 2 ^ k
+
+/-- Task WC-148. The cell-by-cell core is exactly the word-level core. -/
+def CellsSafeIffIteratesSafe : Prop := CellsSafe ↔ IteratesSafe
+
+/-- Task WC-149. The core with a finite time window per cell: a first signal to cell `k`
+that arrives before tick `2^k - 4` is never "arrive in state 2". Equivalent to the main
+problem (see WC-147, WC-148, WC-150); the column index is still unbounded. -/
+def BoundedCellsSafe : Prop :=
+  ∀ k n, 3 ≤ k → n + 4 < 2 ^ k → (∀ m, m < n → signal k m = .none) → signal k n ≠ .arrive 2
+
+/-- Task WC-150. Bridge: the bounded core gives the cell-by-cell core. -/
+def CellsSafeFromBounded : Prop := BoundedCellsSafe → CellsSafe
+
 end Targets
 end WilyCoyote

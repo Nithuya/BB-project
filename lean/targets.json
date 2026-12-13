@@ -617,6 +617,36 @@
       ],
       "tier": 2,
       "ns": "DLBAParity"
+    },
+    "ExplicitPeriod": {
+      "tasks": [
+        "WC-146"
+      ],
+      "tier": 3
+    },
+    "FirstSignalBound": {
+      "tasks": [
+        "WC-147"
+      ],
+      "tier": 3
+    },
+    "CellsSafeIffIteratesSafe": {
+      "tasks": [
+        "WC-148"
+      ],
+      "tier": 3
+    },
+    "BoundedCellsSafe": {
+      "tasks": [
+        "WC-149"
+      ],
+      "tier": 4
+    },
+    "CellsSafeFromBounded": {
+      "tasks": [
+        "WC-150"
+      ],
+      "tier": 3
     }
   }
 }
