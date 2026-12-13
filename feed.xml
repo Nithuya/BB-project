@@ -169,6 +169,13 @@
     <summary>Run on its own (nothing to the left, blanks to the right), a B-visit to a word without 0s can put B on a 2 at the right end only if the 4-state danger automaton accepts the word. Checked on all 32,766 such words up to length 14, and the automaton matches brute force on all 131,070 words up to length 16 (tools/check_danger.py). The automaton reads the same backwards; induction along the word. Split: the B-visit is a scan; see ScanStep0–2, ScanReach, the exit targets, VisitWordCorrect and the bridge WC-130.</summary>
   </entry>
   <entry>
+    <title>Checked: WC-079 At least √(2n/3) cells are visited after n steps (WidthLowerBound) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-079"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-079/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove that after n steps the number of visited cells w satisfies 2n ≤ 3w². Held at every step to 3 × 10⁹ (tools/check_targets.c). Together with WC-080 this is the square-root law for the Coyote side: w² / n tends to 2/3.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-136 Walking right: A on 0 crosses (2 1)ᵏ in 4k steps (AWalkRight) by gamer6969795</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-136"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-136/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:task/DP-008</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Proposed by opfromthestart. Build one machine that, on unary n, handles the finitely many n below the threshold N by counting and otherwise halts (or loops forever) according to the constant value. A construction with N-dependent states, then a proof that it works for every tape length.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-007: BB_DLBA(4, 2) is odd (BB4Odd)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-007"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-007</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. The best 4-state machine known (`champion4`, proved) halts after 267 steps; opfromthestart reports BB_DLBA(4, 2) ≤ 383. Pinning the parity needs the exact value or a parity argument.</summary>
   </entry>
 </feed>

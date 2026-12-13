@@ -402,7 +402,7 @@
   {
    "id": "WC-079",
    "area": "Growth",
-   "status": "conjecture",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-076"
@@ -414,7 +414,17 @@
    "checker": "Automatic: a theorem WilyCoyote.Solved.WidthLowerBound with exactly the type WilyCoyote.Targets.WidthLowerBound, standard axioms only. Merged and recorded with no human step.",
    "project": "wily-coyote",
    "proposedBy": "seed",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "WidthLowerBound",
+    "proof": "lean/WilyCoyote/Proofs/WidthLowerBound.lean",
+    "theorem": "WilyCoyote.Solved.WidthLowerBound",
+    "solver": "rorogamin",
+    "issue": 51
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-080",
