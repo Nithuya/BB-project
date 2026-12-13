@@ -2321,7 +2321,7 @@
   {
    "id": "DP-016",
    "area": "Parity",
-   "status": "open",
+   "status": "checked",
    "tier": 1,
    "deps": [],
    "title": "Head parity (HeadParity)",
@@ -2333,7 +2333,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-13",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "HeadParity",
+    "proof": "lean-dlba/DLBAProofs/HeadParity.lean",
+    "theorem": "DLBAParity.Solved.HeadParity",
+    "solver": "dfgih",
+    "issue": 63
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "DP-017",

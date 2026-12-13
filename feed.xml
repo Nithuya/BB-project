@@ -211,6 +211,13 @@
     <summary>Prove that after n steps the number of visited cells w satisfies 2n ≤ 3w². Held at every step to 3 × 10⁹ (tools/check_targets.c). Together with WC-080 this is the square-root law for the Coyote side: w² / n tends to 2/3.</summary>
   </entry>
   <entry>
+    <title>Checked: DP-016 Head parity (HeadParity) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-016"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-016/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Every step moves the head exactly one cell, so after t steps from the start (cell 1) the head is on a cell of the parity of t + 1. Induction on t with run_add.</summary>
+  </entry>
+  <entry>
     <title>Checked: DP-015 Bridge: closure under negation gives the even decider (EvenFromOdd) by opfromthestart</title>
     <link href="https://gamer6969795.github.io/BB-project/#DP-015"/>
     <id>tag:gamer6969795.github.io,2026:verdict/DP-015/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-110/checked</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Prove that WC-105 to WC-109 together give WC-095. Take a moment when B reads 2 on the last cell; go back to the last time the head stepped from cell 0 onto cell 1. If that visit started in C, cVisit (Lemmas.lean) shows it ends in 3 steps without B. If it started in B, the frame lemma turns the real run into the isolated one, so BVisitDanger says the starting word was dangerous, contradicting OrbitAvoidsDanger. The first few steps can be checked by computation. Long, but no new insight about the machine.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-107 After the first step, every B-visit starts on a word without 0s (EntryWordsZeroFree) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-107"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-107/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that whenever the head steps from cell 0 onto cell 1 in state B, from step 2 on, the cells from 1 to the right end contain no 0. Held for every visit up to 3 × 10⁹ steps (tools/check_counter_entries.c).</summary>
   </entry>
 </feed>
