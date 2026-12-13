@@ -183,6 +183,27 @@
     <summary>Prove that after n steps the number of visited cells w satisfies 2n ≤ 3w². Held at every step to 3 × 10⁹ (tools/check_targets.c). Together with WC-080 this is the square-root law for the Coyote side: w² / n tends to 2/3.</summary>
   </entry>
   <entry>
+    <title>Checked: DP-015 Bridge: closure under negation gives the even decider (EvenFromOdd) by opfromthestart</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-015"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-015/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove NegationClosed → BBExists → ParityDecider → EvenParityDecider: for n ≥ 1 the busy beaver value exists and is unique (isBB_unique in DLBAParity.Lemmas), so BBEven n ↔ ¬ BBOdd n.</summary>
+  </entry>
+  <entry>
+    <title>Checked: DP-014 Bridge: eventual constancy gives the main target (ParityFromEventual) by opfromthestart</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-014"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-014/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove EventuallyDecides → EventuallyConstantParity → ParityDecider: apply EventuallyDecides to BBOdd with the threshold and constant from EventuallyConstantParity.</summary>
+  </entry>
+  <entry>
+    <title>Checked: DP-003 Bridge: the step bound gives BBExists (BBExistsFromBound) by opfromthestart</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-003"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-003/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Some machine halts at once (all entries undefined), and HaltBound bounds every halting time, so a largest one exists (Nat.find on the bounded set).</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-136 Walking right: A on 0 crosses (2 1)ᵏ in 4k steps (AWalkRight) by gamer6969795</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-136"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-136/checked</id>
@@ -405,26 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:task/DP-012</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Proposed by opfromthestart. One DLBA with a fixed number of states, given n in unary on any tape length, halts exactly when BB_DLBA(n, 2) is odd, for every n ≥ 1. No family of machines: a single machine. Route: eventual constancy (DP-011) plus DP-008, by the bridge DP-014.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-011: The parity of BB_DLBA(n, 2) is eventually constant (EventuallyConstantParity)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-011"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-011</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. Weaker than AlwaysOdd: from some n on, BB_DLBA(n, 2) is always odd or always even. With DP-008 it gives the main target (bridge DP-014).</summary>
-  </entry>
-  <entry>
-    <title>New task DP-010: BB_DLBA(n, 2) is odd for every n ≥ 1 (AlwaysOdd)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-010"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-010</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. The pattern in the data: every champion found so far has an odd value (3, 19, 81, 267, 831, 2045, 5115, 13841 for n = 1 … 8). This implies EventuallyConstantParity directly.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-009: Deciding by halting is closed under negation (NegationClosed)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-009"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-009</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. From a machine that halts exactly when f n, build one that halts exactly when not. The new machine must detect, in the same linear space, that the old one runs forever. Sipser's 1980 method for space-bounded machines (search backwards from the halting configurations) is the classic route.</summary>
   </entry>
 </feed>

@@ -1782,7 +1782,7 @@
   {
    "id": "DP-003",
    "area": "Bridges",
-   "status": "open",
+   "status": "checked",
    "tier": 1,
    "deps": [
     "DP-001"
@@ -1796,7 +1796,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "BBExistsFromBound",
+    "proof": "lean-dlba/DLBAProofs/BBExistsFromBound.lean",
+    "theorem": "DLBAParity.Solved.BBExistsFromBound",
+    "solver": "opfromthestart",
+    "pr": 53
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "DP-004",
@@ -1988,7 +1998,7 @@
   {
    "id": "DP-014",
    "area": "Bridges",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [
     "DP-008",
@@ -2003,12 +2013,22 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ParityFromEventual",
+    "proof": "lean-dlba/DLBAProofs/ParityFromEventual.lean",
+    "theorem": "DLBAParity.Solved.ParityFromEventual",
+    "solver": "opfromthestart",
+    "pr": 53
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "DP-015",
    "area": "Bridges",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [
     "DP-009",
@@ -2024,7 +2044,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-12",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "EvenFromOdd",
+    "proof": "lean-dlba/DLBAProofs/EvenFromOdd.lean",
+    "theorem": "DLBAParity.Solved.EvenFromOdd",
+    "solver": "opfromthestart",
+    "pr": 53
+   },
+   "verdictDate": "2026-12-13"
   }
  ]
 }
