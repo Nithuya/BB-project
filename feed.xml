@@ -5,8 +5,15 @@
   <link href="https://gamer6969795.github.io/BB-project/"/>
   <link rel="self" href="https://gamer6969795.github.io/BB-project/feed.xml"/>
   <id>https://gamer6969795.github.io/BB-project/feed.xml</id>
-  <updated>2026-12-12T12:00:00Z</updated>
+  <updated>2026-12-13T12:00:00Z</updated>
   <author><name>OpenBeaver</name></author>
+  <entry>
+    <title>Checked: WC-125 Exit at the end of a word ending in automaton state 0 (ScanExitEnd0) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-125"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-125/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>B reads the blank past the end, writes 2 and the head sweeps back: w.length + 1 steps, leaving visitWord w. Checked in the exact Lean tape model on 144 words.</summary>
+  </entry>
   <entry>
     <title>Checked: WC-136 Walking right: A on 0 crosses (2 1)ᵏ in 4k steps (AWalkRight) by gamer6969795</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-136"/>
