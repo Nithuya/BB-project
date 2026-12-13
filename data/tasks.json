@@ -913,7 +913,7 @@
   {
    "id": "WC-111",
    "area": "Counter",
-   "status": "conjecture",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-105",
@@ -930,7 +930,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "MachineFollowsTick",
+    "proof": "lean/WilyCoyote/Proofs/MachineFollowsTick.lean",
+    "theorem": "WilyCoyote.Solved.MachineFollowsTick",
+    "solver": "rorogamin",
+    "issue": 50
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-112",

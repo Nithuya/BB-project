@@ -148,6 +148,13 @@
     <summary>The B-visit is a left-to-right scan. Prove the step from one new cell to the next when the danger automaton is in state 0 (the head is in state B). It takes at most 3 steps and only looks one cell back, so it is a short case analysis on the next symbol and the cell behind the head. Checked in the exact Lean tape model on every word up to length 9 (2,272 cases across the three ScanStep targets) and in the Lean kernel on 40 random instances.</summary>
   </entry>
   <entry>
+    <title>Checked: WC-111 The machine follows the counter's tick (MachineFollowsTick) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-111"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-111/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove that from step 17 on, every B-visit of the machine starts on a word of Counter: the words obtained from 1 2 2 by repeatedly applying Tick (an isolated B-visit, then the 3-step C-step). Held for every visit up to 3 × 10⁹ steps: all 22,357 ticks match (tools/check_counter_tick.c). The frame lemma (WC-105) turns each real B-visit into the isolated one; EntryShape (WC-108) makes each C-visit the C-step. Split: the trip rule (WC-137), MachineVisitIsBVisit (WC-138) and the computed visit, bridge WC-139.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-108 Every visit starts in B or as the harmless 3-step C-visit (EntryShape) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-108"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-108/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:task/DP-007</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Proposed by opfromthestart. The best 4-state machine known (`champion4`, proved) halts after 267 steps; opfromthestart reports BB_DLBA(4, 2) ≤ 383. Pinning the parity needs the exact value or a parity argument.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-006: BB_DLBA(3, 2) = 81 (BB3)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-006"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-006</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. `champion3` halts after 81 steps (proved). The upper bound is reported by opfromthestart's search; a Lean proof needs a verified enumeration of about 2 × 10¹⁰ machines or a real argument.</summary>
   </entry>
 </feed>
