@@ -204,6 +204,13 @@
     <summary>Build one machine that, on unary n, handles the finitely many n below the threshold N by counting and otherwise halts (or loops forever) according to the constant value. A construction with N-dependent states, then a proof that it works for every tape length.</summary>
   </entry>
   <entry>
+    <title>Checked: DP-005 BB_DLBA(2, 2) = 19 (BB2) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-005"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-005/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>`champion2` halts after 19 steps (proved in DLBAParity.Lemmas). Show no 2-state machine halts later. Confirmed by brute force over all 531,441 machines that differ in behaviour; a Lean proof needs pruning or a smarter argument than listing all tables.</summary>
+  </entry>
+  <entry>
     <title>Checked: DP-004 BB_DLBA(1, 2) = 3 (BB1) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#DP-004"/>
     <id>tag:gamer6969795.github.io,2026:verdict/DP-004/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-034/checked</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Prove that whenever state C reads a 1, the cell to its left is a 2. Then C writes 0, steps onto that 2 and leaves at once, so C can never walk left over a run of 1s. Held at every step to 3 × 10⁹. No simple local pattern explains it, because adjacent 1s do occur elsewhere on the tape, so the proof needs an invariant describing the tape near the head. It may be easiest to prove together with WC-040 as one joint invariant. It follows at once from WC-075: WilyCoyote.cRunsShort_of_context in Lemmas.lean is already proved.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-006 #531 halts if and only if #532 halts (Equivalence) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-006"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-006/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Holdout #532 (1RB2LA1LA_2LA0RA2RC_---1RB2RA) is reported equivalent to Wily Coyote (found by @dyuan01, bbchallenge wiki). Prove it in Lean, so one proof settles both machines.</summary>
   </entry>
 </feed>

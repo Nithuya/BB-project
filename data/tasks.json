@@ -1858,7 +1858,7 @@
   {
    "id": "DP-005",
    "area": "Exact values",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "DP-001"
@@ -1872,7 +1872,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-12",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "BB2",
+    "proof": "lean-dlba/DLBAProofs/BB2.lean",
+    "theorem": "DLBAParity.Solved.BB2",
+    "solver": "rorogamin",
+    "issue": 59
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "DP-006",
