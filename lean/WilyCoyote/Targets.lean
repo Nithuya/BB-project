@@ -667,9 +667,13 @@ def CellsTickCorrect : Prop :=
   ∀ w, (∀ z ∈ w, z ≠ s0) → ¬ Dangerous w → cellsTick w = tickWord w
 
 /-- Task WC-142. Streams follow streams: from cell 3 on (cells that start blank), the
-signals a cell sends are the stream map `cellOut` applied to the signals it receives. -/
+signals a cell sends are the stream map `cellOut` applied to the signals it receives.
+(At a tick where the cell receives `halt` the two can differ: a tick only computes four
+blank cells past the word, and the halt signal can run one cell further. That case only
+arises if the machine halts, so it is excluded here rather than making this target as
+hard as the main problem.) -/
 def SignalRecurrence : Prop :=
-  ∀ k n, 3 ≤ k → signal (k + 1) n = cellOut (fun m => signal k m) n
+  ∀ k n, 3 ≤ k → signal k n ≠ .halt → signal (k + 1) n = cellOut (fun m => signal k m) n
 
 /-- Task WC-143. Every cell's stream is eventually periodic with a power-of-two period.
 (A cell only switches between 1 and 2 once it is written, so it at most doubles the

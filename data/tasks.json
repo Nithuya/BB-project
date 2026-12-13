@@ -2177,7 +2177,7 @@
    "tier": 2,
    "deps": [],
    "title": "Streams follow streams (SignalRecurrence)",
-   "body": "From cell 3 on (cells that start blank, untouched by cStep), the signals a cell sends over time are the fixed stream map cellOut applied to the signals it receives. So the whole counter is one stream map iterated over cells. Induction on the tick n: a cell's value before tick n is cellVal of its incoming stream. Kernel-checked for cells 3-13 and ticks 0-23.",
+   "body": "From cell 3 on (cells that start blank, untouched by cStep), the signals a cell sends over time are the fixed stream map cellOut applied to the signals it receives, at every tick where the cell does not receive halt. So the whole counter is one stream map iterated over cells. Induction on the tick n: a cell's value before tick n is cellVal of its incoming stream. Kernel-checked for cells 3-13 and ticks 0-23. (Restated 2026-12-13: the first version also covered ticks where the cell receives halt, where it can fail because a tick only computes four blank cells past the word; that version was secretly as hard as the main problem.)",
    "target": "SignalRecurrence",
    "deliver": "lean/WilyCoyote/Proofs/SignalRecurrence.lean",
    "checker": "Automatic: a theorem WilyCoyote.Solved.SignalRecurrence with exactly the type WilyCoyote.Targets.SignalRecurrence, standard axioms only. Merged and recorded with no human step.",
