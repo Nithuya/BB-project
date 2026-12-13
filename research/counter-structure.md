@@ -36,8 +36,52 @@ cells), updates its value and passes one signal on. Consequences, all checked nu
 
 Reproduce with `tools/cell_streams.c`.
 
+## The right edge (where danger has to happen)
+
+- **Only four endings occur.** Over the first 2²¹ iterates the last three cells are always
+  `122`, `111`, `211` or `222` (last 4: 6 endings; last 6: 16; last 8: 38). Three of them end in
+  a killing tail (`22`, `211`), so **danger needs the word to end in `111`** and the scan to reach
+  those cells in state 2.
+- **The rule at the right edge.** A newly created last cell holds 2 and flips each time the scan
+  dies just before it. Danger means the scan first reaches it in state 0 while it holds 2, or in
+  state 1 while it holds 1. In all 25 first arrivals up to 2²¹ ticks it was the safe way round:
+  state 0 always met a 1, state 1 always met a 2, and state 2 simply dies there.
+- **No local invariant.** The endings stay restricted only because of what arrives from the left.
+  If the scan may arrive at the ending in any state, the set of reachable endings closes only at
+  *all* endings (8 of 8 for three cells, 1,024 of 1,024 for ten; observed: 4 and 87). So no
+  finite check on the end of the word can prove safety; a proof has to control the information
+  flowing in from the left, which is what CellsSafe (WC-144) asks.
+
+## How much information do the streams carry?
+
+Each cell's stream, for all time, can be written exactly as a prefix followed by a cycle repeated
+forever, both as lists of blocks (block, count), and the one-cell rule can be applied directly to
+those blocks (`tools/compressed_streams.py`). Sizes:
+
+| cell | blocks (prefix + cycle) | cycle length (ticks) |
+|---|---|---|
+| 20 | 7 + 113 | 2¹¹ |
+| 40 | 3 + 369 | 2¹⁹ |
+| 60 | 11 + 1,749 | 2²⁷ |
+| 80 | 229 + 3,861 | 2³⁵ |
+| 100 | 9,061 + 18,121 | 2⁴³ |
+
+So the streams carry far less information than their length (cell 100: a cycle of 2⁴³ ticks in
+about 27,000 blocks), but not a bounded amount: the block count roughly doubles every 15–20 cells.
+A bounded description would need a better encoding than blocks-with-counts, if one exists.
+
+## Verified much further
+
+The compressed streams are exact for all time; they agree with direct simulation at every check
+up to tick 1.7 million. They show that **no cell up to index 112 ever first hears "arrive in
+state 2"**: the counter has no dangerous word while the word is at most 113 cells long, i.e. for
+at least the first **1.12 × 10¹¹ ticks** (cell 112 is first reached at tick 112,354,169,343).
+Each tick costs more machine steps as time goes on, so this is very roughly 10²² machine steps or
+more (an estimate, not a checked figure). Run `python3 tools/compressed_streams.py 112`
+(about 10 minutes).
+
 ## What this suggests
 
 The low part is a provably safe binary counter. The open problem is the **high-level process**: the sequence of high parts at deep ticks. It advances about 4·log₂ n times and looks Collatz-like rather than structured. A proof of IteratesSafe likely needs a description of that process, or an invariant on high parts that every deep tick preserves (DeepTicksSafe, WC-118).
 
-Next experiments worth doing: extract the high part at each deep tick as its own sequence and look for a rule (a second-level counter, or a map with arithmetic meaning).
+Next ideas: a better encoding of the streams than blocks-with-counts (one under which the cell rule acts with a bounded number of cases); or a property of streams that the cell rule preserves and that fixes the scan's state when it reaches the right edge.

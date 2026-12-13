@@ -2231,7 +2231,10 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-13",
-   "critical": true
+   "critical": true,
+   "notes": [
+    "Research notes (2026-12-13): danger needs the word to end in 111 (only four endings occur: 122, 111, 211, 222); no local invariant on endings exists (they stay restricted only because of what arrives from the left). Streams compress well but not boundedly (cell 100: a 2^43-tick cycle in about 27,000 blocks). Exact compressed streams show no cell up to index 112 first hears arrive 2: no danger for at least the first 1.12 × 10^11 ticks. Details: research/counter-structure.md; tools/compressed_streams.py."
+   ]
   },
   {
    "id": "WC-145",
