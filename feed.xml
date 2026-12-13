@@ -43,6 +43,13 @@
     <summary>visitWord of a word without 0s has no 0s. Induction along visitAux; the only 0 that scanLast can produce never reaches the output. Checked on all 4,095 words up to length 11.</summary>
   </entry>
   <entry>
+    <title>Checked: WC-130 Bridge: the computed visit gives BVisitDanger (BVisitDangerFromVisitWord) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-130"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-130/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove VisitWordCorrect → BVisitDanger. If B stood on a 2 on the last cell, the next step moves onto a blank cell in state C and the step after halts; but on a word that is not dangerous the visit gets back to cell 0, and runs are deterministic.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-128 Bridge: the scan pieces give VisitWordCorrect (VisitWordFromScan) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-128"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-128/checked</id>
