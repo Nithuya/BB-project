@@ -204,6 +204,13 @@
     <summary>Some machine halts at once (all entries undefined), and HaltBound bounds every halting time, so a largest one exists (Nat.find on the bounded set).</summary>
   </entry>
   <entry>
+    <title>Checked: DP-002 The busy beaver value exists (BBExists) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-002"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-002/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>For every n ≥ 1 there is a largest halting time among n-state machines. Follows from HaltBound by the bridge DP-003.</summary>
+  </entry>
+  <entry>
     <title>Checked: DP-001 Halting runs are shorter than the number of configurations (HaltBound) by dfgih</title>
     <link href="https://gamer6969795.github.io/BB-project/#DP-001"/>
     <id>tag:gamer6969795.github.io,2026:verdict/DP-001/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:task/DP-014</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Proposed by opfromthestart. Prove EventuallyDecides → EventuallyConstantParity → ParityDecider: apply EventuallyDecides to BBOdd with the threshold and constant from EventuallyConstantParity.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-013: The even version: one machine halts exactly when BB_DLBA(n, 2) is even (EvenParityDecider)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-013"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-013</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. As the main target, with even in place of odd. Follows from the main target with closure under negation (bridge DP-015).</summary>
   </entry>
 </feed>
