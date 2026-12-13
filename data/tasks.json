@@ -1831,7 +1831,7 @@
   {
    "id": "DP-004",
    "area": "Exact values",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [],
    "title": "BB_DLBA(1, 2) = 3 (BB1)",
@@ -1843,7 +1843,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-12",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "BB1",
+    "proof": "lean-dlba/DLBAProofs/BB1.lean",
+    "theorem": "DLBAParity.Solved.BB1",
+    "solver": "rorogamin",
+    "issue": 56
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "DP-005",
