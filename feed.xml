@@ -64,6 +64,13 @@
     <summary>On a word without 0s that is not dangerous, a B-visit leaves exactly visitWord w. Checked against the real visit on all 15,773 words up to length 13. Follows from the scan pieces by the bridge WC-128.</summary>
   </entry>
   <entry>
+    <title>Checked: WC-126 Exit at the end of a word ending in automaton state 1 (ScanExitEnd1) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-126"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-126/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>The head is in A on the blank past the end; it takes w.length + 11 steps, adds four cells (the word ends 2 1 1 2 2) and sweeps back. Checked in the exact Lean tape model on 232 words.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-125 Exit at the end of a word ending in automaton state 0 (ScanExitEnd0) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-125"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-125/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:task/DP-001</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Proposed by opfromthestart. A halting run from the busy beaver start never repeats a configuration (the machine is deterministic), so it takes fewer steps than there are configurations: n states × (n + 2) head cells × 2ⁿ tapes. The usual pigeonhole argument; Mathlib's Fintype tools help.</summary>
-  </entry>
-  <entry>
-    <title>The board opens with 7 Lean targets on Wily Coyote</title>
-    <link href="https://gamer6969795.github.io/BB-project/"/>
-    <id>tag:gamer6969795.github.io,2026:board/opened</id>
-    <updated>2026-12-11T09:00:00Z</updated>
-    <summary>Every task is a fixed Lean statement, tested on the machine to 3 × 10⁹ steps; proofs are accepted automatically.</summary>
   </entry>
 </feed>

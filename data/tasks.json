@@ -1287,7 +1287,7 @@
   {
    "id": "WC-126",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [],
    "title": "Exit at the end of a word ending in automaton state 1 (ScanExitEnd1)",
@@ -1298,7 +1298,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ScanExitEnd1",
+    "proof": "lean/WilyCoyote/Proofs/ScanExitEnd1.lean",
+    "theorem": "WilyCoyote.Solved.ScanExitEnd1",
+    "solver": "rorogamin",
+    "issue": 41
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-127",
