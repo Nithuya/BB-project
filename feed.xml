@@ -225,6 +225,13 @@
     <summary>For states i, j other than the start state, swapState i j M halts at exactly the same times as M from the busy beaver start. The configurations correspond one to one (swap the state), by induction on the number of steps.</summary>
   </entry>
   <entry>
+    <title>Checked: DP-019 Bridge: champions at even cells give AlwaysOdd (OddFromEndMarkers) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-019"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-019/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove HeadParity → InteriorHaltsShorter → RightEndEvenShorter → BBExists → AlwaysOdd. A champion (BBExists) cannot halt in the interior, nor on the right end when n is even, so it halts on cell 0 or on cell n + 1 with n odd: an even cell, hence an odd time by HeadParity.</summary>
+  </entry>
+  <entry>
     <title>Checked: DP-016 Head parity (HeadParity) by dfgih</title>
     <link href="https://gamer6969795.github.io/BB-project/#DP-016"/>
     <id>tag:gamer6969795.github.io,2026:verdict/DP-016/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:task/DP-017</id>
     <updated>2026-12-13T12:00:00Z</updated>
     <summary>Proposed by opfromthestart. A machine that halts with the head on a work cell is beaten by some machine that halts later. Data: the longest halts on interior cells are 2 (n = 1), 13 (n = 2) and 56 (n = 3), against busy beaver values 3, 19, 81. One idea: modify the halting entry so the machine walks on to an end marker before halting, without disturbing the earlier run.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-016: Head parity (HeadParity)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-016"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-016</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. Every step moves the head exactly one cell, so after t steps from the start (cell 1) the head is on a cell of the parity of t + 1. Induction on t with run_add.</summary>
   </entry>
 </feed>
