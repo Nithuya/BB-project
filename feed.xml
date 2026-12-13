@@ -148,6 +148,13 @@
     <summary>The B-visit is a left-to-right scan. Prove the step from one new cell to the next when the danger automaton is in state 0 (the head is in state B). It takes at most 3 steps and only looks one cell back, so it is a short case analysis on the next symbol and the cell behind the head. Checked in the exact Lean tape model on every word up to length 9 (2,272 cases across the three ScanStep targets) and in the Lean kernel on 40 random instances.</summary>
   </entry>
   <entry>
+    <title>Checked: WC-108 Every visit starts in B or as the harmless 3-step C-visit (EntryShape) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-108"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-108/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove that from step 6 on, whenever the head steps from cell 0 onto cell 1, the state is B, or it is C reading a 2 with a nonzero cell after it. The C case then lasts exactly 3 steps (cVisit in Lemmas.lean). Held for every visit up to 3 × 10⁹ steps; the only exception is the C-visit at step 5. Split: the trip rule (WC-137) plus the computed visit, bridge WC-140.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-106 A B-visit can only put B on a 2 at the end if its word is Dangerous (BVisitDanger) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-106"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-106/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:task/DP-006</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Proposed by opfromthestart. `champion3` halts after 81 steps (proved). The upper bound is reported by opfromthestart's search; a Lean proof needs a verified enumeration of about 2 × 10¹⁰ machines or a real argument.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-005: BB_DLBA(2, 2) = 19 (BB2)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-005"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-005</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. `champion2` halts after 19 steps (proved in DLBAParity.Lemmas). Show no 2-state machine halts later. Confirmed by brute force over all 531,441 machines that differ in behaviour; a Lean proof needs pruning or a smarter argument than listing all tables.</summary>
   </entry>
 </feed>

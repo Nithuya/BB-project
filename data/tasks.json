@@ -831,7 +831,7 @@
   {
    "id": "WC-108",
    "area": "Counter",
-   "status": "conjecture",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-140",
@@ -846,7 +846,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "EntryShape",
+    "proof": "lean/WilyCoyote/Proofs/EntryShape.lean",
+    "theorem": "WilyCoyote.Solved.EntryShape",
+    "solver": "rorogamin",
+    "issue": 49
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-109",
