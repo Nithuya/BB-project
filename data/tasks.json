@@ -2173,7 +2173,7 @@
   {
    "id": "WC-142",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [],
    "title": "Streams follow streams (SignalRecurrence)",
@@ -2184,7 +2184,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-13",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "SignalRecurrence",
+    "proof": "lean/WilyCoyote/Proofs/SignalRecurrence.lean",
+    "theorem": "WilyCoyote.Solved.SignalRecurrence",
+    "solver": "gamer6969795",
+    "pr": 62
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-143",
