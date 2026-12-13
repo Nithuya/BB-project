@@ -1915,7 +1915,7 @@
   {
    "id": "DP-008",
    "area": "Deciding",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [],
    "title": "Eventually constant properties can be decided by halting (EventuallyDecides)",
@@ -1927,7 +1927,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "EventuallyDecides",
+    "proof": "lean-dlba/DLBAProofs/EventuallyDecides.lean",
+    "theorem": "DLBAParity.Solved.EventuallyDecides",
+    "solver": "rorogamin",
+    "issue": 57
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "DP-009",

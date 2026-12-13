@@ -197,6 +197,13 @@
     <summary>Prove EventuallyDecides → EventuallyConstantParity → ParityDecider: apply EventuallyDecides to BBOdd with the threshold and constant from EventuallyConstantParity.</summary>
   </entry>
   <entry>
+    <title>Checked: DP-008 Eventually constant properties can be decided by halting (EventuallyDecides) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-008"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-008/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Build one machine that, on unary n, handles the finitely many n below the threshold N by counting and otherwise halts (or loops forever) according to the constant value. A construction with N-dependent states, then a proof that it works for every tape length.</summary>
+  </entry>
+  <entry>
     <title>Checked: DP-004 BB_DLBA(1, 2) = 3 (BB1) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#DP-004"/>
     <id>tag:gamer6969795.github.io,2026:verdict/DP-004/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-006/checked</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Holdout #532 (1RB2LA1LA_2LA0RA2RC_---1RB2RA) is reported equivalent to Wily Coyote (found by @dyuan01, bbchallenge wiki). Prove it in Lean, so one proof settles both machines.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-015: Bridge: closure under negation gives the even decider (EvenFromOdd)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-015"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-015</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. Prove NegationClosed → BBExists → ParityDecider → EvenParityDecider: for n ≥ 1 the busy beaver value exists and is unique (isBB_unique in DLBAParity.Lemmas), so BBEven n ↔ ¬ BBOdd n.</summary>
   </entry>
 </feed>
