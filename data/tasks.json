@@ -1952,7 +1952,7 @@
   {
    "id": "DP-009",
    "area": "Deciding",
-   "status": "open",
+   "status": "checked",
    "tier": 4,
    "deps": [],
    "title": "Deciding by halting is closed under negation (NegationClosed)",
@@ -1964,7 +1964,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-12",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "NegationClosed",
+    "proof": "lean-dlba/DLBAProofs/NegationClosed.lean",
+    "theorem": "DLBAParity.Solved.NegationClosed",
+    "solver": "rorogamin",
+    "pr": 60
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "DP-010",

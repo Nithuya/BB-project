@@ -197,6 +197,13 @@
     <summary>Prove EventuallyDecides → EventuallyConstantParity → ParityDecider: apply EventuallyDecides to BBOdd with the threshold and constant from EventuallyConstantParity.</summary>
   </entry>
   <entry>
+    <title>Checked: DP-009 Deciding by halting is closed under negation (NegationClosed) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-009"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-009/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>From a machine that halts exactly when f n, build one that halts exactly when not. The new machine must detect, in the same linear space, that the old one runs forever. Sipser's 1980 method for space-bounded machines (search backwards from the halting configurations) is the classic route.</summary>
+  </entry>
+  <entry>
     <title>Checked: DP-008 Eventually constant properties can be decided by halting (EventuallyDecides) by rorogamin</title>
     <link href="https://gamer6969795.github.io/BB-project/#DP-008"/>
     <id>tag:gamer6969795.github.io,2026:verdict/DP-008/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-040/checked</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>B on 1 and C on 1 both write 0s inside the tape. Prove that, apart from the cell under the head, at most one visited cell holds a 0, and it is at most 2 cells from the head. Held at every step to 3 × 10⁹; the 0 is next to the head except in the 8 near misses at the right end.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-034 State C never lasts more than 2 steps (CRunsShort) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-034"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-034/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that whenever state C reads a 1, the cell to its left is a 2. Then C writes 0, steps onto that 2 and leaves at once, so C can never walk left over a run of 1s. Held at every step to 3 × 10⁹. No simple local pattern explains it, because adjacent 1s do occur elsewhere on the tape, so the proof needs an invariant describing the tape near the head. It may be easiest to prove together with WC-040 as one joint invariant. It follows at once from WC-075: WilyCoyote.cRunsShort_of_context in Lemmas.lean is already proved.</summary>
   </entry>
 </feed>
