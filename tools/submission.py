@@ -51,6 +51,7 @@ if not proof.strip() or "_No response_" in proof[:20]:
     done("The Proof field is empty. Paste the whole Lean file.")
 if len(proof) > 200_000:
     done("The proof is too long for an issue (over 200 kB). Open a pull request instead.")
+path.parent.mkdir(parents=True, exist_ok=True)
 path.write_text(proof.rstrip() + "\n")
 meta["ok"] = True
 done()
