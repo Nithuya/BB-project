@@ -1096,7 +1096,7 @@
   {
    "id": "WC-119",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [],
    "title": "Scan, one cell in automaton state 0 (ScanStep0)",
@@ -1107,7 +1107,17 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ScanStep0",
+    "proof": "lean/WilyCoyote/Proofs/ScanStep0.lean",
+    "theorem": "WilyCoyote.Solved.ScanStep0",
+    "solver": "rorogamin",
+    "issue": 36
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-120",
