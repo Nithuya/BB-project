@@ -1131,7 +1131,10 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "notes": [
+    "Research notes (2026-12-13, experiments, not proofs): the iterates behave as a binary counter at the low end (alternating 12/21 digit pairs, provably never dangerous), feeding a slow, irregular high-level process that only deep ticks change (about 4 per doubling of n; 79 up to n = 2^21). No iterate is dangerous up to n = 2^21. Details: research/counter-structure.md; reproduce with tools/iterate_ticks.c."
+   ]
   },
   {
    "id": "WC-119",
@@ -1537,7 +1540,10 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "notes": [
+    "Research notes (2026-12-13, experiments, not proofs): the iterates behave as a binary counter at the low end (alternating 12/21 digit pairs, provably never dangerous), feeding a slow, irregular high-level process that only deep ticks change (about 4 per doubling of n; 79 up to n = 2^21). No iterate is dangerous up to n = 2^21. Details: research/counter-structure.md; reproduce with tools/iterate_ticks.c."
+   ]
   },
   {
    "id": "WC-134",
