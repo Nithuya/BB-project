@@ -59,7 +59,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
   <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="7" fill="#1f5fd6"/><path d="M8 20c2-7 4-10 7-10s5 3 7 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="#fff"/><circle cx="18" cy="15" r="1.6" fill="#fff"/><rect x="13" y="19" width="4" height="4" rx="1" fill="#fff"/></svg>OpenBeaver</a>
   <div class="proj" id="proj"><button aria-expanded="false" aria-haspopup="true" id="projBtn">Projects ▾</button><div class="menu" id="projMenu"></div></div>
   <a class="l" href="explain.html">What is it?</a><a class="l" href="results.html">Results</a><a class="l" href="library.html">Definitions</a><a class="l" href="#live">Live</a><a class="l" href="#desk">Desk</a><a class="l" href="#leaderboard">Leaderboard</a><a class="l" href="#board">Board</a><a class="l" href="#map">Map</a><a class="l" href="#how">How it works</a>
-  <a class="l" href="#agents">For agents</a><a class="l" id="ghLink" href="#">GitHub</a>
+  <a class="l" href="#agents">For agents</a><a class="l" href="https://github.com/gamer6969795/BB-project/issues/new?template=message.yml">Message me</a><a class="l" id="ghLink" href="#">GitHub</a>
 </nav></header>
 
 <style>
@@ -277,6 +277,7 @@ footer b{color:var(--ink);font-family:Archivo}
 <footer class="band"><div class="wrap">
   <span><b>OpenBeaver</b> · The open lab for Busy Beaver problems</span>
   <span>Run by <a href="https://github.com/gamer6969795">gamer6969795</a></span>
+  <a href="https://github.com/gamer6969795/BB-project/issues/new?template=message.yml">Message the maintainer</a>
   <a href="explain.html">What is Wily Coyote?</a>
   <a href="results.html">Results</a>
   <a href="library.html">Definitions</a>
@@ -362,6 +363,7 @@ Reply with one complete Lean file that starts with "import ${P.lemmas}" and prov
   theorem ${P.ns}.Solved.${t.target} : ${P.ns}.Targets.${t.target}
 Helper lemmas may go in the same file. Not allowed: sorry, native_decide, axiom, #eval, macros, elab, unsafe, imports other than ${P.imports}.
 If you can run Lean, clone the repository and check with: python3 tools/next.py check`;
+const resultUrl = t => `${GH}/issues/new?template=result.yml&task=${t.id}&title=${encodeURIComponent("[result] " + t.id + " ")}`;
 const claimUrl = t => `${GH}/issues/new?template=claim.yml&task=${t.id}&title=${encodeURIComponent("[claim] " + t.id + " " + t.title)}`;
 
 function stats() {
@@ -422,7 +424,7 @@ function openTask(id) {
   $("dlgBody").innerHTML = `<button class="x" aria-label="Close" data-close>×</button><span class="mono" style="color:var(--mute)">${esc(t.id)} · ${esc(t.area)} · ${tierName[t.tier]}</span>
     <h3>${esc(t.title)}</h3><span class="st" style="display:inline-flex;gap:6px;align-items:center;font-weight:600"><span class="dot" style="background:${s.c}"></span>${esc(s.l)}${isReady(t) ? " · ready to start" : ""}${t.critical ? " · critical path" : ""}</span>
     <p>${esc(t.body)}</p>${tgt}${hand}${notes}<dl><dt>Hand in</dt><dd>${esc(t.deliver)}</dd><dt>Checked by</dt><dd>${esc(t.checker)}</dd><dt>Builds on</dt><dd>${deps}</dd><dt>Leads to</dt><dd>${next.length ? next.map(link).join(", ") : "none"}</dd>${t.credit ? `<dt>Credit</dt><dd>${esc(t.credit)}</dd>` : ""}${by}</dl>
-    <div class="btns">${closed || t.handin ? "" : (t.target ? `<a class="btn solid" href="${submitUrl(t)}">Submit a proof</a><button class="btn" type="button" data-prompt="${esc(t.id)}">Copy AI prompt</button>` : "") + `<a class="btn" href="${claimUrl(t)}">Claim on GitHub</a><a class="btn" href="${GH}/blob/main/${esc(P.statements)}">See the Lean statement</a>`}<a class="btn" href="${esc(P.links?.wiki)}">Wiki entry</a></div>`;
+    <div class="btns">${closed || t.handin ? "" : (t.target ? `<a class="btn solid" href="${submitUrl(t)}">Submit a proof</a><button class="btn" type="button" data-prompt="${esc(t.id)}">Copy AI prompt</button>` : t.handIn === "result" ? `<a class="btn solid" href="${resultUrl(t)}">Send your result</a>` : "") + `<a class="btn" href="${claimUrl(t)}">Claim on GitHub</a>` + (t.target ? `<a class="btn" href="${GH}/blob/main/${esc(P.statements)}">See the Lean statement</a>` : "")}<a class="btn" href="${esc(P.links?.wiki)}">Wiki entry</a></div>`;
   if (!$("dlg").open) $("dlg").showModal();
   $("dlgBody").scrollTop = 0;
 }
@@ -500,7 +502,7 @@ for (const ev of ["mouseleave", "focusout"]) svg.addEventListener(ev, () => ligh
 
 // ---------- live simulator ----------
 const cv = $("cv"), cx = cv.getContext("2d");
-const COL = [[22,34,61],[64,112,235],[110,225,240],[240,176,74],[240,176,74]];
+const COL = [[22,34,61],[64,112,235],[110,225,240],[240,176,74],[226,84,120]];
 let DL = null, DLK = 0;
 let code = null, tape, off, pos, st, steps, lo, hi, halted, running = true, row = 0;
 function reset() { tape = new Uint8Array(1 << 16); off = 1 << 15; pos = 0; st = 0; steps = 0; lo = 0; hi = 0; halted = false; row = 0; cx.fillStyle = "#060b17"; cx.fillRect(0, 0, cv.width, cv.height);
@@ -590,8 +592,10 @@ fetch("data/tasks.json").then(r => r.ok ? r.json() : Promise.reject(r.status)).t
   document.title = "OpenBeaver · " + P.name;
   const ex = $("explainBtn"); ex.href = P.explain; ex.textContent = P.explainLabel;
   if (P.champion) setupDLBA(P.champion);
+  else if (P.machine && P.machine.split("_")[0].length > 9) { const hex = c => "#" + c.map(v => v.toString(16).padStart(2, "0")).join(""), k = P.machine.split("_")[0].length / 3;
+    $("live").querySelector(".key").innerHTML = [...Array(k).keys()].map(i => `<span><i style="background:${hex(COL[i])}"></i>${i}</span>`).join("") + `<span><i style="background:#fff"></i>head</span><span>Plain step-by-step simulator in your browser.</span>`; }
   $("area").insertAdjacentHTML("beforeend", AREAS.map(a => `<option>${esc(a)}</option>`).join(""));
-  if (P.machine) code = P.machine.split("_").map(s => [0, 1, 2].map(i => { const x = s.substr(i * 3, 3); return x[0] === "-" ? null : [+x[0], x[1] === "R" ? 1 : -1, x.charCodeAt(2) - 65]; }));
+  if (P.machine) code = P.machine.split("_").map(s => [...Array(s.length / 3).keys()].map(i => { const x = s.substr(i * 3, 3); return x[0] === "-" ? null : [+x[0], x[1] === "R" ? 1 : -1, x.charCodeAt(2) - 65]; }));
   size(); reset(); render();
   const h = location.hash.slice(1); if (byId.has(h)) openTask(h);
   addEventListener("hashchange", () => { const k = location.hash.slice(1); if (byId.has(k)) openTask(k); });

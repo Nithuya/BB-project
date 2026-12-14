@@ -104,6 +104,22 @@
    "leanSetup": "Lean 4 v4.36.0 with Mathlib (v4.36.0); the statements are in core Lean",
    "championNote": "opfromthestart's 8-state champion on 8 blank cells: it halts after 13,841 steps.",
    "heroCode": "BB_DLBA(n, 2) for n = 1, 2, 3 … : 3, 19, 81, ≥ 267, ≥ 831, ≥ 2045, ≥ 5115, ≥ 13841"
+  },
+  {
+   "id": "bb25-overflow",
+   "name": "BB(2,5) overflow cryptid",
+   "short": "When does this BB(2,5) counter halt?",
+   "prefix": "BC",
+   "machine": "1RB2RA3LB---2LB_2LA0LA4RB0RB1LA",
+   "holdout": "undecided BB(2,5) cryptid",
+   "blurb": "A 2-state, 5-symbol machine that looks like a tetrational overflow counter: a counter grows to the left, and each overflow pushes the right end of the tape one cell further. Each overflow may end in a halt. Racheline estimates the chance at 0.2 to 0.35 per overflow; three overflows without a halt would beat the current BB(2,5) champion. The tasks here are computations, checked by hand by the maintainer, not Lean targets.",
+   "links": {
+    "wiki": "https://wiki.bbchallenge.org/wiki/1RB2RA3LB---2LB_2LA0LA4RB0RB1LA",
+    "bbch": "https://bbchallenge.org/1RB2RA3LB---2LB_2LA0LA4RB0RB1LA"
+   },
+   "active": false,
+   "explain": "https://wiki.bbchallenge.org/wiki/1RB2RA3LB---2LB_2LA0LA4RB0RB1LA",
+   "explainLabel": "Wiki entry"
   }
  ],
  "areas": [
@@ -120,7 +136,8 @@
   "Exact values",
   "Deciding",
   "Parity",
-  "Runtime laws"
+  "Runtime laws",
+  "Computation"
  ],
  "tasks": [
   {
@@ -2843,7 +2860,7 @@
   {
    "id": "WC-151",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [
     "WC-146"
@@ -2856,12 +2873,22 @@
    "project": "wily-coyote",
    "proposedBy": "Claude (claude.ai)",
    "added": "2026-12-14",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-14",
+    "target": "Cell3Stream",
+    "proof": "lean/WilyCoyote/Proofs/Cell3Stream.lean",
+    "theorem": "WilyCoyote.Solved.Cell3Stream",
+    "solver": "dfgih",
+    "issue": 72
+   },
+   "verdictDate": "2026-12-14"
   },
   {
    "id": "WC-152",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-142"
@@ -2874,7 +2901,17 @@
    "project": "wily-coyote",
    "proposedBy": "Claude (claude.ai)",
    "added": "2026-12-14",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-14",
+    "target": "EventsTransduce",
+    "proof": "lean/WilyCoyote/Proofs/EventsTransduce.lean",
+    "theorem": "WilyCoyote.Solved.EventsTransduce",
+    "solver": "dfgih",
+    "issue": 71
+   },
+   "verdictDate": "2026-12-14"
   },
   {
    "id": "WC-153",
@@ -2920,11 +2957,28 @@
    "status": "open",
    "tier": 4,
    "deps": [],
-   "title": "A typical champion's runtime is (αL+β)·2^L+γL+δ as the tape grows (ChampionLaw)",
-   "body": "Let C_n(L) be the longest halting run of an n-state, 2-symbol DLBA on a tape of L blank cells (state 0 on the first work cell): the champion runtime with the tape length separated from the state count. Measured champions follow laws such as (4L+6)·2^L−1 (n = 5) and (4L+8)·2^L−3 (n = 6) as the tape grows. The target says that for every n ≥ 1 there is an α with ChampAlpha n α: some β, γ, δ match C_n(L) = (αL+β)·2^L+γL+δ for infinitely many L, and α is the largest leading coefficient that does so (see ChampLawAt and ChampAlpha in Machine.lean). Note α ≤ n because C_n(L) ≤ n(L+2)·2^L.",
-   "target": "ChampionLaw",
-   "deliver": "lean-dlba/DLBAProofs/ChampionLaw.lean",
-   "checker": "Automatic: a theorem DLBAParity.Solved.ChampionLaw with exactly the type DLBAParity.Targets.ChampionLaw, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "title": "The measured 5-state champion law (4L+6)·2^L−1 holds on infinitely many tape lengths (ChampionLaw5)",
+   "body": "Let C_n(L) be the longest halting run of an n-state, 2-symbol DLBA on a tape of L blank cells (state 0 on the first work cell): the champion runtime with the tape length separated from the state count. opfromthestart measured C_5(L) = (4L+6)·2^L−1 as the tape grows. The target asks for a proof that this law is exact for infinitely many L (ChampLawAt in Machine.lean: no 5-state machine runs longer on L blank cells, and one runs exactly that long). A general law for every n is not posted: nothing guarantees every n follows a formula of this shape exactly.",
+   "target": "ChampionLaw5",
+   "deliver": "lean-dlba/DLBAProofs/ChampionLaw5.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.ChampionLaw5 with exactly the type DLBAParity.Targets.ChampionLaw5, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
+   "project": "dlba-parity",
+   "proposedBy": "opfromthestart",
+   "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
+   "added": "2026-12-14",
+   "critical": false
+  },
+  {
+   "id": "DP-039",
+   "area": "Runtime laws",
+   "status": "open",
+   "tier": 4,
+   "deps": [],
+   "title": "The measured 6-state champion law (4L+8)·2^L−3 holds on infinitely many tape lengths (ChampionLaw6)",
+   "body": "Let C_n(L) be the longest halting run of an n-state, 2-symbol DLBA on a tape of L blank cells (state 0 on the first work cell): the champion runtime with the tape length separated from the state count. opfromthestart measured C_6(L) = (4L+8)·2^L−3 as the tape grows. The target asks for a proof that this law is exact for infinitely many L (ChampLawAt in Machine.lean: no 6-state machine runs longer on L blank cells, and one runs exactly that long). A general law for every n is not posted: nothing guarantees every n follows a formula of this shape exactly.",
+   "target": "ChampionLaw6",
+   "deliver": "lean-dlba/DLBAProofs/ChampionLaw6.lean",
+   "checker": "Automatic: a theorem DLBAParity.Solved.ChampionLaw6 with exactly the type DLBAParity.Targets.ChampionLaw6, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
    "project": "dlba-parity",
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
@@ -2938,7 +2992,7 @@
    "tier": 4,
    "deps": [],
    "title": "ChampAlpha n α is DLBA-decidable by halting, n and α in unary (ChampAlphaDecider)",
-   "body": "The two-number predicate ChampAlpha n α holds exactly when the runtime of the BB_DLBA(n, 2) champion on a tape of length L matches (αL+β)·2^L+γL+δ for infinitely many L for some β, γ, δ, and α is the largest value that does so. The target asks for ONE DLBA (a fixed number of states, any tape length) that halts on the unary pair input (n, α) — n ones, a separating blank, α ones, then two blanks — exactly when ChampAlpha n α, for every n ≥ 1. The condition 'infinitely many L' is ∀ N, ∃ L ≥ N, so a halting machine has to find a finite certificate; whether one exists is the question.",
+   "body": "Speculative: ChampAlpha quantifies over infinitely many tape lengths and over all machines, so this target may well be false. The two-number predicate ChampAlpha n α holds exactly when the runtime of the BB_DLBA(n, 2) champion on a tape of length L matches (αL+β)·2^L+γL+δ for infinitely many L for some β, γ, δ, and α is the largest value that does so. The target asks for ONE DLBA (a fixed number of states, any tape length) that halts on the unary pair input (n, α) — n ones, a separating blank, α ones, then two blanks — exactly when ChampAlpha n α, for every n ≥ 1. The condition 'infinitely many L' is ∀ N, ∃ L ≥ N, so a halting machine has to find a finite certificate; whether one exists is the question.",
    "target": "ChampAlphaDecider",
    "deliver": "lean-dlba/DLBAProofs/ChampAlphaDecider.lean",
    "checker": "Automatic: a theorem DLBAParity.Solved.ChampAlphaDecider with exactly the type DLBAParity.Targets.ChampAlphaDecider, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
@@ -3023,7 +3077,7 @@
    "tier": 4,
    "deps": [],
    "title": "Work0 ChampAlpha decider: halts on every (n, α) and writes the truth value (ChampAlphaWork0Decider)",
-   "body": "The Work0 version of DP-031. One machine halts on every unary pair input (n, α) — n ones, a separating blank, α ones, two blanks — and the first work cell then holds 1 when ChampAlpha n α holds and 0 when it does not (Work0DecidesPair in Machine.lean). It decides the predicate on both its true and false instances, rather than halting only on the true ones.",
+   "body": "Speculative: ChampAlpha quantifies over infinitely many tape lengths and over all machines, so this target may well be false. The Work0 version of DP-031. One machine halts on every unary pair input (n, α) — n ones, a separating blank, α ones, two blanks — and the first work cell then holds 1 when ChampAlpha n α holds and 0 when it does not (Work0DecidesPair in Machine.lean). It decides the predicate on both its true and false instances, rather than halting only on the true ones.",
    "target": "ChampAlphaWork0Decider",
    "deliver": "lean-dlba/DLBAProofs/ChampAlphaWork0Decider.lean",
    "checker": "Automatic: a theorem DLBAParity.Solved.ChampAlphaWork0Decider with exactly the type DLBAParity.Targets.ChampAlphaWork0Decider, standard axioms only. Proofs may use Mathlib. Merged and recorded with no human step.",
@@ -3066,6 +3120,23 @@
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-14",
    "critical": false
+  },
+  {
+   "id": "BC-001",
+   "area": "Computation",
+   "status": "open",
+   "tier": 4,
+   "deps": [],
+   "title": "Phase 3: does the machine halt before its head first reaches cell 12?",
+   "body": "Start on a blank tape in state A at cell 0; cells to the right are positive. The right end of the tape grows only at overflows. Direct simulation shows the head first reaches cell 10 after 2,628 steps and cell 11 after 2,306,191 steps, with no halt in the first 4×10⁹ steps. Phase 3 runs from step 2,306,191 until the head first reaches cell 12. A rough extrapolation puts its end around 10^10^n steps for small n, far beyond direct simulation. The task: decide whether the machine halts during phase 3 (before the head ever reaches cell 12) or reaches cell 12 without halting, and give the step count or a reliable estimate.",
+   "deliver": "Your answer (halts in phase 3, or reaches cell 12), the step count or an estimate with error bars, and code or an argument that someone else can rerun.",
+   "checker": "Checked by hand by the maintainer (gamer6969795). Press “Send your result”: it opens a GitHub issue that is assigned to her.",
+   "project": "bb25-overflow",
+   "proposedBy": "gamer6969795",
+   "credit": "Credit: the machine and the overflow analysis are from the bbchallenge community (wiki page and Discord, Racheline's halting estimate).",
+   "added": "2026-12-14",
+   "critical": true,
+   "handIn": "result"
   }
  ]
 }

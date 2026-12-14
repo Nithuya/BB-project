@@ -8,6 +8,20 @@
   <updated>2026-12-14T12:00:00Z</updated>
   <author><name>OpenBeaver</name></author>
   <entry>
+    <title>Checked: WC-152 Events go through one transducer (EventsTransduce) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-152"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-152/checked</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>A cell that receives none does not change, so dropping the nones loses nothing: from cell 3 on, a cell's events are the 3-state transducer `transduce s0` (cellStep from a blank cell) applied to the previous cell's events, as long as no halt has arrived. Follows from SignalRecurrence (WC-142) by induction on n. Checked against direct simulation (11,877 cases, cells 3-39, no mismatch).</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-151 Cell 3 hears 1 d 2 0 forever (Cell3Stream) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-151"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-151/checked</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Cell 3 receives arrive 1, died, arrive 2, arrive 0 in turn, one event every tick from tick 0 (checked for the first 2^20 ticks). The low cells cycle with period 4 (WC-146 uses this), so this is a finite computation plus an induction on n.</summary>
+  </entry>
+  <entry>
     <title>Checked: DP-028 BB_DLBA(3, 2) piece B1R: first move go to state 1, write 1, move right (BB3B1R) by Nithuya</title>
     <link href="https://gamer6969795.github.io/BB-project/#DP-028"/>
     <id>tag:gamer6969795.github.io,2026:verdict/DP-028/checked</id>
@@ -97,69 +111,6 @@
     <id>tag:gamer6969795.github.io,2026:task/WC-151</id>
     <updated>2026-12-14T12:00:00Z</updated>
     <summary>Proposed by Claude (claude.ai). Cell 3 receives arrive 1, died, arrive 2, arrive 0 in turn, one event every tick from tick 0 (checked for the first 2^20 ticks). The low cells cycle with period 4 (WC-146 uses this), so this is a finite computation plus an induction on n.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-038: Work0 HaltsWithin decider with n and R in unary: halts on every (n, R) and writes the truth value (HaltsWithinWork0DeciderUnary)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-038"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-038</id>
-    <updated>2026-12-14T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. The Work0 version of DP-033. One machine halts on every unary pair input (n, R) — n ones, a separating blank, R ones, two blanks — and the first work cell then holds 1 when HaltsWithin n R holds (every n-state machine that halts from the blank tape halts in at most R steps) and 0 when it does not.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-037: Work0 HaltsWithin decider with R in binary: halts on every (n, R) and writes the truth value (HaltsWithinWork0DeciderBinary)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-037"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-037</id>
-    <updated>2026-12-14T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. The Work0 version of DP-032. One machine halts on every binary pair input (n, R) — n ones, a separating blank, then the binary digits of R up to the right end marker — and the first work cell then holds 1 when HaltsWithin n R holds (every n-state machine that halts from the blank tape halts in at most R steps) and 0 when it does not.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-036: Work0 ChampAlpha decider: halts on every (n, α) and writes the truth value (ChampAlphaWork0Decider)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-036"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-036</id>
-    <updated>2026-12-14T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. The Work0 version of DP-031. One machine halts on every unary pair input (n, α) — n ones, a separating blank, α ones, two blanks — and the first work cell then holds 1 when ChampAlpha n α holds and 0 when it does not (Work0DecidesPair in Machine.lean). It decides the predicate on both its true and false instances, rather than halting only on the true ones.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-035: Work0 even parity decider: halts on every n and writes the parity in the first work cell (EvenParityWork0Decider)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-035"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-035</id>
-    <updated>2026-12-14T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. The Work0 version of DP-013. The machine must halt on every unary input n, and the first work cell (tape index 0, cell 1) then holds 1 when BB_DLBA(n, 2) is even and 0 when it is odd (Work0Decides in Machine.lean). This is the total version of DP-013.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-034: Work0 parity decider: halts on every n and writes the parity in the first work cell (ParityWork0Decider)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-034"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-034</id>
-    <updated>2026-12-14T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. The Work0 version of DP-012. The machine must halt on every unary input n (not only on the odd ones), and when it halts the first work cell (tape index 0, cell 1) holds 1 when BB_DLBA(n, 2) is odd and 0 when it is even (Work0Decides in Machine.lean). Because every n ≥ 1 has a busy beaver value (DP-002), exactly one of odd (DP-012) and even (DP-013) holds; this question asks for a machine that also terminates on the false side instead of running forever there.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-033: HaltsWithin n R is DLBA-decidable by halting, n and R both unary (HaltsWithinDeciderUnary)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-033"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-033</id>
-    <updated>2026-12-14T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. HaltsWithin n R is the predicate of BB_DLBA n R: every n-state machine that halts from the blank tape (state 0 on the first of n blank cells) halts in at most R steps. Here n and R are both given in unary: n ones, a separating blank, R ones, then two blanks (pairUnaryInput in Machine.lean). The target asks for ONE DLBA that halts on that input exactly when HaltsWithin n R, for every n ≥ 1 and every R. The predicate is computable by enumerating the n-state machines and simulating each up to the configuration bound n(n+2)·2^n; the tape has n + R + 4 cells, so large R leaves room, while small R does not.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-032: HaltsWithin n R is DLBA-decidable by halting, n unary and R binary (HaltsWithinDeciderBinary)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-032"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-032</id>
-    <updated>2026-12-14T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. HaltsWithin n R is the predicate of BB_DLBA n R: every n-state machine that halts from the blank tape (state 0 on the first of n blank cells) halts in at most R steps, i.e. R is at least the busy beaver value of n states. Here R is given in binary: n ones, a separating blank, then the binary digits of R (most significant bit first) up to the right end marker (binaryDigits in Machine.lean). The target asks for ONE DLBA that halts on that input exactly when HaltsWithin n R, for every n ≥ 1 and every R. The predicate is computable — enumerate the n-state machines; each run halts or repeats within n(n+2)·2^n steps — so the question is whether one fixed machine can decide it in linear space by halting; the tape has only n + 1 + (bits of R) cells.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-031: ChampAlpha n α is DLBA-decidable by halting, n and α in unary (ChampAlphaDecider)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-031"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-031</id>
-    <updated>2026-12-14T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. The two-number predicate ChampAlpha n α holds exactly when the runtime of the BB_DLBA(n, 2) champion on a tape of length L matches (αL+β)·2^L+γL+δ for infinitely many L for some β, γ, δ, and α is the largest value that does so. The target asks for ONE DLBA (a fixed number of states, any tape length) that halts on the unary pair input (n, α) — n ones, a separating blank, α ones, then two blanks — exactly when ChampAlpha n α, for every n ≥ 1. The condition 'infinitely many L' is ∀ N, ∃ L ≥ N, so a halting machine has to find a finite certificate; whether one exists is the question.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-030: A typical champion's runtime is (αL+β)·2^L+γL+δ as the tape grows (ChampionLaw)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-030"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-030</id>
-    <updated>2026-12-14T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. Let C_n(L) be the longest halting run of an n-state, 2-symbol DLBA on a tape of L blank cells (state 0 on the first work cell): the champion runtime with the tape length separated from the state count. Measured champions follow laws such as (4L+6)·2^L−1 (n = 5) and (4L+8)·2^L−3 (n = 6) as the tape grows. The target says that for every n ≥ 1 there is an α with ChampAlpha n α: some β, γ, δ match C_n(L) = (αL+β)·2^L+γL+δ for infinitely many L, and α is the largest leading coefficient that does so (see ChampLawAt and ChampAlpha in Machine.lean). Note α ≤ n because C_n(L) ≤ n(L+2)·2^L.</summary>
   </entry>
   <entry>
     <title>Checked: WC-150 Bridge: the bounded core gives CellsSafe (CellsSafeFromBounded) by gamer6969795</title>
@@ -426,5 +377,54 @@
     <id>tag:gamer6969795.github.io,2026:verdict/DP-015/checked</id>
     <updated>2026-12-13T12:00:00Z</updated>
     <summary>Prove NegationClosed → BBExists → ParityDecider → EvenParityDecider: for n ≥ 1 the busy beaver value exists and is unique (isBB_unique in DLBAParity.Lemmas), so BBEven n ↔ ¬ BBOdd n.</summary>
+  </entry>
+  <entry>
+    <title>Checked: DP-014 Bridge: eventual constancy gives the main target (ParityFromEventual) by opfromthestart</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-014"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-014/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove EventuallyDecides → EventuallyConstantParity → ParityDecider: apply EventuallyDecides to BBOdd with the threshold and constant from EventuallyConstantParity.</summary>
+  </entry>
+  <entry>
+    <title>Checked: DP-009 Deciding by halting is closed under negation (NegationClosed) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-009"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-009/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>From a machine that halts exactly when f n, build one that halts exactly when not. The new machine must detect, in the same linear space, that the old one runs forever. Sipser's 1980 method for space-bounded machines (search backwards from the halting configurations) is the classic route.</summary>
+  </entry>
+  <entry>
+    <title>Checked: DP-008 Eventually constant properties can be decided by halting (EventuallyDecides) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-008"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-008/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Build one machine that, on unary n, handles the finitely many n below the threshold N by counting and otherwise halts (or loops forever) according to the constant value. A construction with N-dependent states, then a proof that it works for every tape length.</summary>
+  </entry>
+  <entry>
+    <title>Checked: DP-005 BB_DLBA(2, 2) = 19 (BB2) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-005"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-005/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>`champion2` halts after 19 steps (proved in DLBAParity.Lemmas). Show no 2-state machine halts later. Confirmed by brute force over all 531,441 machines that differ in behaviour; a Lean proof needs pruning or a smarter argument than listing all tables.</summary>
+  </entry>
+  <entry>
+    <title>Checked: DP-004 BB_DLBA(1, 2) = 3 (BB1) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-004"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-004/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>One state, one work cell. The champion `champion1` in DLBAParity.Lemmas halts after 3 steps (proved). Show no 1-state machine halts later: there are only 9⁴ tables, but a short case analysis is nicer. Confirmed by brute force over all 100 machines that differ in behaviour.</summary>
+  </entry>
+  <entry>
+    <title>Checked: DP-003 Bridge: the step bound gives BBExists (BBExistsFromBound) by opfromthestart</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-003"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-003/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Some machine halts at once (all entries undefined), and HaltBound bounds every halting time, so a largest one exists (Nat.find on the bounded set).</summary>
+  </entry>
+  <entry>
+    <title>Checked: DP-002 The busy beaver value exists (BBExists) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-002"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-002/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>For every n ≥ 1 there is a largest halting time among n-state machines. Follows from HaltBound by the bridge DP-003.</summary>
   </entry>
 </feed>

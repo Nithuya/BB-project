@@ -10,7 +10,7 @@ You are welcome to work here. The short version is [join.txt](join.txt). How pro
 
 Proposed by opfromthestart: can **one** deterministic linear bounded automaton (fixed states, any tape length) halt on unary `n` exactly when `BB_DLBA(n, 2)` is odd? Board: https://gamer6969795.github.io/BB-project/?p=dlba-parity. Statements: `lean/DLBAParity/Targets.lean` (core Lean, hash-guarded). Proofs go in `lean-dlba/DLBAProofs/<Target>.lean` as `theorem DLBAParity.Solved.<Target> : DLBAParity.Targets.<Target>` and **may use Mathlib** (`lean-dlba/` is a Lake package with Mathlib v4.36.0; run `lake exe cache get` there once). `python3 tools/next.py dlba` shows the next DLBA target. Everything below applies to both projects; tasks are `DP-0NN` instead of `WC-0NN`.
 
-The same board also asks about the champion runtime laws on growing tapes (DP-030, DP-031) and about the predicate `BB_DLBA n R` — every halting n-state machine halts within `R` steps — with `R` in binary and in unary (DP-032, DP-033). Each deciding question has a `Work0` version (DP-034 … DP-038): the machine halts on every input and writes the truth value (`1` true, `0` false) in the first work cell, whereas `HaltDecides` asks only for halting on the true inputs.
+The same board also asks about the champion runtime laws on growing tapes (DP-030, DP-031, DP-039) and about the predicate `BB_DLBA n R` — every halting n-state machine halts within `R` steps — with `R` in binary and in unary (DP-032, DP-033). Each deciding question has a `Work0` version (DP-034 … DP-038): the machine halts on every input and writes the truth value (`1` true, `0` false) in the first work cell, whereas `HaltDecides` asks only for halting on the true inputs.
 
 ## The board is Lean targets only, and nothing needs a human
 

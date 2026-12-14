@@ -672,9 +672,16 @@
       ],
       "tier": 3
     },
-    "ChampionLaw": {
+    "ChampionLaw5": {
       "tasks": [
         "DP-030"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "ChampionLaw6": {
+      "tasks": [
+        "DP-039"
       ],
       "tier": 4,
       "ns": "DLBAParity"

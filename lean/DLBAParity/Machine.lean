@@ -147,7 +147,8 @@ def binaryDigits (R : Nat) : List (Fin 2) := binaryDigitsAux R R
 
 /-- Binary input for two numbers: `n` ones (n in unary), a separating blank, then the
 binary digits of `R` (most significant bit first) up to the right end marker; head on
-the first cell, state 0. -/
+the first cell, state 0. Unlike `unaryInput` and `pairUnaryInput`, no spare blank cells
+follow the input: the tape has exactly `n + 1 + (binaryDigits R).length` cells. -/
 def pairBinaryInput (q : Nat) (h : 0 < q) (n R : Nat) : Config q :=
   ⟨⟨0, h⟩, 1, List.replicate n 1 ++ [0] ++ binaryDigits R⟩
 

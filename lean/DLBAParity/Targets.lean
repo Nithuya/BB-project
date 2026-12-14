@@ -10,7 +10,7 @@ then?
 Every champion found so far has an odd value: 3, 19, 81, 267, 831, 2045, 5115, 13841
 for n = 1 … 8 (the first three are reported exact, the others are lower bounds).
 
-The board also asks about the champion runtime as the tape grows (DP-030, DP-031) and
+The board also asks about the champion runtime as the tape grows (DP-030, DP-031, DP-039) and
 about the predicate of `BB_DLBA n R` — every halting n-state machine halts within `R`
 steps — in two input encodings of `R` (DP-032, DP-033). Each decision question also
 has a `Work0` version (DP-034 … DP-038): the machine halts on every input and writes
@@ -183,12 +183,19 @@ run on `L` blank cells; its runtime is the busy beaver value with the tape lengt
 the state count separated. The measured champions follow laws such as
 `(4L + 6)·2^L − 1` as `L` grows (see `ChampLawAt` and `ChampAlpha` in `Machine.lean`). -/
 
-/-- Task DP-030. A typical BB_DLBA(n, 2) champion has runtime
-`(α*L+β)*2^L+γ*L+δ` on a tape of length `L`, as `L` increases: for every `n ≥ 1`
-there is an `α` whose law holds for infinitely many `L` and is the largest such `α`. -/
-def ChampionLaw : Prop := ∀ n, 1 ≤ n → ∃ α, ChampAlpha n α
+/-- Task DP-030. The measured 5-state champion law: on infinitely many tape lengths
+`L`, the longest halting run of a 5-state machine on `L` blank cells is exactly
+`(4L+6)·2^L − 1`. -/
+def ChampionLaw5 : Prop := ∀ N, ∃ L, N ≤ L ∧ ChampLawAt 5 L 4 6 0 (-1)
 
-/-- Task DP-031. The two-number predicate `ChampAlpha n α` is DLBA-decidable by
+/-- Task DP-039. The measured 6-state champion law: on infinitely many tape lengths
+`L`, the longest halting run of a 6-state machine on `L` blank cells is exactly
+`(4L+8)·2^L − 3`. -/
+def ChampionLaw6 : Prop := ∀ N, ∃ L, N ≤ L ∧ ChampLawAt 6 L 4 8 0 (-3)
+
+/-- Task DP-031 (speculative: `ChampAlpha` quantifies over infinitely many tape lengths
+and over all machines, so this may well be false). The two-number predicate
+`ChampAlpha n α` is DLBA-decidable by
 halting: one fixed machine halts on the unary pair input `(n, α)` exactly when
 `ChampAlpha n α` holds, for every `n ≥ 1`. -/
 def ChampAlphaDecider : Prop := HaltDecidesPair ChampAlpha
@@ -227,7 +234,8 @@ unary `n` and leaves `1` in the first work cell exactly when `BB_DLBA(n, 2)` is 
 (`0` otherwise). -/
 def EvenParityWork0Decider : Prop := Work0Decides BBEven
 
-/-- Task DP-036. The Work0 version of `ChampAlphaDecider`: one machine halts on every
+/-- Task DP-036 (speculative, like DP-031). The Work0 version of `ChampAlphaDecider`:
+one machine halts on every
 unary pair input `(n, α)` and leaves `1` in the first work cell exactly when
 `ChampAlpha n α` holds (`0` otherwise). -/
 def ChampAlphaWork0Decider : Prop := Work0DecidesPair ChampAlpha
