@@ -665,10 +665,27 @@
     <p>The machine eventually halts.</p>
     <pre><code>def Halts {q : Nat} (M : Machine q) (c : Config q) : Prop := ∃ t, HaltsAt M c t</code></pre>
   </article>
+  <article class="def" id="HaltsWithWork0">
+    <div class="dh"><code class="nm">WilyCoyote.HaltsWithWork0</code><span class="kd">definition</span></div>
+    <p>The machine halts on `c` with the first work cell (tape index 0, cell 1 of the tape) holding `b`.</p>
+    <pre><code>def HaltsWithWork0 {q : Nat} (M : Machine q) (c : Config q) (b : Fin 2) : Prop :=
+  ∃ t c&#x27;, run M t c = some c&#x27; ∧ step M c&#x27; = none ∧ c&#x27;.tape[0]? = some b</code></pre>
+  </article>
   <article class="def" id="bbStart">
     <div class="dh"><code class="nm">WilyCoyote.bbStart</code><span class="kd">definition</span></div>
     <p>The start for the busy beaver: state 0, head on the first of `n` blank cells.</p>
     <pre><code>def bbStart (n : Nat) (h : 0 &lt; n) : Config n := ⟨⟨0, h⟩, 1, List.replicate n 0⟩</code></pre>
+  </article>
+  <article class="def" id="bbStartL">
+    <div class="dh"><code class="nm">WilyCoyote.bbStartL</code><span class="kd">definition</span></div>
+    <p>The start on a tape with `L` blank work cells: state 0, head on the first work cell. `bbStart n h` is the case `L = n`.</p>
+    <pre><code>def bbStartL (n L : Nat) (h : 0 &lt; n) : Config n := ⟨⟨0, h⟩, 1, List.replicate L 0⟩</code></pre>
+  </article>
+  <article class="def" id="HaltsWithin">
+    <div class="dh"><code class="nm">WilyCoyote.HaltsWithin</code><span class="kd">definition</span></div>
+    <p>The predicate of `BB_DLBA n R`: every n-state machine that halts from the blank tape (the start `bbStart`) halts in at most `R` steps. (So `R` is at least the busy beaver value of `n` states.)</p>
+    <pre><code>def HaltsWithin (n R : Nat) : Prop :=
+  ∀ (h : 0 &lt; n) (M : Machine n) (t : Nat), HaltsAt M (bbStart n h) t → t ≤ R</code></pre>
   </article>
   <article class="def" id="IsBB">
     <div class="dh"><code class="nm">WilyCoyote.IsBB</code><span class="kd">definition</span></div>
@@ -698,6 +715,70 @@
     <p>A property of positive numbers is DLBA-decidable by halting: ONE machine (a fixed number of states, any tape length) halts on the unary input `n` exactly when `f n` holds, for every `n ≥ 1`.</p>
     <pre><code>def HaltDecides (f : Nat → Prop) : Prop :=
   ∃ (q : Nat) (h : 0 &lt; q) (M : Machine q), ∀ n, 1 ≤ n → (Halts M (unaryInput q h n) ↔ f n)</code></pre>
+  </article>
+  <article class="def" id="Work0Decides">
+    <div class="dh"><code class="nm">WilyCoyote.Work0Decides</code><span class="kd">definition</span></div>
+    <p>A property of positive numbers is DLBA-decidable on the first work cell: ONE machine (a fixed number of states, any tape length) halts on every unary input `n`, and the first work cell then holds `1` when `f n` holds and `0` when it does not, for every `n ≥ 1`. Unlike `HaltDecides`, the machine must halt on every input.</p>
+    <pre><code>def Work0Decides (f : Nat → Prop) : Prop :=
+  ∃ (q : Nat) (h : 0 &lt; q) (M : Machine q),
+    ∀ n, 1 ≤ n →
+      (f n → HaltsWithWork0 M (unaryInput q h n) 1) ∧
+      (¬ f n → HaltsWithWork0 M (unaryInput q h n) 0)</code></pre>
+  </article>
+  <article class="def" id="pairUnaryInput">
+    <div class="dh"><code class="nm">WilyCoyote.pairUnaryInput</code><span class="kd">definition</span></div>
+    <p>Unary input for two numbers: `n` ones, a separating blank, `k` ones, then two blanks; head on the first cell, state 0.</p>
+    <pre><code>def pairUnaryInput (q : Nat) (h : 0 &lt; q) (n k : Nat) : Config q :=
+  ⟨⟨0, h⟩, 1, List.replicate n 1 ++ [0] ++ List.replicate k 1 ++ [0, 0]⟩</code></pre>
+  </article>
+  <article class="def" id="binaryDigits">
+    <div class="dh"><code class="nm">WilyCoyote.binaryDigits</code><span class="kd">definition</span></div>
+    <p>The binary digits of `R`, most significant bit first; `0` has no digits.</p>
+    <pre><code>def binaryDigits (R : Nat) : List (Fin 2) := binaryDigitsAux R R</code></pre>
+  </article>
+  <article class="def" id="pairBinaryInput">
+    <div class="dh"><code class="nm">WilyCoyote.pairBinaryInput</code><span class="kd">definition</span></div>
+    <p>Binary input for two numbers: `n` ones (n in unary), a separating blank, then the binary digits of `R` (most significant bit first) up to the right end marker; head on the first cell, state 0.</p>
+    <pre><code>def pairBinaryInput (q : Nat) (h : 0 &lt; q) (n R : Nat) : Config q :=
+  ⟨⟨0, h⟩, 1, List.replicate n 1 ++ [0] ++ binaryDigits R⟩</code></pre>
+  </article>
+  <article class="def" id="HaltDecidesPair">
+    <div class="dh"><code class="nm">WilyCoyote.HaltDecidesPair</code><span class="kd">definition</span></div>
+    <p>A two-number property is DLBA-decidable by halting on the unary pair input: ONE machine (a fixed number of states, any tape length) halts on `(n, k)` exactly when `f n k` holds, for every `n ≥ 1`.</p>
+    <pre><code>def HaltDecidesPair (f : Nat → Nat → Prop) : Prop :=
+  ∃ (q : Nat) (h : 0 &lt; q) (M : Machine q),
+    ∀ n k, 1 ≤ n → (Halts M (pairUnaryInput q h n k) ↔ f n k)</code></pre>
+  </article>
+  <article class="def" id="Work0DecidesPair">
+    <div class="dh"><code class="nm">WilyCoyote.Work0DecidesPair</code><span class="kd">definition</span></div>
+    <p>A two-number property is DLBA-decidable on the first work cell on the unary pair input: ONE machine halts on every unary pair input `(n, k)`, and the first work cell then holds `1` when `f n k` holds and `0` when it does not, for every `n ≥ 1`.</p>
+    <pre><code>def Work0DecidesPair (f : Nat → Nat → Prop) : Prop :=
+  ∃ (q : Nat) (h : 0 &lt; q) (M : Machine q),
+    ∀ n k, 1 ≤ n →
+      (f n k → HaltsWithWork0 M (pairUnaryInput q h n k) 1) ∧
+      (¬ f n k → HaltsWithWork0 M (pairUnaryInput q h n k) 0)</code></pre>
+  </article>
+  <article class="def" id="lawValue">
+    <div class="dh"><code class="nm">WilyCoyote.lawValue</code><span class="kd">definition</span></div>
+    <p>The value of a champion runtime law `(α*L+β)*2^L+γ*L+δ` at tape length `L`, as an integer (the measured laws have negative `γ` or `δ`, e.g. `(4L+6)*2^L - 1`).</p>
+    <pre><code>def lawValue (α : Nat) (β γ δ : Int) (L : Nat) : Int :=
+  ((α : Int) * (L : Int) + β) * ((2 ^ L : Nat) : Int) + γ * (L : Int) + δ</code></pre>
+  </article>
+  <article class="def" id="ChampLawAt">
+    <div class="dh"><code class="nm">WilyCoyote.ChampLawAt</code><span class="kd">definition</span></div>
+    <p>The formula `(α*L+β)*2^L+γ*L+δ` is the champion runtime at tape length `L`: every halting run of an `n`-state machine on a tape of `L` blank cells takes at most the formula&#x27;s value, and some run attains it.</p>
+    <pre><code>def ChampLawAt (n L : Nat) (α : Nat) (β γ δ : Int) : Prop :=
+  (∀ (h : 0 &lt; n) (M : Machine n) (t : Nat), HaltsAt M (bbStartL n L h) t →
+    (t : Int) ≤ lawValue α β γ δ L) ∧
+  (∃ (h : 0 &lt; n) (M : Machine n) (t : Nat), HaltsAt M (bbStartL n L h) t ∧
+    lawValue α β γ δ L = (t : Int))</code></pre>
+  </article>
+  <article class="def" id="ChampAlpha">
+    <div class="dh"><code class="nm">WilyCoyote.ChampAlpha</code><span class="kd">definition</span></div>
+    <p>The two-number predicate `ChampAlpha n α`: the runtime of the BB_DLBA(n, 2) champion on a tape of length `L` matches `(α*L+β)*2^L+γ*L+δ` for infinitely many `L` for some choice of `β, γ, δ`, and `α` is the largest value that does so.</p>
+    <pre><code>def ChampAlpha (n α : Nat) : Prop :=
+  (∃ (β γ δ : Int), ∀ N, ∃ L, N ≤ L ∧ ChampLawAt n L α β γ δ) ∧
+  (∀ α&#x27; : Nat, (∃ (β γ δ : Int), ∀ N, ∃ L, N ≤ L ∧ ChampLawAt n L α&#x27; β γ δ) → α&#x27; ≤ α)</code></pre>
   </article>
 </section>
 <section id="dlba-parity-helpers-for-targets">

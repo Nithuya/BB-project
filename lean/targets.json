@@ -671,6 +671,69 @@
         "WC-154"
       ],
       "tier": 3
+    },
+    "ChampionLaw": {
+      "tasks": [
+        "DP-030"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "ChampAlphaDecider": {
+      "tasks": [
+        "DP-031"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "HaltsWithinDeciderBinary": {
+      "tasks": [
+        "DP-032"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "HaltsWithinDeciderUnary": {
+      "tasks": [
+        "DP-033"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "ParityWork0Decider": {
+      "tasks": [
+        "DP-034"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "EvenParityWork0Decider": {
+      "tasks": [
+        "DP-035"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "ChampAlphaWork0Decider": {
+      "tasks": [
+        "DP-036"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "HaltsWithinWork0DeciderBinary": {
+      "tasks": [
+        "DP-037"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "HaltsWithinWork0DeciderUnary": {
+      "tasks": [
+        "DP-038"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
     }
   }
 }

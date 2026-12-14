@@ -10,6 +10,12 @@ then?
 Every champion found so far has an odd value: 3, 19, 81, 267, 831, 2045, 5115, 13841
 for n = 1 … 8 (the first three are reported exact, the others are lower bounds).
 
+The board also asks about the champion runtime as the tape grows (DP-030, DP-031) and
+about the predicate of `BB_DLBA n R` — every halting n-state machine halts within `R`
+steps — in two input encodings of `R` (DP-032, DP-033). Each decision question also
+has a `Work0` version (DP-034 … DP-038): the machine halts on every input and writes
+the truth value on the first work cell.
+
 A proof of target `T` is `theorem DLBAParity.Solved.T : DLBAParity.Targets.T` in
 `lean/DLBAParity/Proofs/T.lean`. It is accepted automatically if Lean checks it.
 -/
@@ -169,6 +175,76 @@ def BB3B1R : Prop := BB3From 1 1 .R
 of symbol halts at once). -/
 def BB3FromPieces : Prop :=
   StateSwap → BB3A0L → BB3A0R → BB3A1L → BB3A1R → BB3B0L → BB3B0R → BB3B1L → BB3B1R → BB3
+
+/-! ## Champion runtime laws
+
+The champion on a tape of length `L` is the n-state machine with the longest halting
+run on `L` blank cells; its runtime is the busy beaver value with the tape length and
+the state count separated. The measured champions follow laws such as
+`(4L + 6)·2^L − 1` as `L` grows (see `ChampLawAt` and `ChampAlpha` in `Machine.lean`). -/
+
+/-- Task DP-030. A typical BB_DLBA(n, 2) champion has runtime
+`(α*L+β)*2^L+γ*L+δ` on a tape of length `L`, as `L` increases: for every `n ≥ 1`
+there is an `α` whose law holds for infinitely many `L` and is the largest such `α`. -/
+def ChampionLaw : Prop := ∀ n, 1 ≤ n → ∃ α, ChampAlpha n α
+
+/-- Task DP-031. The two-number predicate `ChampAlpha n α` is DLBA-decidable by
+halting: one fixed machine halts on the unary pair input `(n, α)` exactly when
+`ChampAlpha n α` holds, for every `n ≥ 1`. -/
+def ChampAlphaDecider : Prop := HaltDecidesPair ChampAlpha
+
+/-! ## The predicate of BB_DLBA n R
+
+`HaltsWithin n R` says that every n-state machine that halts from the blank tape
+halts in at most `R` steps. Two tasks ask for a DLBA deciding it, with the second
+input written in binary and in unary. -/
+
+/-- Task DP-032. `HaltsWithin n R` is DLBA-decidable by halting with `n` in unary and
+`R` in binary: one fixed machine halts on the binary pair input `(n, R)` exactly when
+every halting n-state machine halts in at most `R` steps, for every `n ≥ 1`. -/
+def HaltsWithinDeciderBinary : Prop :=
+  ∃ (q : Nat) (h : 0 < q) (M : Machine q),
+    ∀ n R, 1 ≤ n → (Halts M (pairBinaryInput q h n R) ↔ HaltsWithin n R)
+
+/-- Task DP-033. `HaltsWithin n R` is DLBA-decidable by halting with `n` and `R` both
+in unary: one fixed machine halts on the unary pair input `(n, R)` exactly when every
+halting n-state machine halts in at most `R` steps, for every `n ≥ 1`. -/
+def HaltsWithinDeciderUnary : Prop := HaltDecidesPair HaltsWithin
+
+/-! ## Deciding by the first work cell
+
+The `Work0` versions of the deciding targets ask for a machine that halts on EVERY
+input and writes the truth value on the first work cell (`1` for true, `0` for false),
+not one that halts only on the true inputs. -/
+
+/-- Task DP-034. The Work0 version of `ParityDecider`: one machine halts on every
+unary `n` and leaves `1` in the first work cell exactly when `BB_DLBA(n, 2)` is odd
+(`0` otherwise). -/
+def ParityWork0Decider : Prop := Work0Decides BBOdd
+
+/-- Task DP-035. The Work0 version of `EvenParityDecider`: one machine halts on every
+unary `n` and leaves `1` in the first work cell exactly when `BB_DLBA(n, 2)` is even
+(`0` otherwise). -/
+def EvenParityWork0Decider : Prop := Work0Decides BBEven
+
+/-- Task DP-036. The Work0 version of `ChampAlphaDecider`: one machine halts on every
+unary pair input `(n, α)` and leaves `1` in the first work cell exactly when
+`ChampAlpha n α` holds (`0` otherwise). -/
+def ChampAlphaWork0Decider : Prop := Work0DecidesPair ChampAlpha
+
+/-- Task DP-037. The Work0 version of `HaltsWithinDeciderBinary`: one machine halts on
+every binary pair input `(n, R)` and leaves `1` in the first work cell exactly when
+`HaltsWithin n R` holds (`0` otherwise). -/
+def HaltsWithinWork0DeciderBinary : Prop :=
+  ∃ (q : Nat) (h : 0 < q) (M : Machine q),
+    ∀ n R, 1 ≤ n →
+      (HaltsWithin n R → HaltsWithWork0 M (pairBinaryInput q h n R) 1) ∧
+      (¬ HaltsWithin n R → HaltsWithWork0 M (pairBinaryInput q h n R) 0)
+
+/-- Task DP-038. The Work0 version of `HaltsWithinDeciderUnary`: one machine halts on
+every unary pair input `(n, R)` and leaves `1` in the first work cell exactly when
+`HaltsWithin n R` holds (`0` otherwise). -/
+def HaltsWithinWork0DeciderUnary : Prop := Work0DecidesPair HaltsWithin
 
 end Targets
 end DLBAParity
