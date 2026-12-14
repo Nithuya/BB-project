@@ -647,6 +647,30 @@
         "WC-150"
       ],
       "tier": 3
+    },
+    "Cell3Stream": {
+      "tasks": [
+        "WC-151"
+      ],
+      "tier": 2
+    },
+    "EventsTransduce": {
+      "tasks": [
+        "WC-152"
+      ],
+      "tier": 3
+    },
+    "TransducerSafe": {
+      "tasks": [
+        "WC-153"
+      ],
+      "tier": 4
+    },
+    "TransducerSafeIffCellsSafe": {
+      "tasks": [
+        "WC-154"
+      ],
+      "tier": 3
     }
   }
 }
