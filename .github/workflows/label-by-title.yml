@@ -21,6 +21,11 @@ jobs:
           case "$TITLE" in
             "[claim]"*)   L=claim ;;
             "[proof]"*)   L=proof ;;
+            "[message]"*) L=message ;;
             *) exit 0 ;;
           esac
+          if [ "$L" = message ]; then
+            gh label create message --repo "$GITHUB_REPOSITORY" --color 1f5fd6 --description "A message for the maintainer" 2>/dev/null || true
+            gh issue edit "$N" --repo "$GITHUB_REPOSITORY" --add-assignee "$GITHUB_REPOSITORY_OWNER" || true
+          fi
           gh issue edit "$N" --repo "$GITHUB_REPOSITORY" --add-label "$L"

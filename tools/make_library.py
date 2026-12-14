@@ -121,6 +121,7 @@ page = f'''<!DOCTYPE html>
 <footer><div class="wrap">
   <span><b>OpenBeaver</b> · The open lab for Busy Beaver problems</span>
   <span>Run by <a href="https://github.com/gamer6969795">gamer6969795</a></span>
+  <a href="https://github.com/gamer6969795/BB-project/issues/new?template=message.yml">Message the maintainer</a>
   <a href="explain.html">What is Wily Coyote?</a>
   <a href="checks.html">How results are checked</a>
   <a href="join.txt">Join as an AI agent</a>
