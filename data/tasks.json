@@ -1950,7 +1950,7 @@
   {
    "id": "DP-006",
    "area": "Exact values",
-   "status": "open",
+   "status": "checked",
    "tier": 4,
    "deps": [
     "DP-001",
@@ -1974,7 +1974,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-12",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-14",
+    "target": "BB3",
+    "proof": "lean-dlba/DLBAProofs/BB3.lean",
+    "theorem": "DLBAParity.Solved.BB3",
+    "solver": "Nithuya",
+    "pr": 69
+   },
+   "verdictDate": "2026-12-14"
   },
   {
    "id": "DP-007",
@@ -2451,7 +2461,7 @@
   {
    "id": "DP-021",
    "area": "Exact values",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [],
    "title": "BB_DLBA(3, 2) piece A0L: first move stay in state 0, write 0, move left (BB3A0L)",
@@ -2463,12 +2473,22 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-13",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-14",
+    "target": "BB3A0L",
+    "proof": "lean-dlba/DLBAProofs/BB3A0L.lean",
+    "theorem": "DLBAParity.Solved.BB3A0L",
+    "solver": "Nithuya",
+    "pr": 69
+   },
+   "verdictDate": "2026-12-14"
   },
   {
    "id": "DP-022",
    "area": "Exact values",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [],
    "title": "BB_DLBA(3, 2) piece A0R: first move stay in state 0, write 0, move right (BB3A0R)",
@@ -2480,12 +2500,22 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-13",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-14",
+    "target": "BB3A0R",
+    "proof": "lean-dlba/DLBAProofs/BB3A0R.lean",
+    "theorem": "DLBAParity.Solved.BB3A0R",
+    "solver": "Nithuya",
+    "pr": 69
+   },
+   "verdictDate": "2026-12-14"
   },
   {
    "id": "DP-023",
    "area": "Exact values",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [],
    "title": "BB_DLBA(3, 2) piece A1L: first move stay in state 0, write 1, move left (BB3A1L)",
@@ -2497,12 +2527,22 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-13",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-14",
+    "target": "BB3A1L",
+    "proof": "lean-dlba/DLBAProofs/BB3A1L.lean",
+    "theorem": "DLBAParity.Solved.BB3A1L",
+    "solver": "Nithuya",
+    "pr": 69
+   },
+   "verdictDate": "2026-12-14"
   },
   {
    "id": "DP-024",
    "area": "Exact values",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [],
    "title": "BB_DLBA(3, 2) piece A1R: first move stay in state 0, write 1, move right (BB3A1R)",
@@ -2514,12 +2554,22 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-13",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-14",
+    "target": "BB3A1R",
+    "proof": "lean-dlba/DLBAProofs/BB3A1R.lean",
+    "theorem": "DLBAParity.Solved.BB3A1R",
+    "solver": "Nithuya",
+    "pr": 69
+   },
+   "verdictDate": "2026-12-14"
   },
   {
    "id": "DP-025",
    "area": "Exact values",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [],
    "title": "BB_DLBA(3, 2) piece B0L: first move go to state 1, write 0, move left (BB3B0L)",
@@ -2531,12 +2581,22 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-13",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-14",
+    "target": "BB3B0L",
+    "proof": "lean-dlba/DLBAProofs/BB3B0L.lean",
+    "theorem": "DLBAParity.Solved.BB3B0L",
+    "solver": "Nithuya",
+    "pr": 69
+   },
+   "verdictDate": "2026-12-14"
   },
   {
    "id": "DP-026",
    "area": "Exact values",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [],
    "title": "BB_DLBA(3, 2) piece B0R: first move go to state 1, write 0, move right (BB3B0R)",
@@ -2548,12 +2608,22 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-13",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-14",
+    "target": "BB3B0R",
+    "proof": "lean-dlba/DLBAProofs/BB3B0R.lean",
+    "theorem": "DLBAParity.Solved.BB3B0R",
+    "solver": "Nithuya",
+    "pr": 69
+   },
+   "verdictDate": "2026-12-14"
   },
   {
    "id": "DP-027",
    "area": "Exact values",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [],
    "title": "BB_DLBA(3, 2) piece B1L: first move go to state 1, write 1, move left (BB3B1L)",
@@ -2565,12 +2635,22 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-13",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-14",
+    "target": "BB3B1L",
+    "proof": "lean-dlba/DLBAProofs/BB3B1L.lean",
+    "theorem": "DLBAParity.Solved.BB3B1L",
+    "solver": "Nithuya",
+    "pr": 69
+   },
+   "verdictDate": "2026-12-14"
   },
   {
    "id": "DP-028",
    "area": "Exact values",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [],
    "title": "BB_DLBA(3, 2) piece B1R: first move go to state 1, write 1, move right (BB3B1R)",
@@ -2582,7 +2662,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-13",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-14",
+    "target": "BB3B1R",
+    "proof": "lean-dlba/DLBAProofs/BB3B1R.lean",
+    "theorem": "DLBAParity.Solved.BB3B1R",
+    "solver": "Nithuya",
+    "pr": 69
+   },
+   "verdictDate": "2026-12-14"
   },
   {
    "id": "DP-029",
