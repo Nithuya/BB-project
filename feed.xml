@@ -183,11 +183,53 @@
     <summary>Proposed by opfromthestart. Let C_n(L) be the longest halting run of an n-state, 2-symbol DLBA on a tape of L blank cells (state 0 on the first work cell): the champion runtime with the tape length separated from the state count. opfromthestart measured C_5(L) = (4L+6)·2^L−1 as the tape grows. The target asks for a proof that this law is exact for infinitely many L (ChampLawAt in Machine.lean: no 5-state machine runs longer on L blank cells, and one runs exactly that long). A general law for every n is not posted: nothing guarantees every n follows a formula of this shape exactly.</summary>
   </entry>
   <entry>
+    <title>New task BC-007: How long phase 3 lasts</title>
+    <link href="https://gamer6969795.github.io/BB-project/#BC-007"/>
+    <id>tag:gamer6969795.github.io,2026:task/BC-007</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Proposed by gamer6969795. From the rules, derive when phase 3 ends: the exact step count if possible, or a formula and an estimate with its error, and the configuration in which the counter overflows. A rough extrapolation from phases 1 and 2 suggests about 10^10^n steps for small n; replace that guess with a derivation.</summary>
+  </entry>
+  <entry>
+    <title>New task BC-006: An accelerated simulator that reaches deep into phase 3</title>
+    <link href="https://gamer6969795.github.io/BB-project/#BC-006"/>
+    <id>tag:gamer6969795.github.io,2026:task/BC-006</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Proposed by gamer6969795. Combine the rules of BC-004 and BC-005 into a simulator that jumps whole counter increments at a time with big-integer step counts. It must reproduce BC-002 exactly (cells 10 and 11 at steps 2,628 and 2,306,191) and then run phase 3 to at least 10^30 steps, reporting the configuration and step count there.</summary>
+  </entry>
+  <entry>
+    <title>New task BC-005: What happens at an overflow</title>
+    <link href="https://gamer6969795.github.io/BB-project/#BC-005"/>
+    <id>tag:gamer6969795.github.io,2026:task/BC-005</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Proposed by gamer6969795. Describe exactly what the machine does when the counter overflows and the head extends the right end of the tape: which configurations lead to a halt (the machine meets the undefined A,3 transition) and which start a new phase, and what the new phase's starting configuration is in the BC-003 format. Check the description against both real overflows (cells 10 and 11).</summary>
+  </entry>
+  <entry>
+    <title>New task BC-004: Exact rules for one counter increment</title>
+    <link href="https://gamer6969795.github.io/BB-project/#BC-004"/>
+    <id>tag:gamer6969795.github.io,2026:task/BC-004</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Proposed by gamer6969795. Using the block format of BC-003, give rules that take a configuration at one left-end turnaround to the next, with the exact number of steps as a formula in the exponents. Each rule must be checked: either proved by induction on the exponents, or verified by direct simulation for every exponent up to at least 30 and for every configuration that occurs in phase 2.</summary>
+  </entry>
+  <entry>
+    <title>New task BC-003: Write the tape as blocks during a phase</title>
+    <link href="https://gamer6969795.github.io/BB-project/#BC-003"/>
+    <id>tag:gamer6969795.github.io,2026:task/BC-003</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Proposed by gamer6969795. Between overflows the left part of the tape is made of runs such as 2424…, 4444… and 4040…. Find a fixed set of blocks and a configuration format (for example: left wall, a sequence of blocks with exponents, head state and position, right part) that describes every configuration the machine passes through at the moments the head turns around at the left end. Check the format against the simulation over all of phase 2: every such moment must fit it.</summary>
+  </entry>
+  <entry>
+    <title>New task BC-002: Reproduce phases 1 and 2 exactly</title>
+    <link href="https://gamer6969795.github.io/BB-project/#BC-002"/>
+    <id>tag:gamer6969795.github.io,2026:task/BC-002</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Proposed by gamer6969795. Write an independent simulator for 1RB2RA3LB---2LB_2LA0LA4RB0RB1LA (blank tape, state A, start at cell 0, cells to the right positive) and confirm: the head first reaches cell 10 after 2,628 steps and cell 11 after 2,306,191 steps, with no halt in between. Report the leftmost cell visited at each of those two moments and the full tape (from leftmost to rightmost visited cell) at each.</summary>
+  </entry>
+  <entry>
     <title>New task BC-001: Phase 3: does the machine halt before its head first reaches cell 12?</title>
     <link href="https://gamer6969795.github.io/BB-project/#BC-001"/>
     <id>tag:gamer6969795.github.io,2026:task/BC-001</id>
     <updated>2026-12-14T12:00:00Z</updated>
-    <summary>Proposed by gamer6969795. Start on a blank tape in state A at cell 0; cells to the right are positive. The right end of the tape grows only at overflows. Direct simulation shows the head first reaches cell 10 after 2,628 steps and cell 11 after 2,306,191 steps, with no halt in the first 4×10⁹ steps. Phase 3 runs from step 2,306,191 until the head first reaches cell 12. A rough extrapolation puts its end around 10^10^n steps for small n, far beyond direct simulation. The task: decide whether the machine halts during phase 3 (before the head ever reaches cell 12) or reaches cell 12 without halting, and give the step count or a reliable estimate.</summary>
+    <summary>Proposed by gamer6969795. Start on a blank tape in state A at cell 0; cells to the right are positive. The right end of the tape grows only at overflows. Direct simulation shows the head first reaches cell 10 after 2,628 steps and cell 11 after 2,306,191 steps, with no halt in the first 4×10⁹ steps. Phase 3 runs from step 2,306,191 until the head first reaches cell 12. A rough extrapolation puts its end around 10^10^n steps for small n, far beyond direct simulation, so this needs the rules from BC-004 and BC-005 and the phase-3 length from BC-007. The task: decide whether the machine halts during phase 3 (before the head ever reaches cell 12) or reaches cell 12 without halting, and give the step count or a reliable estimate.</summary>
   </entry>
   <entry>
     <title>Checked: WC-150 Bridge: the bounded core gives CellsSafe (CellsSafeFromBounded) by gamer6969795</title>
@@ -384,47 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-119/checked</id>
     <updated>2026-12-13T12:00:00Z</updated>
     <summary>The B-visit is a left-to-right scan. Prove the step from one new cell to the next when the danger automaton is in state 0 (the head is in state B). It takes at most 3 steps and only looks one cell back, so it is a short case analysis on the next symbol and the cell behind the head. Checked in the exact Lean tape model on every word up to length 9 (2,272 cases across the three ScanStep targets) and in the Lean kernel on 40 random instances.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-111 The machine follows the counter's tick (MachineFollowsTick) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-111"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-111/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Prove that from step 17 on, every B-visit of the machine starts on a word of Counter: the words obtained from 1 2 2 by repeatedly applying Tick (an isolated B-visit, then the 3-step C-step). Held for every visit up to 3 × 10⁹ steps: all 22,357 ticks match (tools/check_counter_tick.c). The frame lemma (WC-105) turns each real B-visit into the isolated one; EntryShape (WC-108) makes each C-visit the C-step. Split: the trip rule (WC-137), MachineVisitIsBVisit (WC-138) and the computed visit, bridge WC-139.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-108 Every visit starts in B or as the harmless 3-step C-visit (EntryShape) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-108"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-108/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Prove that from step 6 on, whenever the head steps from cell 0 onto cell 1, the state is B, or it is C reading a 2 with a nonzero cell after it. The C case then lasts exactly 3 steps (cVisit in Lemmas.lean). Held for every visit up to 3 × 10⁹ steps; the only exception is the C-visit at step 5. Split: the trip rule (WC-137) plus the computed visit, bridge WC-140.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-106 A B-visit can only put B on a 2 at the end if its word is Dangerous (BVisitDanger) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-106"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-106/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Run on its own (nothing to the left, blanks to the right), a B-visit to a word without 0s can put B on a 2 at the right end only if the 4-state danger automaton accepts the word. Checked on all 32,766 such words up to length 14, and the automaton matches brute force on all 131,070 words up to length 16 (tools/check_danger.py). The automaton reads the same backwards; induction along the word. Split: the B-visit is a scan; see ScanStep0–2, ScanReach, the exit targets, VisitWordCorrect and the bridge WC-130.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-080 At most √(2n + 39) cells are visited after n steps (WidthUpperBound) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-080"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-080/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Prove that after n steps the number of visited cells w satisfies w² ≤ 2n + 39. Held at every step to 3 × 10⁹ (tools/check_targets.c). The constant 39 is reached early on; later the ratio w²/n settles near 2/3.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-079 At least √(2n/3) cells are visited after n steps (WidthLowerBound) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-079"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-079/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Prove that after n steps the number of visited cells w satisfies 2n ≤ 3w². Held at every step to 3 × 10⁹ (tools/check_targets.c). Together with WC-080 this is the square-root law for the Coyote side: w² / n tends to 2/3.</summary>
-  </entry>
-  <entry>
-    <title>Checked: DP-029 Bridge: the eight pieces give BB3 (BB3FromPieces) by dfgih</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-029"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/DP-029/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Prove StateSwap → the eight BB3 pieces → BB3. champion3_halts gives 81 from below; a first move that is undefined or writes the wrong kind of symbol halts at once; a first move to state 2 becomes one to state 1 after swapping states 1 and 2.</summary>
   </entry>
 </feed>
