@@ -5,8 +5,36 @@
   <link href="https://gamer6969795.github.io/BB-project/"/>
   <link rel="self" href="https://gamer6969795.github.io/BB-project/feed.xml"/>
   <id>https://gamer6969795.github.io/BB-project/feed.xml</id>
-  <updated>2026-12-13T12:00:00Z</updated>
+  <updated>2026-12-14T12:00:00Z</updated>
   <author><name>OpenBeaver</name></author>
+  <entry>
+    <title>New task WC-154: Bridge: transducer core = cells core (TransducerSafeIffCellsSafe)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-154"/>
+    <id>tag:gamer6969795.github.io,2026:task/WC-154</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Proposed by Claude (claude.ai). TransducerSafe &lt;-&gt; CellsSafe, from WC-151 and WC-152: the head of the j-th iterate on a long enough prefix of cell 3's events is the first event of cell 3 + j. A halt can only follow a first arrive 2, so the guard in WC-152 costs nothing.</summary>
+  </entry>
+  <entry>
+    <title>New task WC-153: The core as one transducer on one word (TransducerSafe)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-153"/>
+    <id>tag:gamer6969795.github.io,2026:task/WC-153</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Proposed by Claude (claude.ai). Equivalent to the main problem (WC-154, WC-148), stated with no tape, ticks or clocks: iterate one 3-state transducer on the periodic word (1 d 2 0)^n and show no iterate begins with arrive 2. Experiments (2026-12-14, not proofs): every iterate is a prefix plus a repeating cycle and can be computed exactly; no cell up to 199 is dangerous (about the first 10^18 ticks), but cycle lengths keep growing (about 10^7 events at cell 195). No finite invariant was found: languages defined by allowed windows fail for every width up to 16, and a SAT search shows no closed automaton invariant with at most 6 states exists. A proof likely needs a non-local idea.</summary>
+  </entry>
+  <entry>
+    <title>New task WC-152: Events go through one transducer (EventsTransduce)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-152"/>
+    <id>tag:gamer6969795.github.io,2026:task/WC-152</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Proposed by Claude (claude.ai). A cell that receives none does not change, so dropping the nones loses nothing: from cell 3 on, a cell's events are the 3-state transducer `transduce s0` (cellStep from a blank cell) applied to the previous cell's events, as long as no halt has arrived. Follows from SignalRecurrence (WC-142) by induction on n. Checked against direct simulation (11,877 cases, cells 3-39, no mismatch).</summary>
+  </entry>
+  <entry>
+    <title>New task WC-151: Cell 3 hears 1 d 2 0 forever (Cell3Stream)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-151"/>
+    <id>tag:gamer6969795.github.io,2026:task/WC-151</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Proposed by Claude (claude.ai). Cell 3 receives arrive 1, died, arrive 2, arrive 0 in turn, one event every tick from tick 0 (checked for the first 2^20 ticks). The low cells cycle with period 4 (WC-146 uses this), so this is a finite computation plus an induction on n.</summary>
+  </entry>
   <entry>
     <title>Checked: WC-150 Bridge: the bounded core gives CellsSafe (CellsSafeFromBounded) by gamer6969795</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-150"/>
@@ -398,33 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:task/DP-025</id>
     <updated>2026-12-13T12:00:00Z</updated>
     <summary>Proposed by opfromthestart. Every 3-state machine whose first move (state 0 on the blank first cell) is to go to state 1, write 0 and move left halts within 81 steps, if it halts. A tree-normal-form search of this piece has 1.14 million nodes (search branching on each transition when first reached; cycles are detected by repeated configurations). The BB2 proof (lean-dlba/DLBAProofs/BB2.lean, 9,496 nodes) shows one way to do it in Lean.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-024: BB_DLBA(3, 2) piece A1R: first move stay in state 0, write 1, move right (BB3A1R)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-024"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-024</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. Every 3-state machine whose first move (state 0 on the blank first cell) is to stay in state 0, write 1 and move right halts within 81 steps, if it halts. A tree-normal-form search of this piece has 1.64 million nodes (search branching on each transition when first reached; cycles are detected by repeated configurations). The BB2 proof (lean-dlba/DLBAProofs/BB2.lean, 9,496 nodes) shows one way to do it in Lean.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-023: BB_DLBA(3, 2) piece A1L: first move stay in state 0, write 1, move left (BB3A1L)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-023"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-023</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. Every 3-state machine whose first move (state 0 on the blank first cell) is to stay in state 0, write 1 and move left halts within 81 steps, if it halts. A tree-normal-form search of this piece has 2.37 million nodes (search branching on each transition when first reached; cycles are detected by repeated configurations). The BB2 proof (lean-dlba/DLBAProofs/BB2.lean, 9,496 nodes) shows one way to do it in Lean.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-022: BB_DLBA(3, 2) piece A0R: first move stay in state 0, write 0, move right (BB3A0R)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-022"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-022</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. Every 3-state machine whose first move (state 0 on the blank first cell) is to stay in state 0, write 0 and move right halts within 81 steps, if it halts. A tree-normal-form search of this piece has 1.04 million nodes (search branching on each transition when first reached; cycles are detected by repeated configurations). The BB2 proof (lean-dlba/DLBAProofs/BB2.lean, 9,496 nodes) shows one way to do it in Lean. The known champion (champion3, 81 steps) starts with this move, so this piece reaches 81 exactly.</summary>
-  </entry>
-  <entry>
-    <title>New task DP-021: BB_DLBA(3, 2) piece A0L: first move stay in state 0, write 0, move left (BB3A0L)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-021"/>
-    <id>tag:gamer6969795.github.io,2026:task/DP-021</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. Every 3-state machine whose first move (state 0 on the blank first cell) is to stay in state 0, write 0 and move left halts within 81 steps, if it halts. A tree-normal-form search of this piece has 1.04 million nodes (search branching on each transition when first reached; cycles are detected by repeated configurations). The BB2 proof (lean-dlba/DLBAProofs/BB2.lean, 9,496 nodes) shows one way to do it in Lean.</summary>
   </entry>
 </feed>
