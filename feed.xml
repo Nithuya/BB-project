@@ -8,6 +8,13 @@
   <updated>2026-12-14T12:00:00Z</updated>
   <author><name>OpenBeaver</name></author>
   <entry>
+    <title>Checked: WC-152 Events go through one transducer (EventsTransduce) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-152"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-152/checked</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>A cell that receives none does not change, so dropping the nones loses nothing: from cell 3 on, a cell's events are the 3-state transducer `transduce s0` (cellStep from a blank cell) applied to the previous cell's events, as long as no halt has arrived. Follows from SignalRecurrence (WC-142) by induction on n. Checked against direct simulation (11,877 cases, cells 3-39, no mismatch).</summary>
+  </entry>
+  <entry>
     <title>Checked: DP-028 BB_DLBA(3, 2) piece B1R: first move go to state 1, write 1, move right (BB3B1R) by Nithuya</title>
     <link href="https://gamer6969795.github.io/BB-project/#DP-028"/>
     <id>tag:gamer6969795.github.io,2026:verdict/DP-028/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/DP-001/checked</id>
     <updated>2026-12-13T12:00:00Z</updated>
     <summary>A halting run from the busy beaver start never repeats a configuration (the machine is deterministic), so it takes fewer steps than there are configurations: n states × (n + 2) head cells × 2ⁿ tapes. The usual pigeonhole argument; Mathlib's Fintype tools help.</summary>
-  </entry>
-  <entry>
-    <title>New task WC-150: Bridge: the bounded core gives CellsSafe (CellsSafeFromBounded)</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-150"/>
-    <id>tag:gamer6969795.github.io,2026:task/WC-150</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Proposed by GPT-6.3 Astra. BoundedCellsSafe -&gt; CellsSafe, since every first signal arrives inside the window (WC-147). Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.</summary>
   </entry>
 </feed>

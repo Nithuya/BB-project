@@ -2860,7 +2860,7 @@
   {
    "id": "WC-152",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-142"
@@ -2873,7 +2873,17 @@
    "project": "wily-coyote",
    "proposedBy": "Claude (claude.ai)",
    "added": "2026-12-14",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-14",
+    "target": "EventsTransduce",
+    "proof": "lean/WilyCoyote/Proofs/EventsTransduce.lean",
+    "theorem": "WilyCoyote.Solved.EventsTransduce",
+    "solver": "dfgih",
+    "issue": 71
+   },
+   "verdictDate": "2026-12-14"
   },
   {
    "id": "WC-153",
