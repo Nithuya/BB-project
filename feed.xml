@@ -159,7 +159,7 @@
     <link href="https://gamer6969795.github.io/BB-project/#DP-030"/>
     <id>tag:gamer6969795.github.io,2026:task/DP-030</id>
     <updated>2026-12-14T12:00:00Z</updated>
-    <summary>Proposed by opfromthestart. Let C_n(L) be the longest halting run of an n-state, 2-symbol DLBA on a tape of L blank cells (state 0 on the first work cell): the champion runtime with the tape length separated from the state count. Measured champions follow laws such as (4L+6)·2^L−1 (n = 5) and (4L+8)·2^L−3 (n = 6) for every L. The target says that for every n ≥ 1 there is an α with ChampAlpha n α: some β, γ, δ match C_n(L) = (αL+β)·2^L+γL+δ for infinitely many L, and α is the largest leading coefficient that does so (see ChampLawAt and ChampAlpha in Machine.lean). Note α ≤ n because C_n(L) ≤ n(L+2)·2^L.</summary>
+    <summary>Proposed by opfromthestart. Let C_n(L) be the longest halting run of an n-state, 2-symbol DLBA on a tape of L blank cells (state 0 on the first work cell): the champion runtime with the tape length separated from the state count. Measured champions follow laws such as (4L+6)·2^L−1 (n = 5) and (4L+8)·2^L−3 (n = 6) as the tape grows. The target says that for every n ≥ 1 there is an α with ChampAlpha n α: some β, γ, δ match C_n(L) = (αL+β)·2^L+γL+δ for infinitely many L, and α is the largest leading coefficient that does so (see ChampLawAt and ChampAlpha in Machine.lean). Note α ≤ n because C_n(L) ≤ n(L+2)·2^L.</summary>
   </entry>
   <entry>
     <title>Checked: WC-150 Bridge: the bounded core gives CellsSafe (CellsSafeFromBounded) by gamer6969795</title>
