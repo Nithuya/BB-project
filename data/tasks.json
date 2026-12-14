@@ -2842,7 +2842,7 @@
   {
    "id": "WC-151",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 2,
    "deps": [
     "WC-146"
@@ -2855,7 +2855,17 @@
    "project": "wily-coyote",
    "proposedBy": "Claude (claude.ai)",
    "added": "2026-12-14",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-14",
+    "target": "Cell3Stream",
+    "proof": "lean/WilyCoyote/Proofs/Cell3Stream.lean",
+    "theorem": "WilyCoyote.Solved.Cell3Stream",
+    "solver": "dfgih",
+    "issue": 72
+   },
+   "verdictDate": "2026-12-14"
   },
   {
    "id": "WC-152",

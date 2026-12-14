@@ -15,6 +15,13 @@
     <summary>A cell that receives none does not change, so dropping the nones loses nothing: from cell 3 on, a cell's events are the 3-state transducer `transduce s0` (cellStep from a blank cell) applied to the previous cell's events, as long as no halt has arrived. Follows from SignalRecurrence (WC-142) by induction on n. Checked against direct simulation (11,877 cases, cells 3-39, no mismatch).</summary>
   </entry>
   <entry>
+    <title>Checked: WC-151 Cell 3 hears 1 d 2 0 forever (Cell3Stream) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-151"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-151/checked</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Cell 3 receives arrive 1, died, arrive 2, arrive 0 in turn, one event every tick from tick 0 (checked for the first 2^20 ticks). The low cells cycle with period 4 (WC-146 uses this), so this is a finite computation plus an induction on n.</summary>
+  </entry>
+  <entry>
     <title>Checked: DP-028 BB_DLBA(3, 2) piece B1R: first move go to state 1, write 1, move right (BB3B1R) by Nithuya</title>
     <link href="https://gamer6969795.github.io/BB-project/#DP-028"/>
     <id>tag:gamer6969795.github.io,2026:verdict/DP-028/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/DP-002/checked</id>
     <updated>2026-12-13T12:00:00Z</updated>
     <summary>For every n ≥ 1 there is a largest halting time among n-state machines. Follows from HaltBound by the bridge DP-003.</summary>
-  </entry>
-  <entry>
-    <title>Checked: DP-001 Halting runs are shorter than the number of configurations (HaltBound) by dfgih</title>
-    <link href="https://gamer6969795.github.io/BB-project/#DP-001"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/DP-001/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>A halting run from the busy beaver start never repeats a configuration (the machine is deterministic), so it takes fewer steps than there are configurations: n states × (n + 2) head cells × 2ⁿ tapes. The usual pigeonhole argument; Mathlib's Fintype tools help.</summary>
   </entry>
 </feed>
