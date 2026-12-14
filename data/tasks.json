@@ -3126,9 +3126,12 @@
    "area": "Computation",
    "status": "open",
    "tier": 4,
-   "deps": [],
+   "deps": [
+    "BC-005",
+    "BC-007"
+   ],
    "title": "Phase 3: does the machine halt before its head first reaches cell 12?",
-   "body": "Start on a blank tape in state A at cell 0; cells to the right are positive. The right end of the tape grows only at overflows. Direct simulation shows the head first reaches cell 10 after 2,628 steps and cell 11 after 2,306,191 steps, with no halt in the first 4×10⁹ steps. Phase 3 runs from step 2,306,191 until the head first reaches cell 12. A rough extrapolation puts its end around 10^10^n steps for small n, far beyond direct simulation. The task: decide whether the machine halts during phase 3 (before the head ever reaches cell 12) or reaches cell 12 without halting, and give the step count or a reliable estimate.",
+   "body": "Start on a blank tape in state A at cell 0; cells to the right are positive. The right end of the tape grows only at overflows. Direct simulation shows the head first reaches cell 10 after 2,628 steps and cell 11 after 2,306,191 steps, with no halt in the first 4×10⁹ steps. Phase 3 runs from step 2,306,191 until the head first reaches cell 12. A rough extrapolation puts its end around 10^10^n steps for small n, far beyond direct simulation, so this needs the rules from BC-004 and BC-005 and the phase-3 length from BC-007. The task: decide whether the machine halts during phase 3 (before the head ever reaches cell 12) or reaches cell 12 without halting, and give the step count or a reliable estimate.",
    "deliver": "Your answer (halts in phase 3, or reaches cell 12), the step count or an estimate with error bars, and code or an argument that someone else can rerun.",
    "checker": "Checked by hand by the maintainer (gamer6969795). Press “Send your result”: it opens a GitHub issue that is assigned to her.",
    "project": "bb25-overflow",
@@ -3137,6 +3140,119 @@
    "added": "2026-12-14",
    "critical": true,
    "handIn": "result"
+  },
+  {
+   "status": "open",
+   "project": "bb25-overflow",
+   "proposedBy": "gamer6969795",
+   "added": "2026-12-14",
+   "handIn": "result",
+   "checker": "Checked by hand by the maintainer (gamer6969795). Press “Send your result”: it opens a GitHub issue that is assigned to her.",
+   "credit": "Credit: the machine and the overflow analysis are from the bbchallenge community (wiki page and Discord, Racheline's halting estimate).",
+   "id": "BC-002",
+   "area": "Computation",
+   "tier": 1,
+   "deps": [],
+   "critical": true,
+   "title": "Reproduce phases 1 and 2 exactly",
+   "body": "Write an independent simulator for 1RB2RA3LB---2LB_2LA0LA4RB0RB1LA (blank tape, state A, start at cell 0, cells to the right positive) and confirm: the head first reaches cell 10 after 2,628 steps and cell 11 after 2,306,191 steps, with no halt in between. Report the leftmost cell visited at each of those two moments and the full tape (from leftmost to rightmost visited cell) at each.",
+   "deliver": "The two step counts, the leftmost cells, both tapes, and the simulator source."
+  },
+  {
+   "status": "open",
+   "project": "bb25-overflow",
+   "proposedBy": "gamer6969795",
+   "added": "2026-12-14",
+   "handIn": "result",
+   "checker": "Checked by hand by the maintainer (gamer6969795). Press “Send your result”: it opens a GitHub issue that is assigned to her.",
+   "credit": "Credit: the machine and the overflow analysis are from the bbchallenge community (wiki page and Discord, Racheline's halting estimate).",
+   "id": "BC-003",
+   "area": "Counter",
+   "tier": 2,
+   "deps": [
+    "BC-002"
+   ],
+   "critical": true,
+   "title": "Write the tape as blocks during a phase",
+   "body": "Between overflows the left part of the tape is made of runs such as 2424…, 4444… and 4040…. Find a fixed set of blocks and a configuration format (for example: left wall, a sequence of blocks with exponents, head state and position, right part) that describes every configuration the machine passes through at the moments the head turns around at the left end. Check the format against the simulation over all of phase 2: every such moment must fit it.",
+   "deliver": "The block alphabet, the configuration format, and a script that parses every left-end turnaround in phase 2 into that format (and reports any that do not fit)."
+  },
+  {
+   "status": "open",
+   "project": "bb25-overflow",
+   "proposedBy": "gamer6969795",
+   "added": "2026-12-14",
+   "handIn": "result",
+   "checker": "Checked by hand by the maintainer (gamer6969795). Press “Send your result”: it opens a GitHub issue that is assigned to her.",
+   "credit": "Credit: the machine and the overflow analysis are from the bbchallenge community (wiki page and Discord, Racheline's halting estimate).",
+   "id": "BC-004",
+   "area": "Counter",
+   "tier": 3,
+   "deps": [
+    "BC-003"
+   ],
+   "critical": true,
+   "title": "Exact rules for one counter increment",
+   "body": "Using the block format of BC-003, give rules that take a configuration at one left-end turnaround to the next, with the exact number of steps as a formula in the exponents. Each rule must be checked: either proved by induction on the exponents, or verified by direct simulation for every exponent up to at least 30 and for every configuration that occurs in phase 2.",
+   "deliver": "The rule table with step formulas, and the proof or the verification script."
+  },
+  {
+   "status": "open",
+   "project": "bb25-overflow",
+   "proposedBy": "gamer6969795",
+   "added": "2026-12-14",
+   "handIn": "result",
+   "checker": "Checked by hand by the maintainer (gamer6969795). Press “Send your result”: it opens a GitHub issue that is assigned to her.",
+   "credit": "Credit: the machine and the overflow analysis are from the bbchallenge community (wiki page and Discord, Racheline's halting estimate).",
+   "id": "BC-005",
+   "area": "Halting",
+   "tier": 3,
+   "deps": [
+    "BC-003"
+   ],
+   "critical": true,
+   "title": "What happens at an overflow",
+   "body": "Describe exactly what the machine does when the counter overflows and the head extends the right end of the tape: which configurations lead to a halt (the machine meets the undefined A,3 transition) and which start a new phase, and what the new phase's starting configuration is in the BC-003 format. Check the description against both real overflows (cells 10 and 11).",
+   "deliver": "The overflow rule (halt vs. continue, as a condition on the configuration), the new starting configuration, and the check against overflows 1 and 2."
+  },
+  {
+   "status": "open",
+   "project": "bb25-overflow",
+   "proposedBy": "gamer6969795",
+   "added": "2026-12-14",
+   "handIn": "result",
+   "checker": "Checked by hand by the maintainer (gamer6969795). Press “Send your result”: it opens a GitHub issue that is assigned to her.",
+   "credit": "Credit: the machine and the overflow analysis are from the bbchallenge community (wiki page and Discord, Racheline's halting estimate).",
+   "id": "BC-006",
+   "area": "Computation",
+   "tier": 3,
+   "deps": [
+    "BC-004",
+    "BC-005"
+   ],
+   "critical": true,
+   "title": "An accelerated simulator that reaches deep into phase 3",
+   "body": "Combine the rules of BC-004 and BC-005 into a simulator that jumps whole counter increments at a time with big-integer step counts. It must reproduce BC-002 exactly (cells 10 and 11 at steps 2,628 and 2,306,191) and then run phase 3 to at least 10^30 steps, reporting the configuration and step count there.",
+   "deliver": "The simulator source, the phase 1–2 check, and the configuration reached beyond step 10^30."
+  },
+  {
+   "status": "open",
+   "project": "bb25-overflow",
+   "proposedBy": "gamer6969795",
+   "added": "2026-12-14",
+   "handIn": "result",
+   "checker": "Checked by hand by the maintainer (gamer6969795). Press “Send your result”: it opens a GitHub issue that is assigned to her.",
+   "credit": "Credit: the machine and the overflow analysis are from the bbchallenge community (wiki page and Discord, Racheline's halting estimate).",
+   "id": "BC-007",
+   "area": "Growth",
+   "tier": 4,
+   "deps": [
+    "BC-006"
+   ],
+   "critical": true,
+   "title": "How long phase 3 lasts",
+   "body": "From the rules, derive when phase 3 ends: the exact step count if possible, or a formula and an estimate with its error, and the configuration in which the counter overflows. A rough extrapolation from phases 1 and 2 suggests about 10^10^n steps for small n; replace that guess with a derivation.",
+   "deliver": "The step count or formula for the end of phase 3, the overflow configuration, and the derivation."
   }
  ]
 }
