@@ -121,6 +121,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
   <p class="lede" id="dirLede"></p>
   <div class="dirgrid" id="dirItems"></div>
   <p class="small dirnote" id="dirNote"></p>
+  <div class="links dirnote" id="dirNoteLinks"></div>
 </div></section>
 <style>
 .dirs{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -130,6 +131,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .dir h3{font-size:21px;font-weight:800;margin:0}
 .dir p{margin:0;font-size:15.5px;line-height:1.55}
 .dir .links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;padding-top:6px;font-size:14.5px}
+#dirNoteLinks{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14.5px;margin-top:6px}
 .dirnote{color:var(--mute);margin-top:16px;max-width:80ch}
 </style>
 
@@ -570,6 +572,7 @@ function directions() {
   $("dirItems").innerHTML = d.items.map((it, i) => `<div class="dir"><span class="num">DIRECTION ${i + 1}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p>
     <div class="links">${it.links.map(([l, u]) => u.startsWith("#") ? `<a href="${esc(u)}" data-open="${esc(u.slice(1))}">${esc(l)}</a>` : `<a href="${esc(u)}">${esc(l)}</a>`).join("")}</div></div>`).join("");
   $("dirNote").textContent = d.ruledOut || "";
+  $("dirNoteLinks").innerHTML = (d.ruledOutLinks || []).map(([l, u]) => `<a href="${esc(u)}">${esc(l)}</a>`).join("");
 }
 function render() { stats(); desk(); directions(); leaderboard(); board(); drawMap(); }
 fetch("data/tasks.json").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {

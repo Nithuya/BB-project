@@ -65,7 +65,17 @@
       ]
      }
     ],
-    "ruledOut": "Already ruled out: a finite-state encoding of the tick count, a local invariant on the word's ending, and a bounded number of blocks in the simple encoding. Wily Coyote has been simulated to about 10¹⁶⁶ steps without halting, so more simulation will not settle it."
+    "ruledOut": "Already ruled out: a finite-state encoding of the tick count, a local invariant on the word's ending, and a bounded number of blocks in the simple encoding. Wily Coyote has been simulated to about 10¹⁶⁶ steps without halting, so more simulation will not settle it. Outside this board, about twenty rounds of sessions with Aristotle and GPT models (a different word-map model of the machine) proved many correct facts but no reduction: each open statement they left is as hard as the original question. Their dead ends are listed so they are not retried.",
+    "ruledOutLinks": [
+     [
+      "Dead ends from the outside AI sessions",
+      "https://github.com/gamer6969795/BB-project/blob/main/research/dead-ends.md"
+     ],
+     [
+      "Round 30 checks",
+      "https://github.com/gamer6969795/BB-project/tree/main/research/round30"
+     ]
+    ]
    }
   },
   {
