@@ -713,5 +713,52 @@ def BoundedCellsSafe : Prop :=
 /-- Task WC-150. Bridge: the bounded core gives the cell-by-cell core. -/
 def CellsSafeFromBounded : Prop := BoundedCellsSafe → CellsSafe
 
+/-! ### The counter as one transducer on one periodic word
+
+A cell that receives `none` does not change, so only the other signals (events) matter.
+Read as a machine on event sequences, `cellStep` from a blank cell is a 3-state
+transducer, and the whole core becomes: iterate it on the periodic word `(1 d 2 0)^ω`. -/
+
+/-- The repeating events of cell 3: arrive 1, died, arrive 2, arrive 0. -/
+def cell3Cycle : List Signal := [.arrive 1, .died, .arrive 2, .arrive 0]
+
+/-- `n` periods of cell 3's events. -/
+def cell3Word (n : Nat) : List Signal := (List.replicate n cell3Cycle).flatten
+
+/-- The one-cell machine on event sequences, starting from value `v`: feed the events in
+order and keep the outgoing signals other than `none`. -/
+def transduce : Sym → List Signal → List Signal
+  | _, [] => []
+  | v, e :: es =>
+    let r := cellStep v e
+    (if r.2 = .none then [] else [r.2]) ++ transduce r.1 es
+
+/-- `j` cells further on: the transducer from a blank cell, applied `j` times. -/
+def transduceIter : Nat → List Signal → List Signal
+  | 0, w => w
+  | j + 1, w => transduceIter j (transduce s0 w)
+
+/-- The events (signals other than `none`) that cell `k` receives in ticks `0 … n-1`. -/
+def events (k n : Nat) : List Signal :=
+  ((List.range n).map (signal k)).filter (fun s => decide (s ≠ .none))
+
+/-- Task WC-151. Cell 3 receives arrive 1, died, arrive 2, arrive 0 in turn, from tick 0. -/
+def Cell3Stream : Prop := ∀ n, signal 3 n = cell3Cycle.getD (n % 4) .none
+
+/-- Task WC-152. From cell 3 on, as long as no halt has arrived, a cell's events are the
+transducer applied to the previous cell's events. -/
+def EventsTransduce : Prop :=
+  ∀ k n, 3 ≤ k → (∀ m, m < n → signal k m ≠ .halt) →
+    events (k + 1) n = transduce s0 (events k n)
+
+/-- Task WC-153. The core as one transducer on one periodic word: no iterate of the
+transducer on `(1 d 2 0)ⁿ` begins with arrive 2. Equivalent to the main problem
+(WC-154 with WC-148). -/
+def TransducerSafe : Prop :=
+  ∀ j n, (transduceIter j (cell3Word n)).head? ≠ some (.arrive 2)
+
+/-- Task WC-154. Bridge: the transducer core is the cell-by-cell core. -/
+def TransducerSafeIffCellsSafe : Prop := TransducerSafe ↔ CellsSafe
+
 end Targets
 end WilyCoyote
