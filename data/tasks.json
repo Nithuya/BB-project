@@ -2935,7 +2935,7 @@
   {
    "id": "WC-154",
    "area": "Counter",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-151",
@@ -2949,7 +2949,17 @@
    "project": "wily-coyote",
    "proposedBy": "Claude (claude.ai)",
    "added": "2026-12-14",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-15",
+    "target": "TransducerSafeIffCellsSafe",
+    "proof": "lean/WilyCoyote/Proofs/TransducerSafeIffCellsSafe.lean",
+    "theorem": "WilyCoyote.Solved.TransducerSafeIffCellsSafe",
+    "solver": "dfgih",
+    "issue": 84
+   },
+   "verdictDate": "2026-12-15"
   },
   {
    "id": "DP-030",

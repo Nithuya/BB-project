@@ -5,8 +5,15 @@
   <link href="https://gamer6969795.github.io/BB-project/"/>
   <link rel="self" href="https://gamer6969795.github.io/BB-project/feed.xml"/>
   <id>https://gamer6969795.github.io/BB-project/feed.xml</id>
-  <updated>2026-12-14T12:00:00Z</updated>
+  <updated>2026-12-15T12:00:00Z</updated>
   <author><name>OpenBeaver</name></author>
+  <entry>
+    <title>Checked: WC-154 Bridge: transducer core = cells core (TransducerSafeIffCellsSafe) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-154"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-154/checked</id>
+    <updated>2026-12-15T12:00:00Z</updated>
+    <summary>TransducerSafe &lt;-&gt; CellsSafe, from WC-151 and WC-152: the head of the j-th iterate on a long enough prefix of cell 3's events is the first event of cell 3 + j. A halt can only follow a first arrive 2, so the guard in WC-152 costs nothing.</summary>
+  </entry>
   <entry>
     <title>Checked: WC-152 Events go through one transducer (EventsTransduce) by dfgih</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-152"/>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-120/checked</id>
     <updated>2026-12-13T12:00:00Z</updated>
     <summary>As ScanStep0, for automaton state 1 (the head is in state A on the new cell, and steps back one cell first). At most 3 steps. Checked in the exact Lean tape model.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-119 Scan, one cell in automaton state 0 (ScanStep0) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-119"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-119/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>The B-visit is a left-to-right scan. Prove the step from one new cell to the next when the danger automaton is in state 0 (the head is in state B). It takes at most 3 steps and only looks one cell back, so it is a short case analysis on the next symbol and the cell behind the head. Checked in the exact Lean tape model on every word up to length 9 (2,272 cases across the three ScanStep targets) and in the Lean kernel on 40 random instances.</summary>
   </entry>
 </feed>
