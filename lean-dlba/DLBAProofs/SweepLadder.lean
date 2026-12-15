@@ -14,7 +14,7 @@ namespace DLBAParity.Solved
 open DLBAParity
 
 /-- Bit `i` of `v`. -/
-private def bitOf (v i : Nat) : Fin 2 := ⟨(v / 2^i) % 2, Nat.mod_lt _ (by decide)⟩
+def bitOf (v i : Nat) : Fin 2 := ⟨(v / 2^i) % 2, Nat.mod_lt _ (by decide)⟩
 
 /-- The tape holding bits `j..L-1` of `u` in cells `j..L-1` and zeros in cells `0..j-1`. -/
 private def tapeShift (L j u : Nat) : Fin L → Fin 2 :=
@@ -24,7 +24,7 @@ private def tapeShift (L j u : Nat) : Fin L → Fin 2 :=
 private def enc (L v : Nat) : Fin L → Fin 2 := tapeShift L 0 v
 
 /-- Number of trailing 1-bits of `u`. -/
-private def trailingOnes (u : Nat) : Nat :=
+def trailingOnes (u : Nat) : Nat :=
   if u % 2 = 0 then 0 else trailingOnes (u / 2) + 1
 termination_by u
 decreasing_by
@@ -33,12 +33,12 @@ decreasing_by
 
 /-! ### Bit arithmetic -/
 
-private theorem my_mulsub1 (a b : Nat) (ha : 1 ≤ a) (hb : 1 ≤ b) : a * b - 1 = a * (b - 1) + (a - 1) := by
+theorem my_mulsub1 (a b : Nat) (ha : 1 ≤ a) (hb : 1 ≤ b) : a * b - 1 = a * (b - 1) + (a - 1) := by
   have hle : a ≤ a * b := Nat.le_mul_of_pos_right a hb
   rw [Nat.mul_sub_left_distrib]
   omega
 
-private theorem div_two_pow_sub_one (m i : Nat) (h : i ≤ m) : (2^m - 1) / 2^i = 2^(m-i) - 1 := by
+theorem div_two_pow_sub_one (m i : Nat) (h : i ≤ m) : (2^m - 1) / 2^i = 2^(m-i) - 1 := by
   have h1 : 2^m = 2^i * 2^(m-i) := by rw [← Nat.pow_add]; congr 1; omega
   have hpos : 1 ≤ 2^(m-i) := Nat.one_le_two_pow
   have h2 : 2^i * 2^(m-i) - 1 = 2^i * (2^(m-i) - 1) + (2^i - 1) :=
@@ -46,7 +46,7 @@ private theorem div_two_pow_sub_one (m i : Nat) (h : i ≤ m) : (2^m - 1) / 2^i 
   have hlt : 2^i - 1 < 2^i := by have := Nat.two_pow_pos i; omega
   rw [h1, h2, Nat.mul_add_div (Nat.two_pow_pos i), Nat.div_eq_of_lt hlt, Nat.add_zero]
 
-private theorem div_two_pow_of_even (u k : Nat) (hu : u % 2 = 0) (hk : 1 ≤ k) :
+theorem div_two_pow_of_even (u k : Nat) (hu : u % 2 = 0) (hk : 1 ≤ k) :
     (u+1) / 2^k = u / 2^k := by
   obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k-1, by omega⟩
   induction j with
@@ -56,28 +56,28 @@ private theorem div_two_pow_of_even (u k : Nat) (hu : u % 2 = 0) (hk : 1 ≤ k) 
     rw [h2, ← Nat.div_div_eq_div_mul (u+1) (2^(j+1)) 2, ← Nat.div_div_eq_div_mul u (2^(j+1)) 2,
       ih (by omega)]
 
-private theorem div_two_pow_succ_eq (u k : Nat) : u / 2^(k+1) = (u/2) / 2^k := by
+theorem div_two_pow_succ_eq (u k : Nat) : u / 2^(k+1) = (u/2) / 2^k := by
   rw [Nat.pow_succ, Nat.mul_comm (2^k) 2, ← Nat.div_div_eq_div_mul]
 
-private theorem bitOf_zero_val (v : Nat) : (bitOf v 0).val = v % 2 := by
+theorem bitOf_zero_val (v : Nat) : (bitOf v 0).val = v % 2 := by
   show (v / 2^0) % 2 = v % 2
   rw [Nat.pow_zero, Nat.div_one]
 
-private theorem bitOf_zero (v : Nat) : bitOf v 0 = ⟨v % 2, Nat.mod_lt _ (by decide)⟩ :=
+theorem bitOf_zero (v : Nat) : bitOf v 0 = ⟨v % 2, Nat.mod_lt _ (by decide)⟩ :=
   Fin.ext (bitOf_zero_val v)
 
-private theorem bitOf_succ (u i : Nat) : bitOf u (i + 1) = bitOf (u / 2) i := by
+theorem bitOf_succ (u i : Nat) : bitOf u (i + 1) = bitOf (u / 2) i := by
   apply Fin.ext
   show (u / 2^(i+1)) % 2 = ((u/2) / 2^i) % 2
   rw [div_two_pow_succ_eq]
 
-private theorem bitOf_add_one_even (u i : Nat) (hu : u % 2 = 0) (hi : 1 ≤ i) :
+theorem bitOf_add_one_even (u i : Nat) (hu : u % 2 = 0) (hi : 1 ≤ i) :
     bitOf (u + 1) i = bitOf u i := by
   apply Fin.ext
   show ((u+1) / 2^i) % 2 = (u / 2^i) % 2
   rw [div_two_pow_of_even u i hu hi]
 
-private theorem bitOf_add_one_odd (u i : Nat) (hu : u % 2 = 1) :
+theorem bitOf_add_one_odd (u i : Nat) (hu : u % 2 = 1) :
     bitOf (u + 1) (i + 1) = bitOf (u / 2 + 1) i := by
   apply Fin.ext
   show ((u+1) / 2^(i+1)) % 2 = ((u/2+1) / 2^i) % 2
@@ -89,7 +89,7 @@ private theorem bitOf_add_one_odd (u i : Nat) (hu : u % 2 = 1) :
 
 /-! ### `trailingOnes` basics -/
 
-private theorem trailingOnes_zero_mod (u : Nat) (h : trailingOnes u = 0) : u % 2 = 0 := by
+theorem trailingOnes_zero_mod (u : Nat) (h : trailingOnes u = 0) : u % 2 = 0 := by
   have hmod : u % 2 = 0 ∨ u % 2 = 1 := by
     have := Nat.mod_lt u (by decide : 0 < 2)
     omega
@@ -101,7 +101,7 @@ private theorem trailingOnes_zero_mod (u : Nat) (h : trailingOnes u = 0) : u % 2
       rw [trailingOnes]; rw [if_neg hne]
     omega
 
-private theorem trailingOnes_succ (u t : Nat) (h : trailingOnes u = t + 1) :
+theorem trailingOnes_succ (u t : Nat) (h : trailingOnes u = t + 1) :
     u % 2 = 1 ∧ trailingOnes (u / 2) = t := by
   have hne : ¬ (u % 2 = 0) := by
     intro hc
@@ -115,7 +115,7 @@ private theorem trailingOnes_succ (u t : Nat) (h : trailingOnes u = t + 1) :
     · exact hc
   exact ⟨h2, by omega⟩
 
-private theorem trailingOnes_ge (u : Nat) : 2 ^ (trailingOnes u) - 1 ≤ u := by
+theorem trailingOnes_ge (u : Nat) : 2 ^ (trailingOnes u) - 1 ≤ u := by
   induction u using Nat.strongRecOn with
   | ind u ih =>
     by_cases hc : u % 2 = 0
@@ -197,14 +197,14 @@ private theorem enc_all_ones (L : Nat) : enc L (2^L - 1) = fun _ => ⟨1, by dec
     omega
 
 /-- Overwrite one entry of a tape function. -/
-private def upd {L : Nat} (f : Fin L → Fin 2) (i : Fin L) (b : Fin 2) : Fin L → Fin 2 :=
+def upd {L : Nat} (f : Fin L → Fin 2) (i : Fin L) (b : Fin 2) : Fin L → Fin 2 :=
   fun j => if j = i then b else f j
 
-private theorem upd_same {L : Nat} (f : Fin L → Fin 2) (i : Fin L) (b : Fin 2) :
+theorem upd_same {L : Nat} (f : Fin L → Fin 2) (i : Fin L) (b : Fin 2) :
     upd f i b i = b := by
   simp [upd]
 
-private theorem upd_ne {L : Nat} (f : Fin L → Fin 2) {i j : Fin L} (h : j ≠ i) (b : Fin 2) :
+theorem upd_ne {L : Nat} (f : Fin L → Fin 2) {i j : Fin L} (h : j ≠ i) (b : Fin 2) :
     upd f i b j = f j := by
   simp [upd, h]
 
@@ -265,13 +265,13 @@ private theorem tapeShift_odd_tape (L j u : Nat) (hu : u % 2 = 1) :
 
 /-! ## The tape list of a bit function, and the ladder machine -/
 
-private def toList {L : Nat} (f : Fin L → Fin 2) : List (Fin 2) :=
+def toList {L : Nat} (f : Fin L → Fin 2) : List (Fin 2) :=
   (List.finRange L).map f
 
-private theorem toList_length {L : Nat} (f : Fin L → Fin 2) : (toList f).length = L := by
+theorem toList_length {L : Nat} (f : Fin L → Fin 2) : (toList f).length = L := by
   simp [toList]
 
-private theorem toList_getElem {L : Nat} (f : Fin L → Fin 2) (i : Nat) (hi : i < L) :
+theorem toList_getElem {L : Nat} (f : Fin L → Fin 2) (i : Nat) (hi : i < L) :
     (toList f)[i]'(by rw [toList_length]; exact hi) = f ⟨i, hi⟩ := by
   unfold toList
   rw [List.getElem_map]
@@ -280,7 +280,7 @@ private theorem toList_getElem {L : Nat} (f : Fin L → Fin 2) (i : Nat) (hi : i
   rw [List.getElem_finRange]
   rfl
 
-private theorem toList_inj {L : Nat} {f g : Fin L → Fin 2} (h : toList f = toList g) : f = g := by
+theorem toList_inj {L : Nat} {f g : Fin L → Fin 2} (h : toList f = toList g) : f = g := by
   funext i
   have := congrArg (fun l => l[i.val]?) h
   have h1 : (toList f)[i.val]? = some (f i) := by
@@ -292,7 +292,7 @@ private theorem toList_inj {L : Nat} {f g : Fin L → Fin 2} (h : toList f = toL
   rw [h1, h2] at this
   exact Option.some.inj this
 
-private theorem toList_set {L : Nat} (f : Fin L → Fin 2) (i : Fin L) (b : Fin 2) :
+theorem toList_set {L : Nat} (f : Fin L → Fin 2) (i : Fin L) (b : Fin 2) :
     (toList f).set i.val b = toList (upd f i b) := by
   apply List.ext_getElem
   · rw [List.length_set, toList_length, toList_length]
@@ -312,7 +312,7 @@ private theorem toList_set {L : Nat} (f : Fin L → Fin 2) (i : Fin L) (b : Fin 
         exact hji (congrArg Fin.val h)
       rw [upd_ne f hne]
 
-private theorem toList_set_self {L : Nat} (f : Fin L → Fin 2) (i : Fin L) :
+theorem toList_set_self {L : Nat} (f : Fin L → Fin 2) (i : Fin L) :
     (toList f).set i.val (f i) = toList f := by
   rw [toList_set]
   congr 1
@@ -322,7 +322,7 @@ private theorem toList_set_self {L : Nat} (f : Fin L → Fin 2) (i : Fin L) :
   · simp [upd, h]
 
 /-- The tape reading of a configuration with list tape `toList f` at head `h + 1`. -/
-private theorem read_toList_work {q L : Nat} (s : Fin q) (j : Nat) (hj : j < L)
+theorem read_toList_work {q L : Nat} (s : Fin q) (j : Nat) (hj : j < L)
     (f : Fin L → Fin 2) :
     read (⟨s, j + 1, toList f⟩ : Config q) = .work (f ⟨j, hj⟩) := by
   unfold read
@@ -334,12 +334,12 @@ private theorem read_toList_work {q L : Nat} (s : Fin q) (j : Nat) (hj : j < L)
     rw [toList_getElem f j hj]
   rw [hget]
 
-private theorem read_toList_lend {q L : Nat} (s : Fin q) (f : Fin L → Fin 2) :
+theorem read_toList_lend {q L : Nat} (s : Fin q) (f : Fin L → Fin 2) :
     read (⟨s, 0, toList f⟩ : Config q) = .lend := by
   unfold read
   simp
 
-private theorem read_toList_rend {q L : Nat} (s : Fin q) (f : Fin L → Fin 2) :
+theorem read_toList_rend {q L : Nat} (s : Fin q) (f : Fin L → Fin 2) :
     read (⟨s, L + 1, toList f⟩ : Config q) = .rend := by
   unfold read
   have h0 : ¬ (L + 1 = 0) := by omega
@@ -440,14 +440,14 @@ private theorem δ_zero_lend (k : Nat) (hk : 1 ≤ k) :
 
 /-! ## One-step lemmas for the ladder -/
 
-private theorem read_work_head {q : Nat} (c : Config q) (a : Fin 2) (h : read c = .work a) :
+theorem read_work_head {q : Nat} (c : Config q) (a : Fin 2) (h : read c = .work a) :
     c.head ≠ 0 := by
   unfold read at h
   intro h0
   rw [if_pos h0] at h
   exact absurd h (by intro hc; cases hc)
 
-private theorem read_lend_head {q : Nat} (c : Config q) (h : read c = .lend) : c.head = 0 := by
+theorem read_lend_head {q : Nat} (c : Config q) (h : read c = .lend) : c.head = 0 := by
   unfold read at h
   by_cases h0 : c.head = 0
   · exact h0
@@ -456,7 +456,7 @@ private theorem read_lend_head {q : Nat} (c : Config q) (h : read c = .lend) : c
     | none => rw [hg] at h; simp at h
     | some a => rw [hg] at h; simp at h
 
-private theorem read_rend_head {q : Nat} (c : Config q) (h : read c = .rend) : 1 ≤ c.head := by
+theorem read_rend_head {q : Nat} (c : Config q) (h : read c = .rend) : 1 ≤ c.head := by
   unfold read at h
   by_cases h0 : c.head = 0
   · rw [if_pos h0] at h
@@ -469,7 +469,7 @@ private theorem read_rend_head {q : Nat} (c : Config q) (h : read c = .rend) : 1
       omega
 
 /-- A step from a work cell, moving left. -/
-private theorem step_work_left {q : Nat} (M : Machine q) (s : Fin q) (h : Nat)
+theorem step_work_left {q : Nat} (M : Machine q) (s : Fin q) (h : Nat)
     (tp : List (Fin 2)) (a : Fin 2) (q' : Fin q) (w : Fin 2)
     (hread : read (⟨s, h, tp⟩ : Config q) = .work a)
     (hδ : M.δ s (.work a) = some (q', .work w, .L)) (h1 : 1 ≤ h) :
@@ -482,7 +482,7 @@ private theorem step_work_left {q : Nat} (M : Machine q) (s : Fin q) (h : Nat)
   simp only [h0, ↓reduceIte]
 
 /-- A step from a work cell, moving right. -/
-private theorem step_work_right {q : Nat} (M : Machine q) (s : Fin q) (h : Nat)
+theorem step_work_right {q : Nat} (M : Machine q) (s : Fin q) (h : Nat)
     (tp : List (Fin 2)) (a : Fin 2) (q' : Fin q) (w : Fin 2)
     (hread : read (⟨s, h, tp⟩ : Config q) = .work a)
     (hδ : M.δ s (.work a) = some (q', .work w, .R)) (hle : h ≤ tp.length) :
@@ -493,7 +493,7 @@ private theorem step_work_right {q : Nat} (M : Machine q) (s : Fin q) (h : Nat)
   simp only [hle, ↓reduceIte]
 
 /-- A step from the right end marker, moving left. -/
-private theorem step_rend_left {q : Nat} (M : Machine q) (s : Fin q) (h : Nat)
+theorem step_rend_left {q : Nat} (M : Machine q) (s : Fin q) (h : Nat)
     (tp : List (Fin 2)) (q' : Fin q)
     (hread : read (⟨s, h, tp⟩ : Config q) = .rend)
     (hδ : M.δ s .rend = some (q', .rend, .L)) :
@@ -508,7 +508,7 @@ private theorem step_rend_left {q : Nat} (M : Machine q) (s : Fin q) (h : Nat)
   simp only [h0, ↓reduceIte]
 
 /-- A step from the left end marker, moving right. -/
-private theorem step_lend_right {q : Nat} (M : Machine q) (s : Fin q) (h : Nat)
+theorem step_lend_right {q : Nat} (M : Machine q) (s : Fin q) (h : Nat)
     (tp : List (Fin 2)) (q' : Fin q)
     (hread : read (⟨s, h, tp⟩ : Config q) = .lend)
     (hδ : M.δ s .lend = some (q', .lend, .R)) :
@@ -520,7 +520,7 @@ private theorem step_lend_right {q : Nat} (M : Machine q) (s : Fin q) (h : Nat)
   simp only [show (⟨s, h, tp⟩ : Config q).head ≤ (⟨s, h, tp⟩ : Config q).tape.length from by
     show h ≤ tp.length; omega, ↓reduceIte]
 
-private theorem cfg_eq {q : Nat} {s s' : Fin q} {h h' : Nat} {t t' : List (Fin 2)}
+theorem cfg_eq {q : Nat} {s s' : Fin q} {h h' : Nat} {t t' : List (Fin 2)}
     (hs : s = s') (hh : h = h') (ht : t = t') :
     (⟨s, h, t⟩ : Config q) = ⟨s', h', t'⟩ := by rw [hs, hh, ht]
 
@@ -611,14 +611,14 @@ private theorem step_inc_zero (k L j : Nat) (hj : j + 1 ≤ L) (f : Fin L → Fi
 
 /-! ## Runs of the ladder machine: sweeps, the counter, and halting -/
 
-private theorem run_one_eq {q : Nat} (M : Machine q) (c : Config q) :
+theorem run_one_eq {q : Nat} (M : Machine q) (c : Config q) :
     run M 1 c = step M c := by
   show (step M c).bind (run M 0) = step M c
   cases step M c with
   | none => rfl
   | some c' => rfl
 
-private theorem run_trans {q : Nat} (M : Machine q) {c c' c'' : Config q} {s t : Nat}
+theorem run_trans {q : Nat} (M : Machine q) {c c' c'' : Config q} {s t : Nat}
     (h1 : run M s c = some c') (h2 : run M t c' = some c'') :
     run M (s + t) c = some c'' := by
   rw [run_add, h1]
