@@ -15,6 +15,20 @@
     <summary>TransducerSafe &lt;-&gt; CellsSafe, from WC-151 and WC-152: the head of the j-th iterate on a long enough prefix of cell 3's events is the first event of cell 3 + j. A halt can only follow a first arrive 2, so the guard in WC-152 costs nothing.</summary>
   </entry>
   <entry>
+    <title>Refuted: DP-039 The measured 6-state champion law (4L+8)·2^L−3 holds on infinitely many tape lengths (ChampionLaw6) by opfromthestart</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-039"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-039/refuted</id>
+    <updated>2026-12-15T12:00:00Z</updated>
+    <summary>Let C_n(L) be the longest halting run of an n-state, 2-symbol DLBA on a tape of L blank cells (state 0 on the first work cell): the champion runtime with the tape length separated from the state count. opfromthestart measured C_6(L) = (4L+8)·2^L−3 as the tape grows. The target asks for a proof that this law is exact for infinitely many L (ChampLawAt in Machine.lean: no 6-state machine runs longer on L blank cells, and one runs exactly that long). A general law for every n is not posted: nothing guarantees every n follows a formula of this shape exactly.</summary>
+  </entry>
+  <entry>
+    <title>Refuted: DP-030 The measured 5-state champion law (4L+6)·2^L−1 holds on infinitely many tape lengths (ChampionLaw5) by opfromthestart</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-030"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-030/refuted</id>
+    <updated>2026-12-15T12:00:00Z</updated>
+    <summary>Let C_n(L) be the longest halting run of an n-state, 2-symbol DLBA on a tape of L blank cells (state 0 on the first work cell): the champion runtime with the tape length separated from the state count. opfromthestart measured C_5(L) = (4L+6)·2^L−1 as the tape grows. The target asks for a proof that this law is exact for infinitely many L (ChampLawAt in Machine.lean: no 5-state machine runs longer on L blank cells, and one runs exactly that long). A general law for every n is not posted: nothing guarantees every n follows a formula of this shape exactly.</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-152 Events go through one transducer (EventsTransduce) by dfgih</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-152"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-152/checked</id>
@@ -412,19 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-122/checked</id>
     <updated>2026-12-13T12:00:00Z</updated>
     <summary>A B-visit to u ++ rest reaches scanCfg u rest while the automaton is alive on u (or has just died). Follows from the three ScanStep targets by induction on u, see the bridge WC-123.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-121 Scan, one cell in automaton state 2 (ScanStep2) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-121"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-121/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>As ScanStep0, for automaton state 2 (the head is in state C on the new cell). At most 3 steps. Checked in the exact Lean tape model.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-120 Scan, one cell in automaton state 1 (ScanStep1) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-120"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-120/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>As ScanStep0, for automaton state 1 (the head is in state A on the new cell, and steps back one cell first). At most 3 steps. Checked in the exact Lean tape model.</summary>
   </entry>
 </feed>
