@@ -2964,7 +2964,7 @@
   {
    "id": "DP-030",
    "area": "Runtime laws",
-   "status": "open",
+   "status": "refuted",
    "tier": 4,
    "deps": [],
    "title": "The measured 5-state champion law (4L+6)·2^L−1 holds on infinitely many tape lengths (ChampionLaw5)",
@@ -2976,12 +2976,23 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-14",
-   "critical": false
+   "critical": false,
+   "verdictDate": "2026-12-15",
+   "verdict": {
+    "by": "Lean (checked by hand: a refutation, not a target proof)",
+    "date": "2026-12-15",
+    "target": "ChampionLaw5",
+    "proof": "lean-dlba/DLBAProofs/ChampionLaw5Refuted.lean",
+    "theorem": "DLBAParity.Solved.not_championLaw5",
+    "solver": "opfromthestart",
+    "issue": 83
+   },
+   "notes": "Refuted by opfromthestart (pull request #83): a 5-state sweep-ladder machine runs (4L+6)·2^L + L − 2 steps on L blank cells, longer than the measured law, so the law is not the champion runtime for any large L. Theorem DLBAParity.Solved.not_championLaw5 : ¬ Targets.ChampionLaw5, standard axioms only."
   },
   {
    "id": "DP-039",
    "area": "Runtime laws",
-   "status": "open",
+   "status": "refuted",
    "tier": 4,
    "deps": [],
    "title": "The measured 6-state champion law (4L+8)·2^L−3 holds on infinitely many tape lengths (ChampionLaw6)",
@@ -2993,7 +3004,18 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-14",
-   "critical": false
+   "critical": false,
+   "verdictDate": "2026-12-15",
+   "verdict": {
+    "by": "Lean (checked by hand: a refutation, not a target proof)",
+    "date": "2026-12-15",
+    "target": "ChampionLaw6",
+    "proof": "lean-dlba/DLBAProofs/ChampionLaw6Refuted.lean",
+    "theorem": "DLBAParity.Solved.not_championLaw6",
+    "solver": "opfromthestart",
+    "issue": 83
+   },
+   "notes": "Refuted by opfromthestart (pull request #83): a 6-state sweep-ladder machine runs (4L+10)·2^L − 5 steps on L blank cells, longer than the measured law, so the law is not the champion runtime for any large L. Theorem DLBAParity.Solved.not_championLaw6 : ¬ Targets.ChampionLaw6, standard axioms only."
   },
   {
    "id": "DP-031",
