@@ -2386,7 +2386,7 @@
   {
    "id": "DP-017",
    "area": "Parity",
-   "status": "open",
+   "status": "checked",
    "tier": 4,
    "deps": [],
    "title": "Champions never halt in the interior (InteriorHaltsShorter)",
@@ -2398,7 +2398,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-13",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-18",
+    "target": "InteriorHaltsShorter",
+    "proof": "lean-dlba/DLBAProofs/InteriorHaltsShorter.lean",
+    "theorem": "DLBAParity.Solved.InteriorHaltsShorter",
+    "solver": "Nithuya",
+    "pr": 88
+   },
+   "verdictDate": "2026-12-18"
   },
   {
    "id": "DP-018",

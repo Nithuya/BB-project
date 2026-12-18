@@ -5,8 +5,15 @@
   <link href="https://gamer6969795.github.io/BB-project/"/>
   <link rel="self" href="https://gamer6969795.github.io/BB-project/feed.xml"/>
   <id>https://gamer6969795.github.io/BB-project/feed.xml</id>
-  <updated>2026-12-15T12:00:00Z</updated>
+  <updated>2026-12-18T12:00:00Z</updated>
   <author><name>OpenBeaver</name></author>
+  <entry>
+    <title>Checked: DP-017 Champions never halt in the interior (InteriorHaltsShorter) by Nithuya</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-017"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-017/checked</id>
+    <updated>2026-12-18T12:00:00Z</updated>
+    <summary>A machine that halts with the head on a work cell is beaten by some machine that halts later. Data: the longest halts on interior cells are 2 (n = 1), 13 (n = 2) and 56 (n = 3), against busy beaver values 3, 19, 81. One idea: modify the halting entry so the machine walks on to an end marker before halting, without disturbing the earlier run.</summary>
+  </entry>
   <entry>
     <title>Checked: WC-154 Bridge: transducer core = cells core (TransducerSafeIffCellsSafe) by dfgih</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-154"/>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-123/checked</id>
     <updated>2026-12-13T12:00:00Z</updated>
     <summary>Prove ScanStep0 → ScanStep1 → ScanStep2 → ScanReach: induction on u, adding one cell at a time (use List.dropLast and getLast facts from core).</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-122 The scan reaches every cell (ScanReach) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-122"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-122/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>A B-visit to u ++ rest reaches scanCfg u rest while the automaton is alive on u (or has just died). Follows from the three ScanStep targets by induction on u, see the bridge WC-123.</summary>
   </entry>
 </feed>
