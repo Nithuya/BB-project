@@ -57,6 +57,13 @@
     <summary>Weaker than AlwaysOdd: from some n on, BB_DLBA(n, 2) is always odd or always even. With DP-008 it gives the main target (bridge DP-014).</summary>
   </entry>
   <entry>
+    <title>Checked: DP-010 BB_DLBA(n, 2) is odd for every n ≥ 1 (AlwaysOdd) by Nithuya</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-010"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-010/checked</id>
+    <updated>2026-12-18T12:00:00Z</updated>
+    <summary>The pattern in the data: every champion found so far has an odd value (3, 19, 81, 267, 831, 2045, 5115, 13841 for n = 1 … 8). This implies EventuallyConstantParity directly. Route: champions halt at an even cell (DP-017, DP-018), so their time is odd by head parity (DP-016); bridge DP-019.</summary>
+  </entry>
+  <entry>
     <title>Checked: DP-007 BB_DLBA(4, 2) is odd (BB4Odd) by Nithuya</title>
     <link href="https://gamer6969795.github.io/BB-project/#DP-007"/>
     <id>tag:gamer6969795.github.io,2026:verdict/DP-007/checked</id>
@@ -419,12 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-131/checked</id>
     <updated>2026-12-13T12:00:00Z</updated>
     <summary>visitWord of a word without 0s has no 0s. Induction along visitAux; the only 0 that scanLast can produce never reaches the output. Checked on all 4,095 words up to length 11.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-130 Bridge: the computed visit gives BVisitDanger (BVisitDangerFromVisitWord) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-130"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-130/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Prove VisitWordCorrect → BVisitDanger. If B stood on a 2 on the last cell, the next step moves onto a blank cell in state C and the step after halts; but on a word that is not dangerous the visit gets back to cell 0, and runs are deterministic.</summary>
   </entry>
 </feed>

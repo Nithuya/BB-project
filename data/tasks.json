@@ -2093,7 +2093,7 @@
   {
    "id": "DP-010",
    "area": "Parity",
-   "status": "open",
+   "status": "checked",
    "tier": 4,
    "deps": [
     "DP-019",
@@ -2110,7 +2110,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-18",
+    "target": "AlwaysOdd",
+    "proof": "lean-dlba/DLBAProofs/AlwaysOdd.lean",
+    "theorem": "DLBAParity.Solved.AlwaysOdd",
+    "solver": "Nithuya",
+    "pr": 93
+   },
+   "verdictDate": "2026-12-18"
   },
   {
    "id": "DP-011",
