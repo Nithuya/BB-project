@@ -22,6 +22,13 @@
     <summary>The Work0 version of DP-012. The machine must halt on every unary input n (not only on the odd ones), and when it halts the first work cell (tape index 0, cell 1) holds 1 when BB_DLBA(n, 2) is odd and 0 when it is even (Work0Decides in Machine.lean). Because every n ≥ 1 has a busy beaver value (DP-002), exactly one of odd (DP-012) and even (DP-013) holds; this question asks for a machine that also terminates on the false side instead of running forever there.</summary>
   </entry>
   <entry>
+    <title>Checked: DP-018 For even n, champions never halt on the right end marker (RightEndEvenShorter) by Nithuya</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-018"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-018/checked</id>
+    <updated>2026-12-18T12:00:00Z</updated>
+    <summary>With an even number of states, a machine that halts on the right end marker halts at an even time, and is beaten by some machine that halts later. Data for n = 2: the longest right-end halt is 18, against 19 at the left end. Every known champion for n = 2, 4, 6, 8 halts on the left end marker.</summary>
+  </entry>
+  <entry>
     <title>Checked: DP-017 Champions never halt in the interior (InteriorHaltsShorter) by Nithuya</title>
     <link href="https://gamer6969795.github.io/BB-project/#DP-017"/>
     <id>tag:gamer6969795.github.io,2026:verdict/DP-017/checked</id>
@@ -48,6 +55,13 @@
     <id>tag:gamer6969795.github.io,2026:verdict/DP-011/checked</id>
     <updated>2026-12-18T12:00:00Z</updated>
     <summary>Weaker than AlwaysOdd: from some n on, BB_DLBA(n, 2) is always odd or always even. With DP-008 it gives the main target (bridge DP-014).</summary>
+  </entry>
+  <entry>
+    <title>Checked: DP-007 BB_DLBA(4, 2) is odd (BB4Odd) by Nithuya</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-007"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-007/checked</id>
+    <updated>2026-12-18T12:00:00Z</updated>
+    <summary>The best 4-state machine known (`champion4`, proved) halts after 267 steps; opfromthestart reports BB_DLBA(4, 2) ≤ 383. Pinning the parity needs the exact value or a parity argument. The parity route: the n = 4 cases of InteriorHaltsShorter and RightEndEvenShorter would settle it with HeadParity.</summary>
   </entry>
   <entry>
     <title>Checked: WC-154 Bridge: transducer core = cells core (TransducerSafeIffCellsSafe) by dfgih</title>
@@ -412,19 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-130/checked</id>
     <updated>2026-12-13T12:00:00Z</updated>
     <summary>Prove VisitWordCorrect → BVisitDanger. If B stood on a 2 on the last cell, the next step moves onto a blank cell in state C and the step after halts; but on a word that is not dangerous the visit gets back to cell 0, and runs are deterministic.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-129 A visit to a dangerous word never comes back (VisitDangerHalts) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-129"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-129/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>If a B-visit to a word without 0s gets back to cell 0, the word is not dangerous. With ScanReach: on a dangerous word the scan reaches the blank past the end in state C, and C on 0 halts. Checked: all 232 dangerous words up to length 11 halt.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-128 Bridge: the scan pieces give VisitWordCorrect (VisitWordFromScan) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-128"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-128/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Prove ScanReach → ScanExitDead → ScanExitEnd0 → ScanExitEnd1 → VisitWordCorrect: split on whether the automaton dies on w (take the first dead prefix) or ends in state 0 or 1, and join the two runs with run_add-style facts for runP.</summary>
   </entry>
 </feed>

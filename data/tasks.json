@@ -2007,7 +2007,7 @@
   {
    "id": "DP-007",
    "area": "Exact values",
-   "status": "open",
+   "status": "checked",
    "tier": 4,
    "deps": [
     "DP-001",
@@ -2024,7 +2024,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-12",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-18",
+    "target": "BB4Odd",
+    "proof": "lean-dlba/DLBAProofs/BB4Odd.lean",
+    "theorem": "DLBAParity.Solved.BB4Odd",
+    "solver": "Nithuya",
+    "pr": 92
+   },
+   "verdictDate": "2026-12-18"
   },
   {
    "id": "DP-008",
@@ -2443,7 +2453,7 @@
   {
    "id": "DP-018",
    "area": "Parity",
-   "status": "open",
+   "status": "checked",
    "tier": 4,
    "deps": [],
    "title": "For even n, champions never halt on the right end marker (RightEndEvenShorter)",
@@ -2455,7 +2465,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-13",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-18",
+    "target": "RightEndEvenShorter",
+    "proof": "lean-dlba/DLBAProofs/RightEndEvenShorter.lean",
+    "theorem": "DLBAParity.Solved.RightEndEvenShorter",
+    "solver": "Nithuya",
+    "pr": 92
+   },
+   "verdictDate": "2026-12-18"
   },
   {
    "id": "DP-019",
