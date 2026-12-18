@@ -8,6 +8,13 @@
   <updated>2026-12-18T12:00:00Z</updated>
   <author><name>OpenBeaver</name></author>
   <entry>
+    <title>Checked: DP-038 Work0 HaltsWithin decider with n and R in unary: halts on every (n, R) and writes the truth value (HaltsWithinWork0DeciderUnary) by Nithuya</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-038"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-038/checked</id>
+    <updated>2026-12-18T12:00:00Z</updated>
+    <summary>The Work0 version of DP-033. One machine halts on every unary pair input (n, R) — n ones, a separating blank, R ones, two blanks — and the first work cell then holds 1 when HaltsWithin n R holds (every n-state machine that halts from the blank tape halts in at most R steps) and 0 when it does not.</summary>
+  </entry>
+  <entry>
     <title>Checked: DP-036 Work0 ChampAlpha decider: halts on every (n, α) and writes the truth value (ChampAlphaWork0Decider) by Nithuya</title>
     <link href="https://gamer6969795.github.io/BB-project/#DP-036"/>
     <id>tag:gamer6969795.github.io,2026:verdict/DP-036/checked</id>
@@ -27,6 +34,13 @@
     <id>tag:gamer6969795.github.io,2026:verdict/DP-034/checked</id>
     <updated>2026-12-18T12:00:00Z</updated>
     <summary>The Work0 version of DP-012. The machine must halt on every unary input n (not only on the odd ones), and when it halts the first work cell (tape index 0, cell 1) holds 1 when BB_DLBA(n, 2) is odd and 0 when it is even (Work0Decides in Machine.lean). Because every n ≥ 1 has a busy beaver value (DP-002), exactly one of odd (DP-012) and even (DP-013) holds; this question asks for a machine that also terminates on the false side instead of running forever there.</summary>
+  </entry>
+  <entry>
+    <title>Checked: DP-033 HaltsWithin n R is DLBA-decidable by halting, n and R both unary (HaltsWithinDeciderUnary) by Nithuya</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-033"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-033/checked</id>
+    <updated>2026-12-18T12:00:00Z</updated>
+    <summary>HaltsWithin n R is the predicate of BB_DLBA n R: every n-state machine that halts from the blank tape (state 0 on the first of n blank cells) halts in at most R steps. Here n and R are both given in unary: n ones, a separating blank, R ones, then two blanks (pairUnaryInput in Machine.lean). The target asks for ONE DLBA that halts on that input exactly when HaltsWithin n R, for every n ≥ 1 and every R. The predicate is computable by enumerating the n-state machines and simulating each up to the configuration bound n(n+2)·2^n; the tape has n + R + 4 cells, so large R leaves room, while small R does not.</summary>
   </entry>
   <entry>
     <title>Checked: DP-031 ChampAlpha n α is DLBA-decidable by halting, n and α in unary (ChampAlphaDecider) by Nithuya</title>
@@ -412,19 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-137/checked</id>
     <updated>2026-12-13T12:00:00Z</updated>
     <summary>After stepping onto cell 0 the head sweeps left over the alternating Coyote side (ShiftSweepLeft), walks back (AWalkRight), and re-enters cell 1 in C if cell 0 held 1, in B if it held 2, never touching cells ≥ 1. Checked on all 44,715 trips up to 3 × 10⁹ steps. Use LeftRegionAlternates (proved) for the shape of the Coyote side.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-135 Every step onto cell 0 from cell 1 lands in state A (ExitInA) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-135"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-135/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Checked on all 44,717 such steps up to 3 × 10⁹. Moves left into B are impossible, and C moves left only on a 1 (look at what C reading 1 on cell 1 would need, CReadsOneContext).</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-134 Bridge: IteratesSafe gives CounterSafe (CounterSafeFromIterates) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-134"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-134/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Prove VisitWordCorrect → IteratesSafe → CounterSafe: by induction on Counter, every counter word is some tickIter n (use BVisitDeterministic and CounterZeroFree, both proved).</summary>
   </entry>
 </feed>
