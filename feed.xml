@@ -8,6 +8,13 @@
   <updated>2026-12-18T12:00:00Z</updated>
   <author><name>OpenBeaver</name></author>
   <entry>
+    <title>Checked: DP-036 Work0 ChampAlpha decider: halts on every (n, α) and writes the truth value (ChampAlphaWork0Decider) by Nithuya</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-036"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-036/checked</id>
+    <updated>2026-12-18T12:00:00Z</updated>
+    <summary>Speculative: ChampAlpha quantifies over infinitely many tape lengths and over all machines, so this target may well be false. The Work0 version of DP-031. One machine halts on every unary pair input (n, α) — n ones, a separating blank, α ones, two blanks — and the first work cell then holds 1 when ChampAlpha n α holds and 0 when it does not (Work0DecidesPair in Machine.lean). It decides the predicate on both its true and false instances, rather than halting only on the true ones.</summary>
+  </entry>
+  <entry>
     <title>Checked: DP-035 Work0 even parity decider: halts on every n and writes the parity in the first work cell (EvenParityWork0Decider) by Nithuya</title>
     <link href="https://gamer6969795.github.io/BB-project/#DP-035"/>
     <id>tag:gamer6969795.github.io,2026:verdict/DP-035/checked</id>
@@ -20,6 +27,13 @@
     <id>tag:gamer6969795.github.io,2026:verdict/DP-034/checked</id>
     <updated>2026-12-18T12:00:00Z</updated>
     <summary>The Work0 version of DP-012. The machine must halt on every unary input n (not only on the odd ones), and when it halts the first work cell (tape index 0, cell 1) holds 1 when BB_DLBA(n, 2) is odd and 0 when it is even (Work0Decides in Machine.lean). Because every n ≥ 1 has a busy beaver value (DP-002), exactly one of odd (DP-012) and even (DP-013) holds; this question asks for a machine that also terminates on the false side instead of running forever there.</summary>
+  </entry>
+  <entry>
+    <title>Checked: DP-031 ChampAlpha n α is DLBA-decidable by halting, n and α in unary (ChampAlphaDecider) by Nithuya</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-031"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-031/checked</id>
+    <updated>2026-12-18T12:00:00Z</updated>
+    <summary>Speculative: ChampAlpha quantifies over infinitely many tape lengths and over all machines, so this target may well be false. The two-number predicate ChampAlpha n α holds exactly when the runtime of the BB_DLBA(n, 2) champion on a tape of length L matches (αL+β)·2^L+γL+δ for infinitely many L for some β, γ, δ, and α is the largest value that does so. The target asks for ONE DLBA (a fixed number of states, any tape length) that halts on the unary pair input (n, α) — n ones, a separating blank, α ones, then two blanks — exactly when ChampAlpha n α, for every n ≥ 1. The condition 'infinitely many L' is ∀ N, ∃ L ≥ N, so a halting machine has to find a finite certificate; whether one exists is the question.</summary>
   </entry>
   <entry>
     <title>Checked: DP-018 For even n, champions never halt on the right end marker (RightEndEvenShorter) by Nithuya</title>
@@ -412,19 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-134/checked</id>
     <updated>2026-12-13T12:00:00Z</updated>
     <summary>Prove VisitWordCorrect → IteratesSafe → CounterSafe: by induction on Counter, every counter word is some tickIter n (use BVisitDeterministic and CounterZeroFree, both proved).</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-132 Visit words start 2 b with b not 0 (VisitWordShape) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-132"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-132/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>For a word starting with 1, without 0s and not dangerous, visitWord starts with 2 followed by a nonzero cell, so the C-visit that follows is the three-step cVisit. Checked on 1,904 words.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-131 Visit words have no 0s (VisitWordZeroFree) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-131"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-131/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>visitWord of a word without 0s has no 0s. Induction along visitAux; the only 0 that scanLast can produce never reaches the output. Checked on all 4,095 words up to length 11.</summary>
   </entry>
 </feed>

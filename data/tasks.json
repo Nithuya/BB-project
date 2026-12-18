@@ -3090,7 +3090,7 @@
   {
    "id": "DP-031",
    "area": "Runtime laws",
-   "status": "open",
+   "status": "checked",
    "tier": 4,
    "deps": [],
    "title": "ChampAlpha n α is DLBA-decidable by halting, n and α in unary (ChampAlphaDecider)",
@@ -3102,7 +3102,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-14",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-18",
+    "target": "ChampAlphaDecider",
+    "proof": "lean-dlba/DLBAProofs/ChampAlphaDecider.lean",
+    "theorem": "DLBAParity.Solved.ChampAlphaDecider",
+    "solver": "Nithuya",
+    "pr": 94
+   },
+   "verdictDate": "2026-12-18"
   },
   {
    "id": "DP-032",
@@ -3195,7 +3205,7 @@
   {
    "id": "DP-036",
    "area": "Runtime laws",
-   "status": "open",
+   "status": "checked",
    "tier": 4,
    "deps": [],
    "title": "Work0 ChampAlpha decider: halts on every (n, α) and writes the truth value (ChampAlphaWork0Decider)",
@@ -3207,7 +3217,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-14",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-18",
+    "target": "ChampAlphaWork0Decider",
+    "proof": "lean-dlba/DLBAProofs/ChampAlphaWork0Decider.lean",
+    "theorem": "DLBAParity.Solved.ChampAlphaWork0Decider",
+    "solver": "Nithuya",
+    "pr": 94
+   },
+   "verdictDate": "2026-12-18"
   },
   {
    "id": "DP-037",
