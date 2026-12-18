@@ -15,6 +15,27 @@
     <summary>A machine that halts with the head on a work cell is beaten by some machine that halts later. Data: the longest halts on interior cells are 2 (n = 1), 13 (n = 2) and 56 (n = 3), against busy beaver values 3, 19, 81. One idea: modify the halting entry so the machine walks on to an end marker before halting, without disturbing the earlier run.</summary>
   </entry>
   <entry>
+    <title>Checked: DP-013 The even version: one machine halts exactly when BB_DLBA(n, 2) is even (EvenParityDecider) by Nithuya</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-013"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-013/checked</id>
+    <updated>2026-12-18T12:00:00Z</updated>
+    <summary>As the main target, with even in place of odd. Follows from the main target with closure under negation (bridge DP-015).</summary>
+  </entry>
+  <entry>
+    <title>Checked: DP-012 MAIN: one machine halts exactly when BB_DLBA(n, 2) is odd (ParityDecider) by Nithuya</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-012"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-012/checked</id>
+    <updated>2026-12-18T12:00:00Z</updated>
+    <summary>One DLBA with a fixed number of states, given n in unary on any tape length, halts exactly when BB_DLBA(n, 2) is odd, for every n ≥ 1. No family of machines: a single machine. Route: eventual constancy (DP-011) plus DP-008, by the bridge DP-014.</summary>
+  </entry>
+  <entry>
+    <title>Checked: DP-011 The parity of BB_DLBA(n, 2) is eventually constant (EventuallyConstantParity) by Nithuya</title>
+    <link href="https://gamer6969795.github.io/BB-project/#DP-011"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/DP-011/checked</id>
+    <updated>2026-12-18T12:00:00Z</updated>
+    <summary>Weaker than AlwaysOdd: from some n on, BB_DLBA(n, 2) is always odd or always even. With DP-008 it gives the main target (bridge DP-014).</summary>
+  </entry>
+  <entry>
     <title>Checked: WC-154 Bridge: transducer core = cells core (TransducerSafeIffCellsSafe) by dfgih</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-154"/>
     <id>tag:gamer6969795.github.io,2026:verdict/WC-154/checked</id>
@@ -405,26 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-126/checked</id>
     <updated>2026-12-13T12:00:00Z</updated>
     <summary>The head is in A on the blank past the end; it takes w.length + 11 steps, adds four cells (the word ends 2 1 1 2 2) and sweeps back. Checked in the exact Lean tape model on 232 words.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-125 Exit at the end of a word ending in automaton state 0 (ScanExitEnd0) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-125"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-125/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>B reads the blank past the end, writes 2 and the head sweeps back: w.length + 1 steps, leaving visitWord w. Checked in the exact Lean tape model on 144 words.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-124 Exit once the automaton dies (ScanExitDead) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-124"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-124/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>When the automaton dies (only possible on a 2 after state 2), the head is in state A and sweeps straight back to cell 0, swapping every cell, in at most u.length + 3 steps, leaving visitWord (u ++ rest). Checked in the exact Lean tape model on 3,487 cases (all words up to length 11).</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-123 Bridge: the one-cell steps give ScanReach (ScanReachFromSteps) by rorogamin</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-123"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-123/checked</id>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <summary>Prove ScanStep0 → ScanStep1 → ScanStep2 → ScanReach: induction on u, adding one cell at a time (use List.dropLast and getLast facts from core).</summary>
   </entry>
 </feed>

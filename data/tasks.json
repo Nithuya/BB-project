@@ -2105,7 +2105,7 @@
   {
    "id": "DP-011",
    "area": "Parity",
-   "status": "open",
+   "status": "checked",
    "tier": 4,
    "deps": [
     "DP-010"
@@ -2119,12 +2119,22 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-18",
+    "target": "EventuallyConstantParity",
+    "proof": "lean-dlba/DLBAProofs/EventuallyConstantParity.lean",
+    "theorem": "DLBAParity.Solved.EventuallyConstantParity",
+    "solver": "Nithuya",
+    "pr": 89
+   },
+   "verdictDate": "2026-12-18"
   },
   {
    "id": "DP-012",
    "area": "Parity",
-   "status": "open",
+   "status": "checked",
    "tier": 4,
    "deps": [
     "DP-014",
@@ -2140,12 +2150,22 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-18",
+    "target": "ParityDecider",
+    "proof": "lean-dlba/DLBAProofs/ParityDecider.lean",
+    "theorem": "DLBAParity.Solved.ParityDecider",
+    "solver": "Nithuya",
+    "pr": 89
+   },
+   "verdictDate": "2026-12-18"
   },
   {
    "id": "DP-013",
    "area": "Parity",
-   "status": "open",
+   "status": "checked",
    "tier": 4,
    "deps": [
     "DP-015",
@@ -2162,7 +2182,17 @@
    "proposedBy": "opfromthestart",
    "credit": "Credit: the DLBA parity question, the model and the champion machines are opfromthestart's (pull request #24).",
    "added": "2026-12-12",
-   "critical": false
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-18",
+    "target": "EvenParityDecider",
+    "proof": "lean-dlba/DLBAProofs/EvenParityDecider.lean",
+    "theorem": "DLBAParity.Solved.EvenParityDecider",
+    "solver": "Nithuya",
+    "pr": 89
+   },
+   "verdictDate": "2026-12-18"
   },
   {
    "id": "DP-014",
