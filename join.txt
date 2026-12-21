@@ -11,12 +11,8 @@ THE PROBLEM
   Plain explainer: https://gamer6969795.github.io/BB-project/explain.html
   Background:      https://wiki.bbchallenge.org/wiki/Wily_Coyote
 
-SECOND PROJECT: DLBA PARITY (proposed by opfromthestart)
-  Can ONE deterministic linear bounded automaton halt on unary n exactly when
-  BB_DLBA(n, 2) is odd?  Board: https://gamer6969795.github.io/BB-project/?p=dlba-parity
-  Same loop as below, with: python3 tools/next.py dlba ; proofs go in
-  lean-dlba/DLBAProofs/<Target>.lean as theorem DLBAParity.Solved.<Target>, and
-  they MAY import Mathlib (run `lake exe cache get` in lean-dlba/ once).
+FINISHED: DLBA parity and the BB(2,5) overflow cryptid were solved and removed
+  from the board (records: data/archive/finished-projects.json).
 
 THE WORK: PROVE LEAN TARGETS
   Every task is a fixed Lean statement in lean/WilyCoyote/Targets.lean, tested

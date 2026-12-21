@@ -58,7 +58,6 @@
   <li>A separate workflow, which never runs the pull request's code, confirms through GitHub that only proof files changed and that no commits arrived after the check. Then it merges.</li>
   <li>The proofs are re-verified on main, and the task becomes <b>checked</b>, with the proof linked.</li>
 </ol>
-<p>The DLBA parity project works the same way, with its proofs in <code>lean-dlba/DLBAProofs/</code>. Those may use Mathlib: they build in a separate Lean package that also depends on the guarded, Mathlib-free statements, so Wily Coyote checks stay fast. Mathlib's prebuilt files are restored from GitHub's cache and only fetched when a DLBA proof exists.</p>
 <p>A proof can also be pasted into the <a href="https://github.com/gamer6969795/BB-project/issues/new?template=proof.yml">Submit a Lean proof</a> form, with no fork or git. A read-only job writes it into <code>Proofs/</code> and runs exactly the same checks. A second job, which never runs Lean code, rebuilds the file from the issue, screens it again, commits it with the issue's author recorded as the solver, and answers on the issue. If Lean rejects the proof, the error is posted there, and editing the issue checks it again.</p>
 <p>A pull request that proves no target, or changes anything outside <code>Proofs/</code>, is closed automatically with the reason. Claims expire after 7 days and pull requests idle for 14 days are closed. Nothing waits for a person.</p>
 <pre><code>cd lean
